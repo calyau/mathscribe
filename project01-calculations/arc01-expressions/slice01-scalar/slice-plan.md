@@ -1,6 +1,6 @@
 # Slice 01 · Evaluate and typeset a scalar ratio
 
-**Prepared for handoff** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Issued in Autonomous Mode · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and source
 
@@ -52,3 +52,11 @@ Sections are relative to `rust-guidelines/guides/`. Their actionable requirement
 The [ledger](ledger.md) gives the observable contract. Use public API integration tests in `tests/scalar.rs`, a rustdoc example, `examples/ratio.rs` and the package checks in the assignment. No shared harness or special platform required. Limit claims to the checked source and toolchain. Privately chosen helpers can vary. A change to a public rule, scope, dependency boundary or acceptance needs CDC and Duncan.
 
 The **Delivery** section records the actual baseline. **Contract** and **Recipe** settle the first behaviour and distinguish it from later features. **Rust guidance** connects the decisions to checks. The archived trial demonstrates the risky parser and ratio path. The ledger distinguishes reversed arguments, erased grouping, domain bugs and stale evaluation. This is an implementation assignment once relayed. No investigation or later-arc decision is needed for the first slice. Independent reproduction and disposition of all findings are required for acceptance.
+
+## Assignment history
+
+- Initial `cc-prompt.md` · 2026-12-29 · active. Prepared before Autonomous Mode, then reconciled before first issue with Duncan’s explicit model, transport and branch authorization. The earlier unissued text remains in Git history. CDC created the feature branch and dispatches CC directly. CC receives source/index ownership and this slice’s closing report only, returning both at proposed closure. All baseline, grammar, numeric, notation and validation contracts above remain binding.
+
+## Author readiness
+
+CDC rechecked clean source and planning revisions, the empty Rust baseline, installed Rust 1.95.0 and the prepared public/error/grammar contract. The existing source README, licence and ignore file were read completely. The manifest and explicit file list make implementation and independent review executable. S02’s reversed logarithm, S03’s grouping and S06’s zero-domain witnesses discriminate plausible invalid implementations. The authorized workflow update leaves the approved capability and tests intact. No unresolved consequential decision blocks Slice 01.

@@ -1,6 +1,6 @@
 # Arc 01 · Expressions and explanations
 
-**Proposed · first slice prepared** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Active · v1.1 · Autonomous Mode through this arc** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 Give a Rust author a numerical value, its authored symbolic form and a worked substitution without requiring a book, chart or external data file. Preserve the mathematical choices an author makes, particularly the ratio, grouping and base. Deliver a documented example and tests with each public increment.
 
@@ -16,6 +16,12 @@ No prior arc required. The original comparison supplies evidence and examples on
 
 CDC records each accepted revision before deriving the next baseline. Resolve findings with owner and re-entry criteria, walk this ledger at arc close and obtain independent composition review. A local candidate requires explicit integration authority.
 
+## Current execution
+
+Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Current assignment is `slice01-scalar/cc-prompt.md` at the planning commit issuing it. No source implementation exists yet.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · First implementation arc. Numeric and typesetting behaviour arrive together.
+
+- v1.1 · 2026-12-29 · Arc 01 execution authorized in Autonomous Mode with separate CC, CDC slice review and fresh-context composition gate.

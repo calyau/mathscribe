@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status** · Proposed roadmap. Arc 01 is detailed and its first slice is prepared. Implementation and acceptance are outstanding. Subsequent arcs are outlines.
+**Status · v1.1** · Arc 01 active in Autonomous Mode. Subsequent arcs remain outlines.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -22,10 +22,25 @@ The first usable increment is Arc 01 Slice 01. An author can already evaluate an
 
 ## Boundaries and authority
 
-Duncan owns scope, architecture changes, integration and release decisions. Default two-contributor workflow for project01. Sofie is CDC for design, instructions, independent slice review and continuity. Duncan relays the assignment to a separate implementing CC and returns CC's proposed result. Use `cdc-verification.md` for independent slice checks. Keep proposed changes separate from accepted or integrated results. An independent reviewer or Duncan checks arc composition. Project closure requires independent review and Duncan's decision. Escalate changed assumptions or contracts before affected work. No autonomous execution, push, tag or registry publication is implied.
+The following founding relay arrangement is superseded for Arc 01 only by the execution authorization below. Duncan owns scope, architecture changes, integration and release decisions. Default two-contributor workflow for project01. Sofie is CDC for design, instructions, independent slice review and continuity. Duncan relays the assignment to a separate implementing CC and returns CC's proposed result. Use `cdc-verification.md` for independent slice checks. Keep proposed changes separate from accepted or integrated results. An independent reviewer or Duncan checks arc composition. Project closure requires independent review and Duncan's decision. Escalate changed assumptions or contracts before affected work. No autonomous execution, push, tag or registry publication is implied.
 
 The [design](design.md) defines exclusions. Richer Unicode input, CSV, user functions, general algebra and dimensional analysis remain possible later work. Each arc owns user documentation, examples, diagnostics and testing for the capability it introduces.
+
+## Arc 01 execution authorization
+
+Duncan explicitly requested “let’s dive into mathscribe in Autonomous Mode with CDC running 6.1 Sol High and CC running 6 Luna High, working the whole first arc in one go, no pausing (unless issues are encountered)”. The authorized endpoint is local Arc 01 closure, including all three slices, iterations, independent review, local commits, retrospectives and project bubble-up. This supersedes the founding relay and no-autonomous-execution language above within that endpoint. No additional push, PR, merge, publication, main edit or Arc 02 work is authorized.
+
+| Role | Approved model and setting | Actual assignment |
+|---|---|---|
+| CDC and independent composition CDC | OpenAI gpt-6.1-sol, high | CDC context `/root/cdc` coordinates and reviews CC. A fresh context reviews arc composition. |
+| CC | OpenAI gpt-6-luna, high | Separate implementing context dispatched by CDC through direct contributor tools. |
+
+The source checkout is `/Users/oubiwann/lab/calyau/mathscribe`. CDC created `feature/scalar-expression` from clean `2808c716164de0a5dd51db67e255ce1789c9c561`. Planning remains the separate orphan branch at `.worktrees/planning`, inspected clean at `a1406526a4e42bdf71ee094781f1940c05203a4c`. The existing initial prompt was prepared and unissued when this authorization was recorded. CDC owns planning and its index. During a CC assignment, CC exclusively owns source and its index plus the named slice `closing-report.md` in planning. CDC makes no planning mutations during that handoff. CC commits only explicit source files and leaves its planning report for CDC to commit. Ownership returns on CC’s explicit completion or blocker report. Reviewer runs begin only after stable ownership returns.
+
+The Two-Contributor Workflow remains active. CDC records slice review in `cdc-verification.md`. A fresh independent CDC context records arc composition in the arc closing report or its linked review record. Required independent gates and Duncan’s integration and project acceptance authority remain in force. Routine handoffs proceed directly. Existing five-pass iteration limits apply. All local commits include the Codex and Billo AI co-author trailers. The canonical collaboration-framework, Rust guidance, plans and per-scale ledgers govern execution. No automatic external pipeline is triggered by the authorized local work.
 
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
+
+- v1.1 · 2026-12-29 · Duncan authorized Autonomous Mode through Arc 01. Recorded selected models, dedicated branch, stable ownership and unchanged external-action gates before implementation.

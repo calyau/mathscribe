@@ -1,6 +1,6 @@
 # CC assignment · Project 01 / Arc 01 / Slice 01
 
-Deliver a local Rust library candidate that takes `1200 * log2(b / a)` once and supplies both its numerical value and its LaTeX. Follow the default two-contributor workflow. Duncan relays this assignment. You are CC. Return proposed closure to CDC through Duncan.
+Deliver a local Rust library candidate that takes `1200 * log2(b / a)` once and supplies both its numerical value and its LaTeX. Follow the Two-Contributor Workflow in Duncan-authorized Autonomous Mode. You are the separate CC. Return proposed closure directly to CDC context `/root/cdc`. The project’s Arc 01 execution authorization supersedes the founding human-relay language for this arc.
 
 ## Intake before edits
 
@@ -16,7 +16,7 @@ Read each required text completely within those boundaries. Recover truncated ou
 
 ## Implementation
 
-**Binding on handoff.** Follow the slice plan's public API, grammar, bounds, failure order, notation, filenames and test observations. Start a local `feature/scalar-expression` branch from the clean source baseline. Stop if the name is occupied or source has diverged. Keep main and planning separate. No unrelated source edits, merges, pushes, tags, publishing or new investigation.
+**Binding on handoff.** Follow the slice plan's public API, grammar, bounds, failure order, notation, filenames and test observations. CDC has already created `feature/scalar-expression` at the clean source baseline. Verify that branch and revision before edits. Stop if source has diverged or is dirty. Keep main and planning separate. No unrelated source edits, merges, pushes, tags, publishing or new investigation.
 
 **Recommended path.** Create Cargo.toml and Cargo.lock, implement the public surface and re-exports in src/lib.rs and keep the tree and error implementation private behind those exports. Follow “Recipe and decisions” in the slice plan. Count limits before recursive parsing. Lower accepted syntax once to nodes retaining groups and number spelling. Resolve borrowed bindings once per call, check every operation and visit those very nodes for LaTeX. Build the equation with a string writer. Preserve the grouping in `8 / (4 / 2)` even where braces alone would suffice. Never simplify away a division by zero. Avoid a separate parser for printing. Private helpers and file breakdown within src/ are local choices. Explain evidence-backed alternatives within the same contract. Escalate changes to observable behaviour or deliverable scope to CDC and Duncan.
 
@@ -39,4 +39,12 @@ git diff --check 2808c71 HEAD
 git status --short --branch
 ```
 
-Inspect the packaged files and documentation. No special features or existing CI matrix. A successful package check establishes only local package construction and build. Commit the scoped source candidate locally, respecting the repository's authorship rules. Keep planning evidence here, apart from the candidate. Report exact revisions, diff scope, tool versions, commands, observations, evidence strength, remaining limits and findings by row in `closing-report.md`. Use `artifacts/` here for any durable supporting output. Preserve this assignment. CDC independently reproduces the result and owns `cdc-verification.md`. Return the candidate and report paths through Duncan. Stop at proposed closure.
+Inspect the packaged files and documentation. No special features or existing CI matrix. A successful package check establishes only local package construction and build. Commit the scoped source candidate locally, respecting the repository's authorship rules. Keep planning evidence here, apart from the candidate. Report exact revisions, diff scope, tool versions, commands, observations, evidence strength, remaining limits and findings by row in `closing-report.md`. Use `artifacts/` here for any durable supporting output. Preserve this assignment. CDC independently reproduces the result and owns `cdc-verification.md`. Return the candidate and report paths directly to CDC. Stop at proposed closure and release mutation ownership.
+
+## Authorized ownership and commits
+
+Duncan selected OpenAI gpt-6-luna high for CC and gpt-6.1-sol high for CDC. This assignment covers Slice 01 only. Load the installed collaboration-framework and rust-guidelines skills and their applicable chapters in addition to the manifest. Paths are under `/Users/oubiwann/Library/Application Support/ChatGPT-Profiles/personal/codex-home/skills/`.
+
+You exclusively own the source worktree and index during this handoff. Permitted source files are `Cargo.toml`, `Cargo.lock`, `src/*.rs`, `tests/scalar.rs`, `examples/ratio.rs` and `README.md`. Preserve LICENSE and .gitignore unchanged. You may create and update only this slice’s `closing-report.md` in planning. Do not stage or commit planning files. CDC suspends planning mutations until your explicit return. Do not change plans, ledgers or issued prompts. Supporting artifacts are optional under this slice’s `artifacts/` only if a concrete evidence need arises and is recorded. Do not add automated infrastructure unrelated to this slice.
+
+Commit the explicitly listed changed source paths locally with trailers `Co-authored-by: Codex <noreply@openai.com>` and `Co-authored-by: Billo AI <ai-engineering@billo.systems>`. Run packaging on a clean committed candidate. Report any failed attempt and its correction. Every gate in the validation block remains required. No pushes, PRs, merges, main edits, publishing or later-slice implementation. Report a blocker directly to CDC and release ownership if execution cannot continue under this contract.
