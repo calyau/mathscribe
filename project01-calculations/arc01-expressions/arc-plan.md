@@ -18,10 +18,12 @@ CDC records each accepted revision before deriving the next baseline. Resolve fi
 
 ## Current execution
 
-Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Current assignment is `slice01-scalar/cc-prompt.md` at the planning commit issuing it. No source implementation exists yet.
+Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Slice 01 is accepted locally at `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5`. All eight rows passed independent review, with a report-only correction preserved. The accepted scalar surface is the baseline for Slice 02. Current assignment is `slice02-substitution/cc-prompt.md` at its issuing planning commit.
 
 ## Version History
 
 - v1.0 · 2026-12-29 · First implementation arc. Numeric and typesetting behaviour arrive together.
 
 - v1.1 · 2026-12-29 · Arc 01 execution authorized in Autonomous Mode with separate CC, CDC slice review and fresh-context composition gate.
+
+- v1.2 · 2026-12-29 · Slice 01 accepted at afdc309. Report completion resolved by iteration 01. No capability, sequence or scope change was needed. Open Slice 02 from the accepted scalar surface.

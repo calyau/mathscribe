@@ -1,6 +1,6 @@
 # Slice 01 · Evaluate and typeset a scalar ratio
 
-**Issued in Autonomous Mode · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.2** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and source
 
@@ -61,6 +61,10 @@ The **Delivery** section records the actual baseline. **Contract** and **Recipe*
 
 CDC rechecked clean source and planning revisions, the empty Rust baseline, installed Rust 1.95.0 and the prepared public/error/grammar contract. The existing source README, licence and ignore file were read completely. The manifest and explicit file list make implementation and independent review executable. S02’s reversed logarithm, S03’s grouping and S06’s zero-domain witnesses discriminate plausible invalid implementations. The authorized workflow update leaves the approved capability and tests intact. No unresolved consequential decision blocks Slice 01.
 
-- `cc-prompt-iteration01.md` · 2026-12-29 · active. Predecessor `cc-prompt.md`. Complete the missing artifact inventory and bubble-up for S08. Source evidence at afdc309 is independently reproduced and retained unchanged.
+- `cc-prompt-iteration01.md` · 2026-12-29 · accepted. Predecessor `cc-prompt.md`. Complete the missing artifact inventory and bubble-up for S08. Source evidence at afdc309 is independently reproduced and retained unchanged.
 
-Current assignment is `cc-prompt-iteration01.md`.
+Current assignment `cc-prompt-iteration01.md` is accepted. No active CC work remains in this slice.
+
+## Closure
+
+Accepted at source `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5` after independent CDC reproduction and report completion. All eight rows are done. See `cdc-verification.md` and `cdc-retrospective.md`. The source remains a local branch candidate awaiting Duncan’s integration decision.
