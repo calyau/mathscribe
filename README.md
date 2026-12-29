@@ -25,3 +25,21 @@ The grammar accepts decimal numbers, single ASCII letter variables, parentheses,
 Parsing is limited to 4096 bytes, 64 opening parentheses and 64 operator characters. Parsing and evaluation return typed errors. Evaluation checks all supplied bindings in order, then visits the expression from left to right. Extra finite, unique bindings are allowed. Division by either sign of zero, nonpositive logarithm arguments and non-finite numbers are errors.
 
 Run `cargo test --locked` for the public API tests and documentation examples. The crate is available under the MIT license.
+
+## Worked evaluations
+
+A successful record owns the source, all supplied bindings in caller order, the raw result and both symbolic and substituted renderings. It remains usable after the expression and caller inputs are dropped or changed.
+
+```rust
+use mathscribe::Expression;
+
+fn main() -> Result<(), mathscribe::Error> {
+    let expression = Expression::parse("1200 * log2(b / a)")?;
+    let record = expression.evaluate_record(&[("a", 1111.908652527544), ("b", 1177.3150438526939)])?;
+    assert!(record.to_latex(2)?.ends_with(r"\approx 98.95"));
+    assert!((record.value() - 98.95459223036794).abs() < 1e-9);
+    Ok(())
+}
+```
+
+The worked fragment uses actual operands in their shortest round-trip decimal spelling and groups negative bindings, including negative zero. Written literals and explicit groups are retained. The final approximation uses 0–15 decimal places, rounding the represented binary64 value to nearest with ties to even. A rounded negative zero retains its sign. Larger precision returns `Error::InvalidPrecision`. Evaluation errors match `evaluate()`, and a failed evaluation produces no record. The stored value remains unrounded.

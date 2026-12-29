@@ -5,11 +5,16 @@
 //! let expression = Expression::parse("log2(b / a)")?;
 //! assert_eq!(expression.evaluate(&[("a", 1.0), ("b", 8.0)])?, 3.0);
 //! assert_eq!(expression.to_latex(), r"\log_{2}\left(\frac{b}{a}\right)");
+//! let record = expression.evaluate_record(&[("a", 1.0), ("b", 8.0)])?;
+//! assert_eq!(record.value(), 3.0);
+//! assert!(record.to_latex(2)?.ends_with(r"\approx 3.00"));
 //! # Ok::<(), mathscribe::Error>(())
 //! ```
 
+mod evaluation;
 mod expression;
 
+pub use evaluation::Evaluation;
 pub use expression::Error;
 use expression::Node;
 
@@ -48,6 +53,22 @@ impl Expression {
     /// division by zero, an invalid logarithm domain or non-finite arithmetic.
     pub fn evaluate(&self, bindings: &[(&str, f64)]) -> Result<f64, Error> {
         expression::evaluate(&self.root, bindings)
+    }
+
+    /// Evaluate and retain an immutable snapshot of the successful calculation.
+    ///
+    /// # Errors
+    ///
+    /// Returns the same errors as [`Self::evaluate`]. No record is produced on failure.
+    pub fn evaluate_record(&self, bindings: &[(&str, f64)]) -> Result<Evaluation, Error> {
+        let (value, substituted) = expression::evaluate_substituted(&self.root, bindings)?;
+        Ok(Evaluation::new(
+            self.source.clone(),
+            value,
+            bindings,
+            self.to_latex(),
+            substituted,
+        ))
     }
 
     /// Render a LaTeX fragment without math delimiters.

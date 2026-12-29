@@ -22,6 +22,8 @@ pub enum Error {
     DivisionByZero,
     /// A logarithm argument is nonpositive.
     LogDomain,
+    /// The requested number of decimal places exceeds 15.
+    InvalidPrecision,
     /// A literal, binding or arithmetic result is not finite.
     NonFinite,
 }
@@ -37,6 +39,7 @@ impl fmt::Display for Error {
             Self::MissingBinding(name) => write!(f, "missing binding: {name}"),
             Self::DivisionByZero => f.write_str("division by zero"),
             Self::LogDomain => f.write_str("logarithm requires a positive argument"),
+            Self::InvalidPrecision => f.write_str("decimal places must be between 0 and 15"),
             Self::NonFinite => f.write_str("non-finite number"),
         }
     }
@@ -135,6 +138,11 @@ fn lower(ast: Ast) -> Result<Node, Error> {
 }
 
 pub(crate) fn evaluate(root: &Node, bindings: &[(&str, f64)]) -> Result<f64, Error> {
+    let values = prepare_bindings(bindings)?;
+    visit(root, &values)
+}
+
+fn prepare_bindings<'a>(bindings: &[(&'a str, f64)]) -> Result<HashMap<&'a str, f64>, Error> {
     let mut values = HashMap::with_capacity(bindings.len());
     for &(name, value) in bindings {
         if values.insert(name, value).is_some() {
@@ -144,7 +152,18 @@ pub(crate) fn evaluate(root: &Node, bindings: &[(&str, f64)]) -> Result<f64, Err
             return Err(Error::NonFinite);
         }
     }
-    visit(root, &values)
+    Ok(values)
+}
+
+pub(crate) fn evaluate_substituted(
+    root: &Node,
+    bindings: &[(&str, f64)],
+) -> Result<(f64, String), Error> {
+    let values = prepare_bindings(bindings)?;
+    let value = visit(root, &values)?;
+    let mut output = String::new();
+    write_latex(root, &mut output, Some(&values));
+    Ok((value, output))
 }
 
 fn visit(node: &Node, values: &HashMap<&str, f64>) -> Result<f64, Error> {
@@ -182,39 +201,56 @@ fn visit(node: &Node, values: &HashMap<&str, f64>) -> Result<f64, Error> {
 
 pub(crate) fn latex(root: &Node) -> String {
     let mut output = String::new();
-    write_latex(root, &mut output);
+    write_latex(root, &mut output, None);
     output
 }
 
-fn write_latex(node: &Node, out: &mut String) {
+fn write_latex(node: &Node, out: &mut String, values: Option<&HashMap<&str, f64>>) {
     match node {
-        Node::Number(text, _) | Node::Variable(text) => out.push_str(text),
+        Node::Number(text, _) => out.push_str(text),
+        Node::Variable(name) => {
+            if let Some(value) = values.and_then(|map| map.get(name.as_str())) {
+                write_operand(*value, out);
+            } else {
+                out.push_str(name);
+            }
+        }
         Node::Group(inner) => {
             out.push_str(r"\left(");
-            write_latex(inner, out);
+            write_latex(inner, out, values);
             out.push_str(r"\right)");
         }
         Node::Log2(inner) => {
             out.push_str(r"\log_{2}\left(");
-            write_latex(inner, out);
+            write_latex(inner, out, values);
             out.push_str(r"\right)");
         }
         Node::Binary(Op::Divide, left, right) => {
             out.push_str(r"\frac{");
-            write_latex(left, out);
+            write_latex(left, out, values);
             out.push_str("}{");
-            write_latex(right, out);
+            write_latex(right, out, values);
             out.push('}');
         }
         Node::Binary(op, left, right) => {
-            write_latex(left, out);
+            write_latex(left, out, values);
             out.push_str(match op {
                 Op::Add => " + ",
                 Op::Subtract => " - ",
                 Op::Multiply => r" \cdot ",
                 Op::Divide => unreachable!("division handled separately"),
             });
-            write_latex(right, out);
+            write_latex(right, out, values);
         }
+    }
+}
+
+fn write_operand(value: f64, out: &mut String) {
+    if value.is_sign_negative() {
+        out.push_str(r"\left(");
+        out.push_str(&value.to_string());
+        out.push_str(r"\right)");
+    } else {
+        out.push_str(&value.to_string());
     }
 }
