@@ -55,8 +55,12 @@ The **Delivery** section records the actual baseline. **Contract** and **Recipe*
 
 ## Assignment history
 
-- Initial `cc-prompt.md` · 2026-12-29 · active. Prepared before Autonomous Mode, then reconciled before first issue with Duncan’s explicit model, transport and branch authorization. The earlier unissued text remains in Git history. CDC created the feature branch and dispatches CC directly. CC receives source/index ownership and this slice’s closing report only, returning both at proposed closure. All baseline, grammar, numeric, notation and validation contracts above remain binding.
+- Initial `cc-prompt.md` · 2026-12-29 · returned for review. Prepared before Autonomous Mode, then reconciled before first issue with Duncan’s explicit model, transport and branch authorization. The earlier unissued text remains in Git history. CDC created the feature branch and dispatches CC directly. CC receives source/index ownership and this slice’s closing report only, returning both at proposed closure. All baseline, grammar, numeric, notation and validation contracts above remain binding.
 
 ## Author readiness
 
 CDC rechecked clean source and planning revisions, the empty Rust baseline, installed Rust 1.95.0 and the prepared public/error/grammar contract. The existing source README, licence and ignore file were read completely. The manifest and explicit file list make implementation and independent review executable. S02’s reversed logarithm, S03’s grouping and S06’s zero-domain witnesses discriminate plausible invalid implementations. The authorized workflow update leaves the approved capability and tests intact. No unresolved consequential decision blocks Slice 01.
+
+- `cc-prompt-iteration01.md` · 2026-12-29 · active. Predecessor `cc-prompt.md`. Complete the missing artifact inventory and bubble-up for S08. Source evidence at afdc309 is independently reproduced and retained unchanged.
+
+Current assignment is `cc-prompt-iteration01.md`.
