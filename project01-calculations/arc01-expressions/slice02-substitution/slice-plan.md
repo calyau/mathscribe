@@ -1,6 +1,6 @@
 # Slice 02 · Substitute actual operands
 
-**Prepared · v1.0** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and baseline
 
@@ -56,4 +56,8 @@ CDC inspected every baseline file and independently replayed its gates. The requ
 
 ## Assignment history
 
-- Initial `cc-prompt.md` · 2026-12-29 · active. Baseline afdc309. CC exclusively owns source/index and this slice’s closing report during dispatch. CDC suspends planning mutations until explicit return. Current assignment is `cc-prompt.md`.
+- Initial `cc-prompt.md` · 2026-12-29 · accepted. Baseline afdc309. CC exclusively owns source/index and this slice’s closing report during dispatch. CDC suspends planning mutations until explicit return. Current assignment `cc-prompt.md` is accepted with no pending CC work.
+
+## Closure
+
+All seven rows accepted after independent reproduction at `bf4c242eac24262b9479f03ff71e916b725ebde1`. See `cdc-verification.md` and `cdc-retrospective.md`. No scope or arc-sequence change was required. Main integration remains Duncan’s decision.

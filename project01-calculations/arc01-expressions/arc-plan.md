@@ -1,6 +1,6 @@
 # Arc 01 · Expressions and explanations
 
-**Active · v1.1 · Autonomous Mode through this arc** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Active · v1.3 · Autonomous Mode through this arc** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 Give a Rust author a numerical value, its authored symbolic form and a worked substitution without requiring a book, chart or external data file. Preserve the mathematical choices an author makes, particularly the ratio, grouping and base. Deliver a documented example and tests with each public increment.
 
@@ -18,7 +18,7 @@ CDC records each accepted revision before deriving the next baseline. Resolve fi
 
 ## Current execution
 
-Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Slice 01 is accepted locally at `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5`. All eight rows passed independent review, with a report-only correction preserved. The accepted scalar surface is the baseline for Slice 02. Current assignment is `slice02-substitution/cc-prompt.md` at its issuing planning commit.
+Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Slice 01 is accepted locally at `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5`. All eight rows passed independent review, with a report-only correction preserved. The accepted scalar surface is the baseline for Slice 02. Slice 02 is accepted locally at `bf4c242eac24262b9479f03ff71e916b725ebde1`. All seven rows passed independent review. Current assignment is `slice03-calculations/cc-prompt.md` at its issuing planning commit.
 
 ## Version History
 
@@ -27,3 +27,5 @@ Use the [project authorization](../project-plan.md#arc-01-execution-authorizatio
 - v1.1 · 2026-12-29 · Arc 01 execution authorized in Autonomous Mode with separate CC, CDC slice review and fresh-context composition gate.
 
 - v1.2 · 2026-12-29 · Slice 01 accepted at afdc309. Report completion resolved by iteration 01. No capability, sequence or scope change was needed. Open Slice 02 from the accepted scalar surface.
+
+- v1.3 · 2026-12-29 · Slice 02 accepted at bf4c242 with immutable records and faithful substitution. No capability, sequence or scope change was needed. Open Slice 03 from that accepted surface.
