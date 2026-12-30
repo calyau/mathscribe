@@ -231,3 +231,7 @@ Prior independent evidence and the F01 reproduction remain in cdc-verification.m
 1. The authored-document increment retains its numeric, source, resolver and notation behavior, with owned row handles and private sharing at local source 6930b66b537b456de801393472a555e2063043e1.
 2. No new slice or resequencing is needed. The public pointer identity observation no longer applies to the corrected API. Shallow Debug avoids expanding shared ancestry.
 3. Scope as specified versus delivered retains the complete authored-document contract and corrects the sharing boundary. Historical intake deviation remains disclosed. Generated domains, replay and package proof remain assigned to later slices. No supporting artifacts or remote actions.
+
+## CDC closing follow-through
+
+Implementation is independently accepted in [cdc-verification.md](cdc-verification.md). CDC completed the linked [retrospective](cdc-retrospective.md), all ledger dispositions and arc bubble-up after ownership return. The earlier CC proposed-status sections remain historical.

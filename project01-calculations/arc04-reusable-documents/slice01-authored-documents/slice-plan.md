@@ -1,6 +1,6 @@
 # Slice 01 · Authored documents
 
-**Status · v1.3** · Accepted and closed locally at6930b66b537b456de801393472a555e2063043e1. Final assignment cc-prompt-iteration02.md, independently accepted after the second refinement. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
+**Status · v1.3** · Accepted and closed locally at 6930b66b537b456de801393472a555e2063043e1. Final assignment cc-prompt-iteration02.md, independently accepted after the second refinement. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
 
 A Rust host can evaluate the unchanged founding harmonics TOML and an unrelated named dependent document. It controls resolution and obtains owned columns/selections, actual substituted operands, definition and predicate notation and clear errors. Include parse/validate/evaluate APIs, docs and runnable host example now. Generated domains, replay and final package consumer belong to the next slices, without weakening the current source-preservation/ownership boundary.
 
@@ -37,7 +37,7 @@ Artifacts none expected. The canonical closing-report.md records intake, actual 
 - v1.0 · Initial authored-document open set.
 - v1.1 · Independent review reproduced the source and native gates, and retained a focused selected-coordinate notation defect plus disclosed intake deviation for correction. Product scope and all eight rows unchanged.
 
-- 2026-12-29 · cc-prompt-iteration02.md · Predecessor cc-prompt-iteration01.md. Second refinement for the guideline review's public sharing-wrapper finding. Returned and independently accepted at6930b66b537b456de801393472a555e2063043e1.
+- 2026-12-29 · cc-prompt-iteration02.md · Predecessor cc-prompt-iteration01.md. Second refinement for the guideline review's public sharing-wrapper finding. Returned and independently accepted at 6930b66b537b456de801393472a555e2063043e1.
 - v1.2 · Guideline applicability review surfaced API-07 and AP-20. Keep sharing private behind owned row handles, preserving existing Arc03 APIs and current numeric/notation contracts. No new capability or slice.
 
 - v1.3 · Final source independently accepted, eight rows done, retrospective complete and Slice01 bubbled up. No new scope or sequencing change.

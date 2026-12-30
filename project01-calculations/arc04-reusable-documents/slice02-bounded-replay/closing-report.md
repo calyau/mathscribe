@@ -75,3 +75,15 @@ Document::data_request now returns Option for the exclusive generated input kind
 1. The bounded-replay increment is available at local source 732842d328e771d15f125e49a4cb63831a97976e. Public tests and the replay example demonstrate generated domains, pinned replay, complete provenance and display settings alongside the unchanged chapter and unrelated population.
 2. No new slice or resequencing is proposed. Exact path bytes and signed-zero parameter bits matter to identity. The generated input's internal JSON representation is explicitly described by its provenance.
 3. Scope as specified versus delivered covers all Slice02 obligations, including the intentional data_request optionality. Package consumption and final chapter composition remain assigned to Slice03. No supporting artifacts or deferred Slice02 capabilities.
+
+## Iteration 01 · Reading coverage completion
+
+Current assignment cc-prompt-iteration01.md at planning f6942af2e994e04d9de2323f76ef6730dfec4e79. Source remains 732842d328e771d15f125e49a4cb63831a97976e. Requested OpenAI gpt-6-luna high, backend identity unverified. First of five refinements, evidence only.
+
+Loaded the complete current prompt, CDC verification, initial prompt's reading manifest and original intake section. Read the complete canonical collaboration-framework/knowledge/engineering-methods/guides/01-engineering-methodology.md Autonomous Mode, lines 330–554, in contiguous reads 330–432, 433–506 and 507–554. The initial Slice02 report explicitly attested 330–432. Earlier Slice01 records mention 507–554, which does not establish a complete Slice02 read. The original report and its extent remain unchanged. Lines 433–506 are newly loaded for this completion, with the full section read now. This does not retroactively satisfy pre-edit intake.
+
+Applicability. The authorized endpoint is local Arc04 with independent review and retrospectives, and the project plan explicitly records the role/model choices. CDC owns staffing and integrated acceptance. CC owns the assigned implementation and returned its source and report for review. This completion owns only the Slice02 closing report, with source and build outputs stable under CDC. The adaptive-arrangement rules support the existing two-contributor separation and preserve the fresh composition gate. They do not authorize a model substitution, scope change, self-acceptance or reset of the five-pass limit. CDC owns independent review, correction disposition and closure. The evidence-only refinement preserves the original source, native results and row evidence. No external action, unauthorized staffing change or product defect was identified in this bounded applicability check. The historical reading-extent gap remains a process finding for CDC's retrospective disposition.
+
+## CDC closing follow-through
+
+Implementation is independently accepted in [cdc-verification.md](cdc-verification.md). CDC completed the linked [retrospective](cdc-retrospective.md), all ledger dispositions and arc bubble-up after ownership return. The earlier CC proposed-status sections remain historical.
