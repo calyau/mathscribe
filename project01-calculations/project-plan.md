@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.2** · Arc 01 accepted and closed locally. Project 01 remains active. Subsequent arcs remain outlines awaiting their own authorization.
+**Status · v1.3** · Arc 01 accepted and pushed for review. Arc 02 active in Autonomous Mode. Arcs 03–05 remain outlines awaiting their own authorization.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -13,7 +13,7 @@ A downstream Rust author can load the chapter 65 example, compute a series, publ
 | Arc | Uses | Capability delivered in the crate |
 |---|---|---|
 | [01 · Expressions and explanations](arc01-expressions/arc-plan.md) | Initial repository and scalar examples | A compiled scalar expression yields a value and LaTeX from the same meaning. A worked example shows the actual substitution. |
-| 02 · Ordered data | Accepted expression and error contracts | Bind named fields and nested JSON, validate coordinates, support neighbours and return ordered series with lineage. Demonstrate all 32 intervals and all 33 raw rows. |
+| [02 · Ordered data](arc02-ordered-data/arc-plan.md) | Accepted expression and error contracts | Bind named fields and nested JSON, validate coordinates, support neighbours and return ordered series with lineage. Demonstrate all 32 intervals and all 33 raw rows. |
 | 03 · Selection and aggregation | Ordered series and validity domains | Add predicates, first match, filters and simple reductions with mathematical descriptions. Expose selected operands and distinguish empty results. Demonstrate both piano questions. |
 | 04 · Reusable documents | Bound definitions, predicates and scalar parameter overrides | Implement versioned TOML and a host data resolver, validate dependencies and produce a reproducible immutable evaluation. Include bounded generated domains. Ship the chapter fixture, provenance and a non-music example. |
 | 05 · Publishing from Rust | Evaluated document and worked examples | Expose prose references, table projections, numerical series and selected annotations alongside LaTeX and MathML. Build a documented consumer using the packaged crate, replay parameter changes and reconcile all views. |
@@ -22,7 +22,7 @@ The first usable increment is Arc 01 Slice 01. An author can already evaluate an
 
 ## Boundaries and authority
 
-The following founding relay arrangement is superseded for Arc 01 only by the execution authorization below. Duncan owns scope, architecture changes, integration and release decisions. Default two-contributor workflow for project01. Sofie is CDC for design, instructions, independent slice review and continuity. Duncan relays the assignment to a separate implementing CC and returns CC's proposed result. Use `cdc-verification.md` for independent slice checks. Keep proposed changes separate from accepted or integrated results. An independent reviewer or Duncan checks arc composition. Project closure requires independent review and Duncan's decision. Escalate changed assumptions or contracts before affected work. No autonomous execution, push, tag or registry publication is implied.
+The following founding relay arrangement is superseded within each explicitly authorized arc by its execution authorization below. Duncan owns scope, architecture changes, integration and release decisions. Default two-contributor workflow for project01. Sofie is CDC for design, instructions, independent slice review and continuity. Duncan relays the assignment to a separate implementing CC and returns CC's proposed result. Use `cdc-verification.md` for independent slice checks. Keep proposed changes separate from accepted or integrated results. An independent reviewer or Duncan checks arc composition. Project closure requires independent review and Duncan's decision. Escalate changed assumptions or contracts before affected work. No autonomous execution, push, tag or registry publication is implied.
 
 The [design](design.md) defines exclusions. Richer Unicode input, CSV, user functions, general algebra and dimensional analysis remain possible later work. Each arc owns user documentation, examples, diagnostics and testing for the capability it introduces.
 
@@ -43,7 +43,23 @@ The Two-Contributor Workflow remains active. CDC records slice review in `cdc-ve
 
 Arc 01 is closed at source `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235` on `feature/scalar-expression`. All three planned slices and 23 child rows are done, with CDC slice review, fresh independent composition acceptance and completed slice/arc retrospectives. The [arc closing report](arc01-expressions/closing-report.md) and [independent gate](arc01-expressions/cdc-verification.md) establish this local outcome. Project P01 is done. P02–P10 remain open with their original larger guarantees.
 
-The crate can calculate a scalar value, preserve its authored symbolic definition, substitute actual operands and render a named worked explanation with escaped metadata. A real external consumer of the extracted local package demonstrates both named contexts and changed inputs. The roadmap needs no capability or sequencing amendment. This accepted API is available for future authorized Arc 02 planning, whose detail remains unopened. Main integration, registry publication, release and project acceptance are still Duncan’s decisions. The Autonomous Mode endpoint has been reached and no contributor work remains active.
+The crate can calculate a scalar value, preserve its authored symbolic definition, substitute actual operands and render a named worked explanation with escaped metadata. A real external consumer of the extracted local package demonstrates both named contexts and changed inputs. The roadmap needs no capability or sequencing amendment. This accepted API is available for future authorized Arc 02 planning, whose detail remains unopened. Main integration, registry publication, release and project acceptance are still Duncan’s decisions. The Arc 01 Autonomous Mode endpoint was reached and its contributor assignments completed. The new Arc 02 authorization below governs current work.
+
+## Arc 02 execution authorization
+
+Duncan explicitly requested “let’s push both the feature and planning branches, and then let’s dive into Arc 02 in Autonomous Mode, same models and settings as Arc 01, all the way through without pausing unless we hit issues”. The Operator relay pushed and verified feature/scalar-expression at `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235` and planning at `c09d33acfdf833936ba897372bf8136a61961f5c` before this execution. CDC inspected clean worktrees and created `feature/ordered-data` from that accepted source. Main remains `2808c716164de0a5dd51db67e255ce1789c9c561`.
+
+The authorized endpoint is complete local Arc 02, including architecture and slice planning, implementation, bounded corrections, independent reviews, local commits, all slice/arc retrospectives and project P02 bubble-up. No further push, merge, PR, main edit, publication or Arc 03 work is authorized. This supersedes prior arc-specific execution limits only for the new approved endpoint. Project acceptance and integration remain Duncan’s decisions.
+
+| Role | Explicitly approved model/settings | Context and authority |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol high | `/root/cdc` owns architecture, planning, slice review and arc assembly. |
+| CC | OpenAI gpt-6-luna high | `/root/cdc/cc` implements preserved assignments. |
+| Fresh composition CDC | OpenAI gpt-6.1-sol high | A new no-history context will independently review the assembled arc at its final gate. |
+
+Use the Two-Contributor Workflow with direct Autonomous Mode handoffs. CDC owns planning/index. During each issued assignment CC exclusively owns source/index and only that slice’s closing-report.md in planning, with CDC planning mutations suspended until explicit ownership return. A fresh arc reviewer will own only its verification record and generated build outputs while CDC suspends planning writes. Independent slice verification uses cdc-verification.md. Preserve every issued prompt, correction and failed attempt. Existing five-pass limits apply. Every local commit includes both established Codex and Billo AI co-author trailers. Local commands trigger no publishing pipeline. Revalidate state on each handoff.
+
+Arc 01’s recommendations apply to authoring and review. Every displayed data line derives from its actual value and metadata, exact boundary witnesses name byte counts, full affected modules are inspected after edits, return contracts name inventory and all three bubble-up questions, and real package consumers establish the distribution boundary. Parent CDC explicitly confirmed typed field bindings for Arc 02 and required the path to author-style next(frequency_hz) in Arc 04 to remain recorded. It also required original binary64 numeric fidelity across all nested fixture values, lineage before/after reordering and justified unit-step versus irregular successor notation.
 
 ## Version History
 
@@ -52,3 +68,5 @@ The crate can calculate a scalar value, preserve its authored symbolic definitio
 - v1.1 · 2026-12-29 · Duncan authorized Autonomous Mode through Arc 01. Recorded selected models, dedicated branch, stable ownership and unchanged external-action gates before implementation.
 
 - v1.2 · 2026-12-29 · Arc 01 bubbled up after fresh independent composition acceptance at 4a9875d. P01 done, local package and external consumer verified, all closing retrospectives complete. Roadmap and future scope unchanged.
+
+- v1.3 · 2026-12-29 · Duncan authorized full local Arc 02 after both prior branches were pushed. Recorded unchanged selected models, dedicated ordered-data branch, ownership, independent gates and preservation recommendations.
