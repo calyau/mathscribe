@@ -271,3 +271,118 @@ the initial CDC evidence.
 
 Source/index and this planning-report ownership are explicitly released
 to CDC. [CDC retrospective](cdc-retrospective.md) remains a pending duty.
+
+## Iteration 02 · pre-edit intake and readback
+
+Assignment [cc-prompt-iteration02.md](cc-prompt-iteration02.md), planning
+`f10952874b0493788435587974f13d35cdcb4b4a`, source clean on
+`feature/publishing` at `37227dfd1b4cd6a5d0f7a23b84bd0d75220fc8ec`.
+CC owns source/index and this report. CDC suspends planning writes.
+Read current prompt, slice plan and ledger, CDC verification, both earlier
+prompts and this report, arc plan/ledger, project design and Arc05
+authorization. Read complete src/mathml.rs (102 lines),
+src/document/publication/math.rs (257), tests/mathml.rs (326) and
+tests/publishing_composition.rs (220). The framework, Rust and visual-design
+guidance and required sections were loaded in the preceding pass. The same
+guidance applies to this isolated typed-rendering boundary. Earlier numerical
+and four older-consumer evidence is retained at 37227df, with no new claim of
+independent reproduction.
+
+F03: CDC's native WebKit observation in the verification record and
+/private/tmp/mathscribe-publishing.WAXQFR/spacing/webkit-inspection.json
+shows zero visible gap between the rounded number and unit. The current
+worked and cell paths prepend a literal space inside mtext, which WebKit
+trims. Introduce one internal helper that emits a positive 0.1667em mspace
+followed by an mtext containing the exact escaped unit. Call it from both
+paths. Preserve the rounded number, approximation sign, operands, domain,
+LaTeX, error behavior and all host/layout changes. Adapt the two text
+expectations that previously included the literal space, and structurally
+verify the unit's immediately preceding sibling and exact text in both public
+paths, including hostile text. Native visual gap verification remains CDC's
+responsibility. No fixture or numerical owner changes are indicated.
+
+## Iteration 02 · proposed return
+
+Assignment [cc-prompt-iteration02.md](cc-prompt-iteration02.md), planning
+`f10952874b0493788435587974f13d35cdcb4b4a`. Source
+`b5e3a69291c853e399bf307c0e43ce043c6019a0` on
+`feature/publishing`, parent `37227dfd1b4cd6a5d0f7a23b84bd0d75220fc8ec`.
+Only `src/mathml.rs`, `src/document/publication/math.rs` and
+`tests/mathml.rs` changed. Git parsed both adjacent trailers
+
+```
+Co-authored-by: Codex <noreply@openai.com>
+Co-authored-by: Billo AI <ai-engineering@billo.systems>
+```
+
+F03 is addressed by a shared internal unit helper emitting
+`<mspace width="0.1667em"/>` before exact escaped unit text. Both worked
+and cell paths use it. Structural tests check the immediate predecessor,
+unit text, numeric result, hostile labels and existing invalid-text
+behavior. An attempted invalid-control-unit render test encountered the
+existing schema validation at parse time. The corrected test asserts
+that boundary, and the existing invalid-cell tests retain their typed
+render errors. All gates passed after correction.
+
+## Iteration 02 · ledger accounting
+
+| Row | Proposed status | Evidence |
+|---|---|---|
+| S01 | done | Prior numeric reconciliation at 6c938a8/37227df remains applicable to unchanged numeric owners. All 33 raw rows, 32 intervals and 202 typed cells/origins match the prior packaged HTML. |
+| S02 | done | Source edit/replay and reader wording unchanged. All 17 MathML roots match prior output after reversing the eight explicit unit separators. |
+| S03 | done | Three clipped views and hidden successors unchanged. Full table populations and SVG match prior output. |
+| S04 | done | Existing generated/population computation and all rates unchanged. Rendered MathML changes only in unit spacing; full native test and example gates rerun. |
+| S05 | done | Both public MathML paths test exact unit text, preceding positive mspace and numeric results, including hostile unit text. Existing XML failure and precision tests pass. |
+| S06 | proposed | F03 structural repair in both paths. Native desktop/mobile and measured visible gap remain CDC verification duties. Prior F01/F02 evidence is preserved at 37227df. |
+| S07 | proposed | Fresh clean package and actual new consumer passed at b5e3a69. Four older consumer results were independently reproduced at 37227df and are proposed retained because their numerical/LaTeX paths do not call these MathML functions. Final applicability and independent package gate remain reviewer decisions. |
+| S08 | proposed | All eight rows, pre-edit readback, findings, identities, inventory and bubble-up preserved. Independent acceptance and retrospective remain pending. |
+
+## Iteration 02 · gates and package
+
+`cargo fmt --check`, `cargo check --all-targets --locked --offline`,
+`cargo test --locked --offline`, `cargo clippy --all-targets --locked --offline -- -D warnings`
+and `RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --locked --offline`
+passed. Parsed target counts were
+`[0,3,7,5,3,3,15,5,7,2,5,2,6,5,5,5,6]` with 78 integration tests
+and six doctests, 84 total. All ten examples passed, including mathml,
+publication and publishing. Source example HTML:
+`/private/tmp/mathscribe-publishing-iteration02.fbjzUQ/publication.html`.
+
+The unchanged documented clean-package recipe passed after commit.
+Cargo packaged 63 files, checked 59 tracked files against Git, matched
+the clean VCS commit, original manifest and lock, and resolved the extracted
+manifest in the new external consumer. Its copied source matches the
+packaged example. Existing optional package metadata warning persists.
+
+- Archive `/private/tmp/mathscribe-publishing.gHET1T/mathscribe-0.1.0.crate`
+- Archive SHA-256 `405057ca3be3e201f8e1efd1cbb6cf778f6891a25c6eba1c39a801aacf48633d`
+- Extracted package `/private/tmp/mathscribe-publishing.gHET1T/mathscribe-0.1.0`
+- Consumer `/private/tmp/mathscribe-publishing.gHET1T/consumer`
+- HTML `/private/tmp/mathscribe-publishing.gHET1T/publication.html`
+- HTML SHA-256 `e91de8f8f7b1b03667b83324242dba82b0748b3a46a8a6425cbb76253ac6fffc`
+
+ElementTree inspected all 33 complete rows, 32 intervals, three five-row
+clipped views and both two-row population tables. All 202 typed cell
+values/origins and the SVG match the prior HTML. All 17 MathML roots match
+after reversing the eight explicit unit separators for comparison.
+Native gap measurement remains pending. Source/index clean.
+
+## Iteration 02 · supporting artifacts
+
+No durable supporting artifacts added by CC. New actual package, consumer
+and HTML retained above. Previous HTML and native previews remain at their
+original paths and source identities.
+
+## Iteration 02 · Bubble-up to the arc
+
+1. The Slice03 publication and packaged consumer now emit explicit native
+   unit spacing at `b5e3a69`, with full native Rust gates and the actual
+   new consumer passing. Independent browser use remains pending.
+2. No arc scope, sequence or architecture change is proposed. Native
+   rendering exposed a narrow presentation defect in the existing adapter.
+3. The planned capability, data, reader explanation, layout and packaging
+   remain intact. F03's structural fix is delivered. Final native visual
+   checks and independent acceptance remain pending. Project P06–P10 stay open.
+
+Source/index and this planning-report ownership are explicitly released to
+CDC. [CDC retrospective](cdc-retrospective.md) remains pending.

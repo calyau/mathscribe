@@ -1,6 +1,6 @@
 # Arc 05 · Publishing from Rust
 
-**Status · v1.2 · active**. Source baseline `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`; planning baseline `b80a814efaee8bc96685c4277b05cd0b6f7e39f2`. Feature branch `feature/publishing`. Governing [project authorization](../project-plan.md#arc-05-execution-authorization), [design](../design.md), [proposal](../../artifacts/mathscribe-proposal.md) and [ledger](ledger.md). Prior Arc 04 is integrated. CDC /root/cdc05 and separate CC use the approved models and direct handoffs. This arc ends at local closure; project acceptance remains separate.
+**Status · v1.3 · awaiting fresh composition**. Source baseline `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`; planning baseline `b80a814efaee8bc96685c4277b05cd0b6f7e39f2`. Feature branch `feature/publishing`. Governing [project authorization](../project-plan.md#arc-05-execution-authorization), [design](../design.md), [proposal](../../artifacts/mathscribe-proposal.md) and [ledger](ledger.md). Prior Arc 04 is integrated. CDC /root/cdc05 and separate CC use the approved models and direct handoffs. This arc ends at local closure; project acceptance remains separate.
 
 An ordinary Rust publisher can ask one immutable evaluated document for structured prose references and formatted values, table projections of raw and derived fields, numeric series/chart coordinates, selected annotations with lineage, equations, actual substitutions, results and selections in both LaTeX and sound MathML. Formatting and clipping change a view, never mathematical meaning, global first match or available successor. The packaged crate supports the entire unchanged chapter specimen, an actual 100→90 edit, generated and unrelated reuse, failures, precision and replay.
 
@@ -33,3 +33,5 @@ CDC independently checks each actual diff, intake and per-row evidence, records 
 - v1.1 · 2026-12-30 · Slice01 independently accepted at `1044983c47867531105a8e68ebe9488a5a849fbc`. Eight rows and retrospective complete. Intake timing deviation preserved; no capability or sequence change. Slice02 opens against this accepted API.
 
 - v1.2 · 2026-12-30 · Slice 02 independently accepted at 3a0aec3116a53a85079882cc5a8358385417e0b1, seven rows and retrospective complete. No architecture, capability or sequence change. The final example will emit polished self-contained offline HTML, as explicitly confirmed by Duncan’s relay, with retained local WebKit previews.
+
+- v1.3 · 2026-12-30 · Slice 03 accepted at b5e3a69291c853e399bf307c0e43ce043c6019a0 after native reader/layout/unit-spacing corrections, complete consumer/native review and retrospective. All 23 child rows are accepted. No capability/sequence change; fresh arc gate and final CDC/P05 follow-through remain.
