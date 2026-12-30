@@ -1,6 +1,6 @@
 # Slice 03 · Chapter and package composition
 
-**Status · v1.0** · Open. Current assignment cc-prompt.md, initial pass. Source `732842d328e771d15f125e49a4cb63831a97976e` on feature/reusable-documents, main b872337c2b30d85983cf499832823dffcb99d227. [Arc](../arc-plan.md), [ledger](ledger.md).
+**Status · v1.1** · Accepted and closed locally. Final assignment cc-prompt.md, initial implementation pass. Source `732842d328e771d15f125e49a4cb63831a97976e` on feature/reusable-documents, main b872337c2b30d85983cf499832823dffcb99d227. [Arc](../arc-plan.md), [ledger](ledger.md).
 
 A downstream Rust host uses the actual extracted local package to load the exact original chapter document, inspect complete physical inputs/derived results and both questions, perform the actual100→90 source edit and resolver-free replay, compare all128 ideal coordinates and32 input-derived intervals, and run the unrelated population. Its own manifest/lockfile/metadata establish the distribution boundary. Complete composition tests and a reusable shipped procedure/program land now. This closes the last planned child but not the fresh independent arc gate or project acceptance. No publishing adapter/MathML or remote action.
 
@@ -30,4 +30,9 @@ CDC inspected accepted lifecycle, bounded input/provenance implementation, all n
 
 ## Assignment history
 
-- 2026-12-29 · cc-prompt.md · Initial chapter/package composition, no predecessor. Current active assignment.
+- 2026-12-29 · cc-prompt.md · Initial chapter/package composition, no predecessor. Returned and independently accepted.
+
+## Version History
+
+- v1.0 · Initial chapter/package assignment.
+- v1.1 · Accepted at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` with all eight rows, complete package/native evidence and retrospective. Arc composition gate remains pending.

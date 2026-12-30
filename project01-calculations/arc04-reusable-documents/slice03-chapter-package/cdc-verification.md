@@ -1,0 +1,24 @@
+# Slice 03 CDC verification
+
+**Accepted locally at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`.** CDC /root/cdc04 independently checked CC's final source after explicit ownership release. Source feature/reusable-documents, main `b872337c2b30d85983cf499832823dffcb99d227`. Planning assignment8228b65b94b7446d4df1855ee523ac2f90530180. No CDC source edits.
+
+Read complete new503-line composition tests,220-line host example and69-line consumer procedure, manifest/README/bounded-guide diff and full CC report. Unchanged core owners retain their complete Slice02 source review and current native/package proof. All66 integration tests,6 doctests, fmt/check, all-target Clippy/rustdoc warnings denied and all seven examples passed independently. Exact source fixtures retain original TOML aeee4051d5e900c27a7d621877cb4b073186b9a533ed81f298c01731ab3da8b5 and JSON b259211e8547f9c5cd3678e5cca6e6947ee66745dc82aad1cea5b5ca4d3596a5.
+
+Independent clean package list/build passed. Archive `db025f0d8c1dcd8cd4d3e90243eaa85d3a0705888c75ee0b13ee3e2509f93c0e` contains52 members. Python compared every one of the50 tracked source correspondences, mapping the original manifest to Cargo.toml.orig, and checked normalized package/MSRV/dependency pins/features plus exact Cargo.lock. Only normalized Cargo.toml and generated .cargo_vcs_info are the additional representations. VCS Git SHA is `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`, clean, path_in_vcs empty. No tracked file is omitted. Optional Cargo documentation/homepage/repository metadata warnings remain informational and unchanged in scope.
+
+All four shipped shell procedures were extracted and run unchanged under /bin/sh, independently generating their own lockfiles and validating actual extracted dependency metadata. All exit0. Actual roots are document /private/tmp/mathscribe-document-consumer.Z5WhlB/consumer, scalar /private/tmp/mathscribe-consumer.JSaTyv/consumer, ordered /private/tmp/mathscribe-ordered-consumer.180mpD/consumer and selection /private/tmp/mathscribe-selection-consumer.HvpYRu/consumer. Each resolves mathscribe0.1.0 to its own parent extraction, not this checkout. Document/selection hosts have only mathscribe plus pinned serde_json1.0.157; other hosts only mathscribe. Independent metadata and lockfile queries confirm those actual projects. Same lock digests as CC are distinct independent observations, not a reused run.
+
+A full consumer-stdout query at /private/tmp/mathscribe-s03-cdc-reconcile.py checks all33 raw rows,96 interval outputs,192 source operands,128 ideal outputs,24 supplied names,3 viewport statements,4 population rates and32 physical comparisons across the three runs. Every value/path/coordinate/original and ordered position/digest is matched to actual supplied records or an independent formula. Header source digests and effective parameters distinguish the actual source edit from replay. All three interval series are bit-identical, source and replay SHA match, edited SHA differs, and all three run identities differ. Zero exclusions/errors. Logs /private/tmp/mathscribe-s03-cdc-*.log and scripts remain inspectable temporary execution witnesses. This is actual extracted-package evidence.
+
+| Row | Final status | Reproduced evidence |
+|---|---|---|
+| S01 | done | Full33/297/32 population native witness and actual package outputs, every selected origin and supplied name. |
+| S02 | done | Actual unique100→90 edit without overrides, separate pinned replay, actual17→19/98.95→88.80, unchanged repeat and full interval bits/definition. |
+| S03 | done | Complete permutation, changed content/labels, contextual failures and old snapshots; real view24→25/global-first preservation. |
+| S04 | done | Full128 formulas and32 physical comparisons, actual non-music rates/positions/dependencies/scale replay. |
+| S05 | done | Runnable shipped host, complete consumer block and bounded guide, accurate README/package metadata. |
+| S06 | done | Complete clean archive/source/manifest/VCS reconciliation and actual independent consumer. |
+| S07 | done | Current native gates/seven examples and all three prior extracted consumers. |
+| S08 | done | Eight rows, preserved intake/failures/report, actual inventories, parsed trailers and all three bubble-up answers. |
+
+All eight opening rows equal eight done dispositions. No product finding, deferral, no-op or silent drop remains. The final source was stable through every run. Source/index clean and both adjacent trailers parsed. Unaccepted local candidate amendments reported by CC precede the final handoff/package; accepted earlier source and issued prompt history are unchanged. No new capability, slice or sequencing change is needed. [Retrospective](cdc-retrospective.md) completes this child, and the arc now needs its separate fresh composition gate before P04 acceptance. No publication, main mutation, remote action or Arc05 work occurred.
