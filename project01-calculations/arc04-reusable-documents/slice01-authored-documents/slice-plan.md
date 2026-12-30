@@ -1,6 +1,6 @@
 # Slice 01 · Authored documents
 
-**Status · v1.0** · Open for CC implementation. Current assignment cc-prompt.md, initial pass. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
+**Status · v1.1** · Open for corrective CC implementation. Current assignment cc-prompt-iteration01.md, first refinement pass. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
 
 A Rust host can evaluate the unchanged founding harmonics TOML and an unrelated named dependent document. It controls resolution and obtains owned columns/selections, actual substituted operands, definition and predicate notation and clear errors. Include parse/validate/evaluate APIs, docs and runnable host example now. Generated domains, replay and final package consumer belong to the next slices, without weakening the current source-preservation/ownership boundary.
 
@@ -28,4 +28,11 @@ Artifacts none expected. The canonical closing-report.md records intake, actual 
 
 ## Assignment history
 
-- 2026-12-29 · cc-prompt.md · Initial implementation, no predecessor. Issued for the complete authored-document increment. Current assignment active.
+- 2026-12-29 · cc-prompt.md · Initial implementation, no predecessor. Issued for the complete authored-document increment. Returned at c13edae38725b310e2f4abea17498fb685aadeb6, independently reviewed with S05/S08 corrections pending.
+
+- 2026-12-29 · cc-prompt-iteration01.md · Predecessor cc-prompt.md. First refinement for actual-coordinate intermediate notation and missing-guide applicability review. Current assignment active.
+
+## Version History
+
+- v1.0 · Initial authored-document open set.
+- v1.1 · Independent review reproduced the source and native gates, and retained a focused selected-coordinate notation defect plus disclosed intake deviation for correction. Product scope and all eight rows unchanged.
