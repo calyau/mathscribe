@@ -1,8 +1,8 @@
 # Arc 04 · Reusable documents
 
-**Status · v1.3** · All three children accepted locally,24 child rows done. Fresh independent arc composition is pending. Source feature/reusable-documents starts at b872337c2b30d85983cf499832823dffcb99d227. Planning remains the canonical orphan worktree. [Project authorization](../project-plan.md#arc-04-execution-authorization), [design](../design.md), [ledger](ledger.md).
+**Status · v1.4** · Closed locally at source `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` on `feature/reusable-documents`. All three children, 24 child rows and eight arc criteria are done. Fresh independent composition, all child/arc retrospectives and project P04 follow-through are complete. Was v1.3 with children accepted and fresh composition pending. Planning remains the canonical orphan worktree. [Project authorization](../project-plan.md#arc-04-execution-authorization), [design](../design.md), [ledger](ledger.md).
 
-A Rust host loads one versioned TOML document, supplies data through its resolver, evaluates named dependent definitions and selections, and retains an immutable replayable result with complete provenance. The unchanged original chapter specimen is a required user input. Bounded inclusive generated domains and an unrelated measurement must use the same meaning. This is a local candidate capability, not a release or project acceptance.
+A Rust host loads one versioned TOML document, supplies data through its resolver, evaluates named dependent definitions and selections, and retains an immutable replayable result with complete provenance. The unchanged original chapter specimen is a required user input. Bounded inclusive generated domains and an unrelated measurement must use the same meaning. This capability is accepted locally. Duncan retains release and project acceptance authority. See the [final close](closing-report.md), [fresh gate](cdc-verification.md) and [arc retrospective](cdc-retrospective.md).
 
 ## Slice breakdown
 
@@ -26,7 +26,7 @@ The host resolver receives both the calculation's supplied location and authored
 
 Symbols accept a single ASCII letter or the explicitly supported Greek τ, plus the existing optional 1–16 ASCII alphanumeric subscript. Emit τ as \tau with a safe token boundary. n_s and n_r are structured subscripts. Unspecified names render as escaped text. Index uses the supplied coordinate symbol and n+1 only under the accepted validated unit-step condition, otherwise successor. Render definition, predicate and worked rows from validated meaning and actual operands. Preserve full precision and source/coordinate/original-position lineage. Text is escaped at LaTeX output. Units are labels only.
 
-Slice 02 will add a mutually exclusive [domain] with variable/start/end/step, all safe integers, positive step and checked inclusive count <=4096 before allocation. Start<=end, exact endpoint inclusion when reachable, no requirement that the step divide the span. Reject both data and domain or neither. Use generated ordered rows behind the same numeric/ordering boundary, explicit generated provenance and no fake external source. The generated 1..128 ideal interval expression is 1200 * log2((n + 1) / n), with 128 results, and every first 32 compared to JSON within1e-9 cents.
+Slice 02 will add a mutually exclusive [domain] with variable/start/end/step, all safe integers, positive step and checked inclusive count <=4096 before allocation. Start<=end, exact endpoint inclusion when reachable, no requirement that the step divide the span. Reject both data and domain or neither. Use generated ordered rows behind the same numeric/ordering boundary, explicit generated provenance and no fake external source. The generated 1..128 ideal interval expression is 1200 * log2((n + 1) / n), with 128 results, and every first 32 compared to JSON within 1e-9 cents.
 
 ## Verification and ownership
 
@@ -41,6 +41,8 @@ Native gates at each source candidate are fmt --check, cargo check/test --offlin
 - v1.2 · 2026-12-29 · Slice02 accepted at `732842d328e771d15f125e49a4cb63831a97976e` with full bounded domain, replay/provenance/display and non-music evidence. One evidence-only extent completion preserved. Scope and three-slice sequence unchanged.
 
 - v1.3 · 2026-12-29 · Slice03 accepted at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` after complete clean package/consumer and native evidence. All planned children and retrospectives complete. Scope and sequence unchanged; arc composition now awaits fresh independent review.
+
+- v1.4 · 2026-12-30 · Closed after fresh independent composition accepted the assembled three-slice capability at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. All 24 child and eight arc rows are done, all retrospectives complete and P04 updated. Final status/readability supersedes the pending assembly. Issued assignment below is preserved. Scope and sequence unchanged.
 
 ## Fresh independent composition assignment
 

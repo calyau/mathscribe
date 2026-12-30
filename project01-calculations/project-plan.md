@@ -1,8 +1,8 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.7** · Arcs 01–03 are accepted and merged to main. Arc 04 is active under the authorization below. Arc 05 remains an outline awaiting authorization.
+**Status · v1.8** · Arcs 01–03 are accepted and merged to main. Arc 04 is accepted locally at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` on `feature/reusable-documents`, with P04 done. Was v1.7 with Arc 04 active. Arc 05 remains an outline awaiting authorization, and P05–P10 remain open.
 
-Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
+Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The founding source baseline was `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. That founding revision contained a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
 ## Definition of done
 
@@ -15,7 +15,7 @@ A downstream Rust author can load the chapter 65 example, compute a series, publ
 | [01 · Expressions and explanations](arc01-expressions/arc-plan.md) | Initial repository and scalar examples | A compiled scalar expression yields a value and LaTeX from the same meaning. A worked example shows the actual substitution. |
 | [02 · Ordered data](arc02-ordered-data/arc-plan.md) | Accepted expression and error contracts | Bind named fields and nested JSON, validate coordinates, support neighbours and return ordered series with lineage. Demonstrate all 32 intervals and all 33 raw rows. |
 | [03 · Selection and aggregation](arc03-selection-aggregation/arc-plan.md) | Ordered series and validity domains | Add predicates, first match, filters and simple reductions with mathematical descriptions. Expose selected operands and distinguish empty results. Demonstrate both piano questions. |
-| 04 · Reusable documents | Bound definitions, predicates and scalar parameter overrides | Implement versioned TOML and a host data resolver, validate dependencies and produce a reproducible immutable evaluation. Include bounded generated domains. Ship the chapter fixture, provenance and a non-music example. |
+| [04 · Reusable documents](arc04-reusable-documents/arc-plan.md) | Bound definitions, predicates and scalar parameter overrides | Implement versioned TOML and a host data resolver, validate dependencies and produce a reproducible immutable evaluation. Include bounded generated domains. Ship the chapter fixture, provenance and a non-music example. |
 | 05 · Publishing from Rust | Evaluated document and worked examples | Expose prose references, table projections, numerical series and selected annotations alongside LaTeX and MathML. Build a documented consumer using the packaged crate, replay parameter changes and reconcile all views. |
 
 The first usable increment is Arc 01 Slice 01. An author can already evaluate and typeset a logarithmic ratio. Plan further slices when their inputs are accepted. A plugin may proceed against a specific accepted capability. Neither plugin is a prerequisite for this library.
@@ -107,6 +107,16 @@ Two contributors with direct Autonomous Mode handoffs and Expedited Mode. Source
 
 The accepted typed evaluator, JSON numeric fidelity, ordering, comparisons and exact bounded mean remain owners of meaning. The new frontend may add mapping and document orchestration, not a competing arithmetic/comparison/reduction implementation. The unchanged founding TOML must work, including dotted midi.number, next(frequency_hz) and symbols n, f, m, τ, I, n_s, n_r. The arc plan details delivery without narrowing the roadmap or original example. Prior recommendations apply to actual printed data, full affected module review, discriminating tests, stable ownership, exact boundary witnesses, complete row and bubble-up accounting, package identity and preserved history.
 
+## Accepted local Arc 04 outcome
+
+Arc 04 is closed at source `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` on `feature/reusable-documents`. All three slices, 24 child criteria and eight arc criteria are done after independent slice review, a fresh composition gate and all required retrospectives. The [arc close](arc04-reusable-documents/closing-report.md), [fresh verification](arc04-reusable-documents/cdc-verification.md) and [retrospective](arc04-reusable-documents/cdc-retrospective.md) establish this local result. P04 is done alongside P01–P03. P05–P10 retain their original open guarantees.
+
+The crate loads schema 1 TOML through a host-controlled document-relative resolver, validates ordered named dependencies and evaluates the unchanged original chapter document. Source text, typed operand origins and immutable replay provenance remain attached to each run. Effective parameter overrides, bounded inclusive generated domains and the unrelated population example share the accepted arithmetic, comparison and exact mean owners. Original symbols and actual-coordinate worked notation are preserved.
+
+Current evidence includes 66 integration tests, six doctests, seven examples and four unchanged consumer procedures through actual extracted packages. Full checks cover 33 original rows, 297 numeric bits, 32 physical intervals, all 128 ideal values and complete selected populations. The actual 100→90 source edit moves first 17/18 at 98.95 cents to 19/20 at 88.80 cents. First repeated pair 22/23 remains MIDI 90 with supplied F♯6 names. The full ideal comparison has maximum absolute error 3.694822225952521e-13 cents, within the required 1e-9 tolerance.
+
+No capability or sequence change is needed, and nothing promised for Arc 04 is deferred. Historical intake deviations and repaired findings remain explicit in the linked records. Final readable summaries supersede the pending assembly without rewriting issued assignments. Main remains `b872337c2b30d85983cf499832823dffcb99d227`. This local endpoint authorizes no further integration, remote action or Arc 05 work, and no contributor assignment remains active. Duncan retains release and project acceptance authority. Evidence remains limited to the local Rust/Cargo 1.95 host and bounded finite binary64 contract. Publishing views, remote CI, registry publication and project acceptance remain open.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -124,3 +134,5 @@ The accepted typed evaluator, JSON numeric fidelity, ordering, comparisons and e
 - v1.6 · 2026-12-29 · Arc 03 bubbled up after fresh independent composition at b872337c2b30d85983cf499832823dffcb99d227. P03 done, all closing retrospectives and seven arc rows complete; prior integrated outcomes clarified. Preserved planning trailer formatting history under explicit disposition. Roadmap and future scope unchanged.
 
 - v1.7 · 2026-12-29 · Duncan integrated and pushed Arc 03, then authorized full local Arc 04 with unchanged approved models. Recorded dedicated branch, serial ownership and external-action boundary before execution.
+
+- v1.8 · 2026-12-30 · Arc 04 bubbled up after fresh independent composition accepted `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. P04 done, all 24 child and eight arc criteria reconciled, and all retrospectives complete. Clarified founding baseline and final reader-facing status. Preserved issued history. No scope or sequence change, and Arc 05 remains unopened.
