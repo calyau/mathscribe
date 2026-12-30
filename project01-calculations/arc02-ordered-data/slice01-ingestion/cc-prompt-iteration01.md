@@ -1,0 +1,9 @@
+# Slice 01 report reconciliation · iteration 01
+
+Complete a report-only provenance correction for S08. Source candidate is a438b8fe9b57ef03381adeaaae05c99aa558eb. CDC inspected all new source and tests, independently regenerated the complete 297-cell fixture witness, replayed all eleven gates successfully and compared every packaged source-corresponding file to source. No implementation repair is requested.
+
+Required-full inputs are this prompt, slice-plan.md, ledger.md and closing-report.md at the issuing planning revision. Check the actual source HEAD and unchanged branch/status. Record the current identities, complete read extents and a short correction readback in an iteration-labelled section. The original cc-prompt.md authority and selected models remain binding. Required-data and new dependency intake are none.
+
+The Bubble-up to the arc paragraph contains a malformed redundant candidate hash with an extra ab segment. The primary Proposed candidate and scope section has the correct hash. Preserve the initial report observations and append a clear correction identifying the exact authoritative candidate from git rev-parse HEAD, the affected paragraph and the transcription error. Do not repeat or regenerate the behavioral evidence. State that all eight original row dispositions remain proposed done pending CDC acceptance and no source change occurred. This makes the report’s provenance resolution explicit while preserving its history.
+
+You exclusively own only this slice closing-report.md until explicit return. Source/index is read-only. CDC suspends planning writes. No builds, source changes, staging or commits, further remote action or later-slice implementation. Return directly to /root/cdc with the report correction and explicit ownership release. CDC will retain its independently reproduced source evidence because source and required inputs are unchanged.

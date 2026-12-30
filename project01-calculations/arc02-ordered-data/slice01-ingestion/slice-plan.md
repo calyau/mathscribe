@@ -88,4 +88,6 @@ CDC inspected the accepted source, full fixture, dependency APIs and the explici
 
 ## Assignment history
 
-- Initial cc-prompt.md · 2026-12-29 · active, based on 4a9875d. CC owns source/index and this slice’s closing report during dispatch. CDC suspends planning writes until explicit return. Current assignment is cc-prompt.md.
+- Initial cc-prompt.md · 2026-12-29 · returned for review, based on 4a9875d. CC owns source/index and this slice’s closing report during dispatch. CDC suspends planning writes until explicit return. Initial assignment is cc-prompt.md.
+
+- cc-prompt-iteration01.md · 2026-12-29 · active. Predecessor cc-prompt.md. Reconcile a malformed duplicate candidate hash in the report, retaining reproduced source evidence at a438b8f. Current assignment is cc-prompt-iteration01.md.
