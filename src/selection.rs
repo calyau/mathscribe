@@ -24,7 +24,7 @@ pub enum Comparison {
 }
 
 impl Comparison {
-    fn test(self, left: f64, right: f64) -> bool {
+    pub(crate) fn test(self, left: f64, right: f64) -> bool {
         match self {
             Self::Less => left < right,
             Self::LessOrEqual => left <= right,
@@ -35,7 +35,7 @@ impl Comparison {
         }
     }
 
-    fn latex(self) -> &'static str {
+    pub(crate) fn latex(self) -> &'static str {
         match self {
             Self::Less => "<",
             Self::LessOrEqual => r"\le",

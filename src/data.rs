@@ -545,3 +545,19 @@ impl OrderedRow {
         }
     }
 }
+
+impl OrderedRow {
+    pub(crate) fn contains_path(&self, path: &str) -> bool {
+        let mut value = &self.record;
+        for segment in path.split('.') {
+            let Json::Object(object) = value else {
+                return false;
+            };
+            let Some(child) = object.get(segment) else {
+                return false;
+            };
+            value = child;
+        }
+        true
+    }
+}

@@ -110,14 +110,14 @@ impl Magnitude {
     }
 }
 
-fn exact_mean(rows: &[SeriesRow]) -> Option<f64> {
-    if rows.is_empty() {
+pub(crate) fn exact_mean(values: impl ExactSizeIterator<Item = f64>) -> Option<f64> {
+    if values.len() == 0 {
         return None;
     }
     let mut positive = Magnitude::zero();
     let mut negative = Magnitude::zero();
-    for row in rows {
-        let value = row.value();
+    let count = values.len() as u64;
+    for value in values {
         if value.is_sign_negative() {
             negative.add_float(value);
         } else {
@@ -135,7 +135,6 @@ fn exact_mean(rows: &[SeriesRow]) -> Option<f64> {
             (negative, 1u64 << 63)
         }
     };
-    let count = rows.len() as u64;
     let remainder = magnitude.divide(count);
     Some(f64::from_bits(
         sign | magnitude.rounded_bits(remainder, count),
@@ -177,7 +176,7 @@ impl SelectionEvaluation {
     /// A negative nonzero mean that rounds to zero produces negative zero.
     /// An empty selection returns None.
     pub fn mean(&self) -> Option<f64> {
-        exact_mean(self.rows())
+        exact_mean(self.rows().iter().map(SeriesRow::value))
     }
 
     fn reduction_prefix(&self) -> String {

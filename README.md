@@ -199,3 +199,17 @@ reductions on sensor readings.
 The [selection consumer procedure](docs/selection-consumer.md) builds the
 local package and runs the actual example from an independent extracted
 dependency. The host example uses serde_json to read supplied note names.
+
+## Authored documents
+
+Run `cargo run --offline --locked --example documents` to evaluate the unchanged
+chapter TOML through a host-controlled filesystem resolver. The example
+canonicalizes the requested path and checks it against the chapter root.
+The library itself performs no I/O.
+
+`Document::parse(location, source)` retains the original text and validates
+schema, expressions and dependencies. `evaluate` takes a resolver and optional
+parameter overrides, returning an owned snapshot. Columns retain full precision,
+typed operand origins and symbolic and worked LaTeX. Selections retain their
+complete valid domains and matches, with an optional first match. See
+[authored documents](docs/documents.md) for the contract and limits.

@@ -178,3 +178,10 @@ impl Expression {
         expression::latex(&self.root)
     }
 }
+
+mod document;
+pub use document::{
+    DataRequest, DataResolver, Document, DocumentColumn, DocumentError, DocumentEvaluation,
+    DocumentMatch, DocumentOperand, DocumentOrigin, DocumentReference, DocumentRow,
+    DocumentSelection, FieldOrigin, ParameterOrigin,
+};
