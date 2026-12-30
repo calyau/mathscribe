@@ -1,6 +1,6 @@
 # Slice 03 · Reproducible complete chapter calculation
 
-**Prepared · v1.0** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and baseline
 
@@ -40,4 +40,8 @@ CDC inspected the actual accepted library, all series tests, examples and helper
 
 ## Assignment history
 
-- Initial cc-prompt.md · 2026-12-29 · active, based on 3148aae6abe13e5f5b764daf9800e3f3e0c48c5f. CC owns source/index and this slice closing-report.md until explicit return, while CDC suspends planning writes. Current assignment is cc-prompt.md.
+- Initial cc-prompt.md · 2026-12-29 · accepted, based on 3148aae6abe13e5f5b764daf9800e3f3e0c48c5f. CC owns source/index and this slice closing-report.md until explicit return, while CDC suspends planning writes. Current assignment cc-prompt.md is accepted, with no pending CC work.
+
+## Closure
+
+All eight rows accepted at `cab904a18712722c625e549c5a0cb4f52385b996` after independent full gate, source and external-consumer reproduction. No correction or capability change was required. See cdc-verification.md and cdc-retrospective.md. Fresh arc composition remains a separate gate.
