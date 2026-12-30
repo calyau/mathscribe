@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.10** · Arcs 01–04 are accepted and merged to main at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. Arc 05 is accepted locally at `b5e3a69291c853e399bf307c0e43ce043c6019a0` on `feature/publishing`. P01–P05 are done. P06–P10 remain open for independent project review and Duncan’s sign-off. Was v1.9 with Arc 05 active.
+**Status · v1.11** · All five arcs are on main at `b5e3a69`. Project review is in progress. P01–P05 are done. P06–P10 remain open. Previously Arc 05 was accepted locally.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The founding source baseline was `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. That founding revision contained a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -143,6 +143,12 @@ Both CDC and a fresh reviewer reproduced 78 integration tests, six doctests, ten
 
 Native WebKit checks at desktop and narrow widths confirm actual rendering and reachable results, including the repaired explicit unit separator. Wording/layout/unit-space findings are closed, and historical intake/count/report-clarity issues remain honestly dispositioned. No capability is missing or deferred, and no new arc or roadmap change is needed. Main remains the integrated Arc 04 revision. No further remote, integration or release action occurred. Local Arc 05 authority has reached its endpoint and all contributor mutation ownership is released. Independent project composition and Duncan’s sign-off remain pending; local arc acceptance does not close P06–P10 or publish the crate.
 
+## Project review and decision
+
+On 30 December 2026 Duncan requested integration of Arc 05, the main and planning pushes and project close-out. GitHub confirmed main `b5e3a69291c853e399bf307c0e43ce043c6019a0` and planning `21b68a09b7aad82c0e53c05e16a6781bac0c48ba` after the atomic push. Earlier arc endpoints and integration statements describe their respective dates.
+
+Use the existing two-contributor project gate. Sofie (`/root`) assembles the [project report](closing-report.md), maintains this planning worktree and checks the original contract. The source remains fixed on clean main. The implementing contributors are recorded in the five arc plans. A fresh context (`/root/project_reproduction`) independently checks the assembly against the commits, source and a new downstream execution, with temporary build outputs only. Attribute that reproduction in the report. No new implementation arc is started. Preserve the separate project retrospective and Duncan’s explicit P10 decision. This local review does not authorize another push, a release or plugin work.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -166,3 +172,5 @@ Native WebKit checks at desktop and narrow widths confirm actual rendering and r
 - v1.9 · 2026-12-30 · Duncan integrated and pushed Arc 04, then authorized complete local Arc 05 with unchanged role models/settings. Recorded dedicated branch, serial ownership, direct typed MathML and unchanged independent project/release gates before implementation.
 
 - v1.10 · 2026-12-30 · Arc 05 bubbled up after fresh independent composition accepted b5e3a69291c853e399bf307c0e43ce043c6019a0. P05 done; all 23 child/eight arc rows and retrospectives complete. Linked evidence for still-open P06–P10, with independent project/Duncan gates preserved. No roadmap change or further integration/publication.
+
+- v1.11 · 2026-12-30 · Integrated Arc 05 and opened the original project gate after both remote revisions were verified. No change to the definition of done.
