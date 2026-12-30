@@ -1,3 +1,16 @@
+//! Load ordered data from owned JSON bytes.
+//!
+//! ```
+//! use mathscribe::{InputSource, OrderedData};
+//! let bytes = br#"[{"n":2,"v":4.5},{"n":1,"v":3.0}]"#;
+//! let source = InputSource::new("measurements", "v1", "sample", bytes)?;
+//! let data = OrderedData::from_json(source, "", "n", Some(1))?;
+//! assert!(data.has_unit_step());
+//! assert_eq!(data.rows()[0].original_index(), 1);
+//! assert_eq!(data.rows()[0].number("v")?, 3.0);
+//! # Ok::<(), mathscribe::DataError>(())
+//! ```
+
 //! Evaluate and typeset the same authored scalar expression.
 //!
 //! ```
@@ -24,10 +37,14 @@
 //! ```
 
 mod calculation;
+mod data;
+mod data_error;
 mod evaluation;
 mod expression;
 
 pub use calculation::{CalculationEvaluation, ScalarCalculation};
+pub use data::{InputSource, OrderedData, OrderedRow, SourceIdentity};
+pub use data_error::{DataError, DataErrorKind};
 pub use evaluation::Evaluation;
 pub use expression::Error;
 use expression::Node;

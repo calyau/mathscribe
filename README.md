@@ -66,3 +66,11 @@ fn main() -> Result<(), mathscribe::Error> {
 Identifiers begin with an ASCII letter and contain up to 64 ASCII letters, digits, underscores or hyphens. Display symbols are one ASCII letter with an optional underscore and 1–16 ASCII alphanumeric subscript characters. Descriptions contain 1–1024 UTF-8 bytes and unit labels 1–64 bytes. Control characters are rejected. The evaluation owns its metadata and underlying scalar trace.
 
 See [the packaged consumer procedure](docs/packaged-consumer.md) to exercise the locally built crate from a separate project.
+
+## Ordered JSON data
+
+Run `cargo run --locked --example ordered` for a nested measurement example. Supply bytes and explicit source, version and schema labels to `InputSource`. The source identity includes a SHA-256 digest of the exact bytes. The schema label is host-declared metadata.
+
+`OrderedData::from_json` resolves object paths, checks exact integer coordinates and sorts rows while retaining their original zero-based positions. A positive declared step is checked on actual adjacent pairs. `has_unit_step()` requires a declared step of one and at least two rows. Numeric fields are read through `OrderedRow::number` with checked binary64 conversion. Plain integers must lie within ±9007199254740991. Decimal and exponent tokens retain their spelling until conversion. Overflow and nonzero underflow are errors.
+
+Paths use dotted ASCII object names, with up to 16 segments and 255 bytes. Literal dotted keys that collide with descent are ambiguous. Duplicate JSON members are rejected throughout the document. Input bytes are limited to 1 MiB, container depth to 64 and records to 4096. Errors expose available source, field, original index and coordinate context. The library performs no file I/O.

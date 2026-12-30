@@ -9,3 +9,6 @@ readme = "README.md"
 
 [dependencies]
 eqn-parser = "=0.3.0"
+serde = "=1.0.228"
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision", "float_roundtrip", "raw_value"] }
+sha2 = "=0.10.9"
