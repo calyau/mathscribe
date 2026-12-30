@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.8** · Arcs 01–03 are accepted and merged to main. Arc 04 is accepted locally at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` on `feature/reusable-documents`, with P04 done. Was v1.7 with Arc 04 active. Arc 05 remains an outline awaiting authorization, and P05–P10 remain open.
+**Status · v1.9** · Arcs 01–04 are accepted and merged to main at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. Arc 05 is active under the authorization below. Was v1.8 with Arc 04 accepted locally and Arc 05 unopened. P01–P04 are done; P05–P10 remain open.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The founding source baseline was `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. That founding revision contained a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -16,7 +16,7 @@ A downstream Rust author can load the chapter 65 example, compute a series, publ
 | [02 · Ordered data](arc02-ordered-data/arc-plan.md) | Accepted expression and error contracts | Bind named fields and nested JSON, validate coordinates, support neighbours and return ordered series with lineage. Demonstrate all 32 intervals and all 33 raw rows. |
 | [03 · Selection and aggregation](arc03-selection-aggregation/arc-plan.md) | Ordered series and validity domains | Add predicates, first match, filters and simple reductions with mathematical descriptions. Expose selected operands and distinguish empty results. Demonstrate both piano questions. |
 | [04 · Reusable documents](arc04-reusable-documents/arc-plan.md) | Bound definitions, predicates and scalar parameter overrides | Implement versioned TOML and a host data resolver, validate dependencies and produce a reproducible immutable evaluation. Include bounded generated domains. Ship the chapter fixture, provenance and a non-music example. |
-| 05 · Publishing from Rust | Evaluated document and worked examples | Expose prose references, table projections, numerical series and selected annotations alongside LaTeX and MathML. Build a documented consumer using the packaged crate, replay parameter changes and reconcile all views. |
+| [05 · Publishing from Rust](arc05-publishing/arc-plan.md) | Evaluated document and worked examples | Expose prose references, table projections, numerical series and selected annotations alongside LaTeX and MathML. Build a documented consumer using the packaged crate, replay parameter changes and reconcile all views. |
 
 The first usable increment is Arc 01 Slice 01. An author can already evaluate and typeset a logarithmic ratio. Plan further slices when their inputs are accepted. A plugin may proceed against a specific accepted capability. Neither plugin is a prerequisite for this library.
 
@@ -117,6 +117,22 @@ Current evidence includes 66 integration tests, six doctests, seven examples and
 
 No capability or sequence change is needed, and nothing promised for Arc 04 is deferred. Historical intake deviations and repaired findings remain explicit in the linked records. Final readable summaries supersede the pending assembly without rewriting issued assignments. Main remains `b872337c2b30d85983cf499832823dffcb99d227`. This local endpoint authorizes no further integration, remote action or Arc 05 work, and no contributor assignment remains active. Duncan retains release and project acceptance authority. Evidence remains limited to the local Rust/Cargo 1.95 host and bounded finite binary64 contract. Publishing views, remote CI, registry publication and project acceptance remain open.
 
+## Arc 05 execution authorization
+
+Duncan requested “Fantastic!! :-D Okay, let's merge Arc 04 to main, push main and planning, and then dive into Arc 05 in Autonomous Mode, same models and settings as Arc 04, all the way through without pausing unless we hit issues :-)”. The relay verified main `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739` and planning `b80a814efaee8bc96685c4277b05cd0b6f7e39f2` on the remote. CDC inspected both clean and created `feature/publishing` from main before implementation.
+
+The endpoint is complete local Arc 05, including serial usable slices, corrections, independent review, local commits, real package consumers, closing retrospectives and P05 bubble-up. No further push, PR, merge, publication, main edits or changes to other repositories are authorized. Independent project composition and Duncan's sign-off remain separate gates. P06–P10 retain their original guarantees and remain open after arc completion pending their project-scale review. Arc evidence will be linked for that review.
+
+| Role | Explicitly approved model and settings | Context / responsibility |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol high | /root/cdc05: architecture, plans, independent slice review and assembly. |
+| CC | OpenAI gpt-6-luna high | /root/cdc05/cc: implementation under preserved prompts. |
+| Fresh composition CDC | OpenAI gpt-6.1-sol high | Separate no-history context for the final independent arc gate. |
+
+Two-Contributor Workflow, direct Autonomous Mode handoffs and Expedited Mode apply. Source is `/Users/oubiwann/lab/calyau/mathscribe`; orphan planning is `.worktrees/planning`. CDC owns planning/index. During each CC handoff CC exclusively owns source/index and that slice's closing-report.md in planning, while CDC suspends planning writes. Ownership returns explicitly. Fresh review owns only its verification record and build/temporary outputs while CDC suspends writes. Use cdc-verification.md for independent slice/arc evidence. Preserve all issued prompts and findings, with the existing five-pass limit. Derive commit IDs from Git. Every local commit has adjacent Codex and Billo AI co-author trailers in one paragraph, verified by Git's parser. Writes to this repository require sandbox escalation in this environment; existing authorization covers these local edits. Local Cargo/Git commands trigger no external pipeline.
+
+The accepted evaluator, immutable data, comparison, exact mean and captured replay remain owners of meaning. Publishing projects the same evaluated run into structured references, table cells, numeric series and annotations. Direct MathML walks the typed expression tree and bound references; it does not recover numbers or meaning from displayed TeX. Keep numeric precision separate from view formatting and preserve raw/derived lineage, truthful valid domains, global selections and hidden successors. No mdBook, Plotters or music dependency enters the library. The [Arc 04 retrospective](arc04-reusable-documents/cdc-retrospective.md) informs concrete point-of-use checks, bounded intake, complete worked forms, full affected-module review and actual package use.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -136,3 +152,5 @@ No capability or sequence change is needed, and nothing promised for Arc 04 is d
 - v1.7 · 2026-12-29 · Duncan integrated and pushed Arc 03, then authorized full local Arc 04 with unchanged approved models. Recorded dedicated branch, serial ownership and external-action boundary before execution.
 
 - v1.8 · 2026-12-30 · Arc 04 bubbled up after fresh independent composition accepted `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. P04 done, all 24 child and eight arc criteria reconciled, and all retrospectives complete. Clarified founding baseline and final reader-facing status. Preserved issued history. No scope or sequence change, and Arc 05 remains unopened.
+
+- v1.9 · 2026-12-30 · Duncan integrated and pushed Arc 04, then authorized complete local Arc 05 with unchanged role models/settings. Recorded dedicated branch, serial ownership, direct typed MathML and unchanged independent project/release gates before implementation.

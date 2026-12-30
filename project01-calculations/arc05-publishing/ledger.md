@@ -1,0 +1,12 @@
+# Arc 05 · Acceptance
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+|---|---|---|---|---|---|---|---|
+| A01 | Structured views slice accepted | Inspect slice01 rows and independent gate. | correctness-grade | Slice 01 | open | | |
+| A02 | Mathematical publishing slice accepted | Inspect slice02 rows and independent gate. | correctness-grade | Slice 02 | open | | |
+| A03 | Packaged publication slice accepted | Inspect slice03 rows and independent gate. | correctness-grade | Slice 03 | open | | |
+| A04 | One run supplies all structured and formatted views without numeric duplication | Reconcile complete chapter cells/series/prose/annotations against raw and derived owners. | correctness-grade | Roadmap 05 / design | open | | |
+| A05 | LaTeX and sound MathML preserve meaning and actual substitutions | Parse XML and check operation structure, coordinates, grouping, escaping and actual HTML use. | correctness-grade | Design / proposal | open | | |
+| A06 | Changes and clipping preserve exact dependencies and domains | Actual threshold-only edit and replay, complete equality populations, hidden successor 25 and global offscreen selection. | correctness-grade | Proposal | open | | |
+| A07 | Real package demonstrates independent reusable publishing | Extract clean package, run documented consumer outside source, generated/non-music/failure/precision/replay probes and existing consumers. | correctness-grade | Project DoD | open | | |
+| A08 | Independent arc composition and all closing duties complete | Fresh gate, child and arc retrospectives, findings disposition and P05 bubble-up; project gates stay open. | correctness-grade | Framework | open | | |
