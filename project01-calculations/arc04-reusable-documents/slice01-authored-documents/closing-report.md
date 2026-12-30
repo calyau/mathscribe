@@ -116,3 +116,62 @@ Public naming uses DocumentReference for decoded token locations and DocumentOri
 1. Slice01 delivers the arc-plan's authored document increment at local source c13edae38725b310e2f4abea17498fb685aadeb6. The unchanged chapter and unrelated sensor execute through the public host resolver with typed results, full lineage and notation. Native gates and the documents example pass.
 2. No new slice or resequencing is proposed. Source spans distinguish literal document offsets from decoded expression token offsets. Shared derived rows use Arc to bound lineage duplication.
 3. Scope as specified versus delivered includes parsing, binding, evaluation, source-preserving notation, overrides, docs, example and tests. No intentional product scope drop. Generated domains, replay and package consumption remain in their assigned later slices. Intake reading deviation and development failures are recorded above for review.
+
+## Iteration 01 · Intake before correction
+
+Assignment cc-prompt-iteration01.md at planning 575fce3dee35da0ce4103e674ba6a789fdb18a7c. Source c13edae38725b310e2f4abea17498fb685aadeb6 clean on feature/reusable-documents. Requested OpenAI gpt-6-luna high, backend identity unverified. First of five refinements. Initial intake deviation remains recorded above and cannot be repaired retroactively.
+
+Loaded current prompt, slice-plan, ledger, cdc-verification and prior closing-report in full. Read initial prompt's reading manifest and paths/gates/return, and arc-plan architecture and verification sections. Loaded actual source document.rs lines 1–1249, frontend.rs 1–276, tests/documents.rs 1–658, docs/documents.md and examples/documents.rs in full from the clean candidate.
+
+Canonical skills under codex-home/skills were loaded before correction. Rust entrypoint was previously reread fully. Full named sections loaded in rust-guidelines/guides/03-error-handling.md lines 6–167 (EH01–04 individually) and 444–565 (EH12–14), 02-api-design.md 809–894 (API26–28), 05-type-design.md 168–297 (TD05–07), 13-documentation.md 6–167 (DC01–05). In 11-anti-patterns.md the full summary 2073–2188 and full AP02–04,06–10,12–13,18–20,24–25,32–33,42,44,47,49,54,59–60 were loaded as bounded section reads. Relevant input, ownership, error and public API sections were reviewed against the actual changed code.
+
+Workflow sections loaded in collaboration-framework/knowledge/engineering-methods/guides/01-engineering-methodology.md 26–73,85–157,330–432,507–554; 07-implementation-prompt-authoring.md 305–406; project-management/guides/README.md 130–179; work-verification/guides/03-row-closure.md 1–81; project-management/guides/04-closing-slices.md 43–83. The first sections cover role ownership, autonomous authority, stable inputs, correction and intake. The closing sections cover attestation, independent acceptance and bubble-up. Relevant original prompt/arc sections and changed source were read in full as specified above. No new trait or ownership API is proposed, so additional conditional trait/ownership guidance is untriggered.
+
+Readback before source edits. S05 requires a general column statement and a separate worked statement whose intermediate symbols identify actual operand coordinates. src/document.rs currently builds the general labeled Evaluation once per row and to_latex reuses it. F01 can compute a second symbolic fragment using Compiled::latex and the existing typed operands at that anchor, preserving scalar evaluation and substitutions. A next-derived operand may have a coordinate other than anchor+1. EH12–14 require the existing contextual errors and documented fallible methods to remain intact. API26–28 and TD05–07 support owned rows with private fields and accessible intermediate results. AP09/25/33 require no swallowed errors during lookup. AP18 supports shared upstream rows. AP20 flags the public rows() slice of Arc<DocumentRow> as exposing the sharing strategy. CDC agrees to retain the existing public shape for F01, with this ergonomics concern available for later consideration. Shared owned-snapshot access currently permits pointer identity checks of reused dependencies. No broader API change is made.
+
+## Iteration 01 · Corrected candidate
+
+Source d31158c3ce41e40fc537bf421a62bb550f308b48, parent c13edae38725b310e2f4abea17498fb685aadeb6, feature/reusable-documents. The source commit changes only src/document.rs, src/document/frontend.rs, tests/documents.rs and docs/documents.md. The source tree and index are clean. The adjacent Codex and Billo AI trailers were both returned by git log -1 --format=%B | git interpret-trailers --parse. Planning changes remain limited to this uncommitted report. No supporting artifacts were produced.
+
+F01 correction stores a distinct worked symbolic fragment. The existing scalar tree renders it with labels from the actual typed operand origins. Fields and derived rows use their own coordinates, parameters keep their symbols and coordinate references show the coordinate. General column notation and scalar evaluation remain unchanged. The new worked_symbolic_latex accessor exposes the fragment. The general and worked forms share the same expression visitor and actual numerical evaluation.
+
+The new public witness worked_symbols_follow_actual_operand_coordinates initially failed against the original candidate, showing f_{n+1}/f_n at 17. It now passes exact output comparisons for 17/18 and 19/20 with full-precision substitutions and rounded results. The same test covers irregular 2/5/9, subscript symbols, next-derived coordinates and the independent coordinate. The original definition remains byte-equal across threshold runs. During implementation the first cargo test attempt failed compilation because the helper was inserted within an impl block; moving the private helper to module scope corrected the error. The targeted test and all 13 document tests then passed.
+
+## Iteration 01 · Native verification
+
+All final commands exit 0 on d31158c's source tree before commit
+
+- cargo fmt --all -- --check
+- cargo check --offline --locked
+- cargo test --offline --locked — 54 integration tests and 6 doctests, including 13 document tests
+- cargo clippy --offline --locked --all-targets -- -D warnings
+- RUSTDOCFLAGS='-D warnings' cargo doc --offline --locked --no-deps
+- cargo run --offline --locked --example ratio
+- cargo run --offline --locked --example ordered
+- cargo run --offline --locked --example harmonics
+- cargo run --offline --locked --example selection
+- cargo run --offline --locked --example documents
+- git diff --check and git diff --cached --check
+
+Temporary command logs /tmp/mathscribe-slice01-iteration01.uMgqip. The documents example prints I_{17} with f_{18}/f_{17} and actual 1177.3150438526939/1111.908652527544, 98.95 cents. At threshold 90 it prints I_{19} with f_{20}/f_{19} and actual 1308.1278265029932/1242.7214351778434, 88.80 cents. Repeated key remains 22. CDC will rerun its independent consumer unchanged.
+
+## Iteration 01 · Proposed row walk
+
+| Row | Proposed status | Evidence and applicability |
+|---|---|---|
+| S01 | done | Previously reproduced source/span/schema/cap checks; parser meaning unchanged, only an indexed rendering entrypoint added. Full native suite rerun. |
+| S02 | done | Previously reproduced host and rooted denial checks; resolver and data code unchanged. Native tests rerun. |
+| S03 | done | Previously reproduced graph/type/order checks; binding and evaluation order unchanged. Native tests rerun. |
+| S04 | done | Previously reproduced typed-path and ideal comparisons; arithmetic and provenance owners unchanged. Full native tests rerun, including original and irregular cases. |
+| S05 | done | F01 corrected in worked_latex and DocumentRow::to_latex. New exact 17/19 output, irregular field and next-derived coordinate witnesses, structured subscripts, and unchanged general definition. CDC independent consumer pending. |
+| S06 | done | Previously reproduced threshold and selected-operand evidence; comparison and override logic unchanged. Native tests rerun, including 98.953 discriminator. |
+| S07 | done | Documentation distinguishes worked and general forms. All five examples and all native gates rerun successfully. |
+| S08 | done | Eight rows accounted for, historical intake deviation preserved, current intake and applicability recorded before source edits. Both commit trailers verified. Independent review remains pending. |
+
+The prior independent evidence for unaffected rows is referenced from cdc-verification.md at planning 575fce3dee35da0ce4103e674ba6a789fdb18a7c. Retention is proposed for CDC's applicability decision. The new tests and gates are CC attestation, not independent acceptance.
+
+## Iteration 01 · Bubble-up
+
+1. The authored-document slice now provides coordinate-specific worked notation at local source d31158c3ce41e40fc537bf421a62bb550f308b48. The unchanged original document, exact 17/19 witnesses and irregular dependent coordinates pass through the public API. General definition and numerical meaning are preserved.
+2. No additional slice or resequencing is proposed. Actual operand coordinates must drive worked notation independently of the general successor notation. AP20's public Arc slice remains an API ergonomics consideration for CDC at the bounded-replay increment.
+3. Scope as specified versus delivered retains all original slice obligations and adds the F01 correction and complete pre-correction missing-guidance review. The historical initial intake lapse remains disclosed. Generated domains, replay and package proof remain in their assigned later slices. No product scope is deferred by this correction.

@@ -1,6 +1,6 @@
 # Slice 01 · Authored documents
 
-**Status · v1.1** · Open for corrective CC implementation. Current assignment cc-prompt-iteration01.md, first refinement pass. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
+**Status · v1.2** · Open for corrective CC implementation. Current assignment cc-prompt-iteration02.md, second refinement pass. Baseline b872337c2b30d85983cf499832823dffcb99d227 on feature/reusable-documents. Main stays unchanged. [Arc](../arc-plan.md), [ledger](ledger.md).
 
 A Rust host can evaluate the unchanged founding harmonics TOML and an unrelated named dependent document. It controls resolution and obtains owned columns/selections, actual substituted operands, definition and predicate notation and clear errors. Include parse/validate/evaluate APIs, docs and runnable host example now. Generated domains, replay and final package consumer belong to the next slices, without weakening the current source-preservation/ownership boundary.
 
@@ -30,9 +30,12 @@ Artifacts none expected. The canonical closing-report.md records intake, actual 
 
 - 2026-12-29 · cc-prompt.md · Initial implementation, no predecessor. Issued for the complete authored-document increment. Returned at c13edae38725b310e2f4abea17498fb685aadeb6, independently reviewed with S05/S08 corrections pending.
 
-- 2026-12-29 · cc-prompt-iteration01.md · Predecessor cc-prompt.md. First refinement for actual-coordinate intermediate notation and missing-guide applicability review. Current assignment active.
+- 2026-12-29 · cc-prompt-iteration01.md · Predecessor cc-prompt.md. First refinement for actual-coordinate intermediate notation and missing-guide applicability review. Returned at d31158c3ce41e40fc537bf421a62bb550f308b48; coordinate correction independently reproduced.
 
 ## Version History
 
 - v1.0 · Initial authored-document open set.
 - v1.1 · Independent review reproduced the source and native gates, and retained a focused selected-coordinate notation defect plus disclosed intake deviation for correction. Product scope and all eight rows unchanged.
+
+- 2026-12-29 · cc-prompt-iteration02.md · Predecessor cc-prompt-iteration01.md. Second refinement for the guideline review's public sharing-wrapper finding before acceptance. Current assignment active.
+- v1.2 · Guideline applicability review surfaced API-07 and AP-20. Keep sharing private behind owned row handles, preserving existing Arc03 APIs and current numeric/notation contracts. No new capability or slice.
