@@ -1,0 +1,22 @@
+# Slice 03 independent verification
+
+CDC /root/cdc03, selected OpenAI gpt-6.1-sol high, independently reviewed CC /root/cdc03/cc candidate `b872337c2b30d85983cf499832823dffcb99d227` against ab606a48c3baf0bf58fdc98bc505c249e0dc2966 and initial cc-prompt.md at planning `c0a292f14344eb6419861c47e00cff7d242f6b03`. Ownership returned explicitly before execution. Inspected all four complete changed files, their exact API/data dependencies, full open set and complete CC report. Intake/data-query attestation matches actual source populations; all claims below were independently executed or reconciled with inspected source.
+
+Reproduced fmt, all-target check/test, six doctests, Clippy/rustdoc with warnings denied, all four examples and clean package list/build, offline/locked. All 41 public integration tests pass, including retained 297 producer-bit, 33-row/32-interval and exact-mean/negative/irregular/tie/empty behavior. Native piano tests check both complete threshold populations, all four repeated-MIDI coordinates, every pair/selected origin under full33-row permutation, original identity and immutable snapshots. Strict equality at actual pair17 skips to18. The additional 98.953 witness selects18 while a deliberately rounded comparator chooses17, discriminating the otherwise plausible display-rounding error.
+
+Ran the entire shipped docs/selection-consumer.md shell block unchanged in a separate process after verifying clean committed source. It exited0. Actual consumer is /private/tmp/mathscribe-selection-consumer.O0lDN3/consumer and extracted mathscribe manifest /private/tmp/mathscribe-selection-consumer.O0lDN3/mathscribe-0.1.0/Cargo.toml, verified by cargo metadata with independent root, own lockfile and explicit pinned host serde_json dependency. Procedure/stdout retained as temporary execution outputs /private/tmp/mathscribe-selection-review-k891_1il. Actual extracted example prints selected17/18 value98.95459223036794 and worked98.95, selected19/20 value88.8006977325325 and worked88.80; repeated22/23 actual MIDI90 and both supplied F♯6 names; viewport24→25; unrelated sensor first2 value4. Source and extracted example code derive every printed datum from actual records; no hardcoded published answer.
+
+Independently compared all34 package entries:31 direct source files byte-identical, Cargo.toml.orig equals actual source manifest, normalized manifest preserves MSRV/pinned dependencies, and .cargo_vcs_info.json identifies actual source HEAD. Exact fixture bytes match founding artifact and SHA256 b259211e8547f9c5cd3678e5cca6e6947ee66745dc82aad1cea5b5ca4d3596a5. No package mismatches. Existing optional package documentation/homepage/repository warning is disclosed.
+
+| Row | Status | Reproduced/reconciled evidence |
+|---|---|---|
+| S01 | done | Complete33/32 raw/interval populations, all16/all14 satisfying rows and actual threshold/substitution output through source and package. |
+| S02 | done | All4 repeated pairs, complete origin checks and actual first22/23 MIDI90 supplied F♯6 labels from matching original rows. |
+| S03 | done | Global selection before20..24 projection, successor25, unchanged raw bits/definition/repeated result and original snapshots; strict and discriminating rounding boundaries. |
+| S04 | done | Full33 rotation/reversal, all32 pairs and all selected origins/values, changed byte digest/original positions and preserved old identity. |
+| S05 | done | Same explicit selected counts/extrema/means/descriptions and executable unrelated sensor example; retained negative/irregular/tie tests. |
+| S06 | done | Complete unchanged shipped block actually ran against verified extracted manifest and separate lockfile with actual output inspected. |
+| S07 | done | Native gates/four examples and all34 package entries reconciled, including generated manifest/VCS relationships and exact fixture bytes. |
+| S08 | done | Eight opening rows equal eight dispositions, full intake/query populations, exact Git identities, development failures, no supporting artifacts and all three arc answers reconcile. |
+
+No blocking finding, source repair, deferral/no-op or omitted capability. Local Slice03 accepted. Bubble-up confirms all planned final increment capabilities, no required scope/sequence change, and complete inventory. The fresh independent arc composition gate and CDC arc retrospective/project P03 follow-through remain pending. No integration/publication is claimed.

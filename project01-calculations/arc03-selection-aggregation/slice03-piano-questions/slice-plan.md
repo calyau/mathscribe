@@ -1,6 +1,6 @@
 # Slice 03 · Answer both piano questions from the package
 
-**Prepared · v1.0** · Depends on accepted selection/reductions `ab606a48c3baf0bf58fdc98bc505c249e0dc2966` on feature/selection-aggregation. CDC /root/cdc03 uses selected OpenAI gpt-6.1-sol high; CC /root/cdc03/cc OpenAI gpt-6-luna high. Canonical orphan planning remains .worktrees/planning. CC owns source/index plus only this closing-report.md while CDC suspends planning writes. Local candidate only; no push/PR/merge/main/publication/Arc 04. Artifacts: none expected. Actual temporary consumers are execution outputs named in the close, not a new archive.
+**Accepted locally · v1.1** · Depends on accepted selection/reductions `ab606a48c3baf0bf58fdc98bc505c249e0dc2966` on feature/selection-aggregation. CDC /root/cdc03 uses selected OpenAI gpt-6.1-sol high; CC /root/cdc03/cc OpenAI gpt-6-luna high. Canonical orphan planning remains .worktrees/planning. CC owns source/index plus only this closing-report.md while CDC suspends planning writes. Local candidate only; no push/PR/merge/main/publication/Arc 04. Artifacts: none expected. Actual temporary consumers are execution outputs named in the close, not a new archive.
 
 Deliver examples/selection.rs, docs/selection-consumer.md, tests/piano_questions.rs and README teaching. Reuse exact tests/fixtures/chapter65-c2.json and accepted numeric/row owners. No library API or dependency change is needed. Both original questions must be computed through actual Predicate/filter/first API and printed from selected values/metadata. Numeric oracle assertions may contain known expected results; published output must derive every coordinate, value, substitution, MIDI and name from actual source/selection. Never print a prewritten correct answer in place of a computed record.
 
@@ -21,4 +21,8 @@ Author readiness completed against actual selection/aggregation, complete origin
 
 ## Assignment history
 
-Current cc-prompt.md, initial implementation assignment, 2026-12-29; predecessor none. Status active after dispatch. Five refinement passes maximum.
+Current cc-prompt.md, initial implementation assignment, 2026-12-29; predecessor none. Status accepted after independent review at b872337c2b30d85983cf499832823dffcb99d227. Five refinement passes maximum.
+
+## Closing follow-through
+
+All eight rows independently accepted, including actual extracted consumer and complete package fidelity. See cdc-verification.md and cdc-retrospective.md. No source repair, scope change or supporting artifact. Fresh arc composition remains pending.

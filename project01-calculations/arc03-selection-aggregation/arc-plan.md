@@ -1,6 +1,6 @@
 # Arc 03 · Selection and aggregation
 
-**Active · v1.2** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Composition review pending · v1.3** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 A Rust author compares unrounded results or bound operands, filters their complete valid ordered domain, obtains the first match or an explicit empty outcome and reduces explicitly selected values. Every selected row retains its actual operands and source positions. Mathematical output states the actual predicate, domain and operation, with no minimum asserted for an empty set. The complete C2 fixture demonstrates the two original piano questions through the public API and an extracted local package.
 
@@ -34,7 +34,7 @@ At every close, account for all rows, inventory and three bubble-up answers, wri
 
 ## Current execution
 
-Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is independently accepted at ab606a48c3baf0bf58fdc98bc505c249e0dc2966 with seven rows done. Slice 03 is prepared next. CDC holds both worktrees until its direct handoff; no open design decision blocks it.
+Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is independently accepted at ab606a48c3baf0bf58fdc98bc505c249e0dc2966 with seven rows done. Slice 03 is independently accepted at b872337c2b30d85983cf499832823dffcb99d227 with eight rows done. All22 child rows are accepted; arc composition remains pending. CDC owns both worktrees after CC release and prepares the fresh composition review below. No open implementation finding remains.
 
 ## Version History
 
@@ -43,3 +43,19 @@ Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. 
 - v1.1 · 2026-12-29 · Slice 01 accepted with all seven rows and no source repair. Corrected the provisional mean recipe before Slice 02 after the representable-residual witness; scope and sequence unchanged.
 
 - v1.2 · 2026-12-29 · Slice 02 accepted after full gates and separate exact-rational consumer; selected reductions compose without source repair. Open the planned full C2/package demonstration with unchanged scope.
+
+- v1.3 · 2026-12-29 · Slice03 accepted after actual complete C2/API/package use, full permutation and discriminating rounding witness. All22 child rows accepted; assemble independent arc gate with unchanged scope.
+
+## Fresh independent composition assignment
+
+Assign /root/cdc03/composition as OpenAI gpt-6.1-sol high in a fresh no-history context, explicitly selected by Duncan. Named need: independently check the complete capability after coordinating CDC authored plans/review/assembly. Source clean feature/selection-aggregation at `b872337c2b30d85983cf499832823dffcb99d227`, main cab904a18712722c625e549c5a0cb4f52385b996. Current planning commit is the Git-derived assembly revision. No implementation/source repair, staging/commit, external action or Arc04 is authorized.
+
+Required-full: planning AGENTS.md, this arc plan/ledger/closing report, all three child slice plans/ledgers/prompts/CC closing reports/CDC verifications/retrospectives. Required-section: project-plan.md Roadmap, Boundaries and authority, Arc03 authorization; design.md What belongs together, Data and selection contract, Ownership by repository and future authoring; founding proposal A question at the piano and One document several readings including its operations/reader checks/threshold edit; prior Arc02 retrospective for recommendations. Read all source files changed since main plus their affected neighboring source contracts, complete README, all shipped examples and all three consumer guides, manifest/lockfile and relevant complete public tests. Load canonical collaboration-framework, Autonomous/independent-verification/closing-arc/retrospective routing, rust-guidelines and relevant API/ownership/error/package chapters. Recover truncations, name complete extents/query coverage and distinguish prior assertions from independently reproduced results.
+
+Required-data: complete33-row fixture and297 numeric-bit witness population, exact bytes/digest versus founding fixture. Query every coordinate/frequency/MIDI/name/original position and all nested numeric cells; independently reconcile raw data and native witness coverage. Verify all32 ideal intervals, both complete16/14 threshold populations, all4 MIDI repeats, complete33-row permutation/every origin, old immutable snapshots, byte identity changes and the corrected98.953 rounding discriminator. Inspect that actual printed values/metadata are computed rather than embedded answer strings.
+
+Run all current native gates, six doctests, all four examples, complete public tests, package list/build and full source/package comparisons including Cargo.toml.orig, normalized dependencies and VCS identity. Run the entire shipped selection-consumer procedure unchanged in a new external directory; independently inspect actual metadata/resolved manifest, independent lockfile, both computed answers, viewport24→25 and unrelated sensor output. Earlier ordered/scalar consumer procedures remain valid preservation routes; run their actual programs or complete procedures as needed for surviving package contracts.
+
+Review exact mean source proof under4096 cap and reproduce difficult positive/negative/tie/irregular/empty/cancellation/subnormal/rounding cases. CDC independently matched768 cases/4741 values to Python Fraction through a separate public-API consumer; inputs/program remain /private/tmp/mathscribe-mean-review-hye3eb48 for replay. Do not trust this assertion: exercise actual mean independently, preferably repeat that exact-rational population through the extracted package in a new temporary consumer, or a comparably discriminating independent check. Exact accumulator helpers are private and no independent implementation copy is evidence of actual API behavior.
+
+Reconcile A01–A07 and all22 child rows, source/provenance/notation/numeric owners and every retained finding. The provisional scaling recommendation was corrected openly before Slice02; the earlier98.95 strict witness alone did not discriminate rounding, while final98.953 does. No criterion was weakened. Check complete project bubble-up and identify any missing guarantee. Write only arc03-selection-aggregation/cdc-verification.md in planning with actual reviewer attribution, requested settings, direct-Git source/planning identities, reading/query limits, executed populations, evidence strengths, finding dispositions and verdict. No source repair or other plan/ledger mutations. You own that record and generated build/temporary outputs; CDC suspends planning writes until explicit release. Report blocker before acceptance if needed. Return record/verdict/actual commands and explicit ownership release directly to /root/cdc03. CDC then completes its arc retrospective and final A07/P03/status follow-through after release; this administrative sequence must remain explicit, not pre-certified.
