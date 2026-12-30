@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.4** · Arc 01 accepted and pushed for review. Arc 02 accepted and closed locally. Project 01 remains active, with Arcs 03–05 still outlines awaiting their own authorization.
+**Status · v1.5** · Arcs 01 and 02 are accepted and merged to main. Arc 03 is active under its new authorization; Arcs 04–05 remain outlines.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -69,6 +69,20 @@ The crate ingests bounded immutable JSON with exact producer numeric values, val
 
 The roadmap needs no scope or sequencing change. Typed Rust next bindings remain the meaning for the planned Arc 04 author-style next(frequency_hz) frontend. Main integration, registry publication and project acceptance remain Duncan’s decisions. This Arc 02 authorization has reached its local endpoint. No Arc 03 work is opened and no contributor assignment remains active.
 
+## Arc 03 execution authorization
+
+Duncan requested “let's get everything merged to main and then push that and planning branches, and then let's dive into Arc 03 in Autonomous Mode, same models and settings as Arc 02, all the way through without pausing unless we hit issues”. The external relay fast-forwarded main and verified source `cab904a18712722c625e549c5a0cb4f52385b996` and planning `ef745775177ec12c342fbe41f960a82245b64ffe` pushes. CDC inspected clean worktrees and created feature/selection-aggregation from main before implementation. Historical arc closure records retain their original integration facts.
+
+The authorized endpoint is complete local Arc 03: plans, slices, corrections, independent verification, local commits, retrospectives and P03 bubble-up. No further push, PR, merge, publication, main edit or Arc 04 work is authorized. The existing project integration/release and acceptance gates remain Duncan's decisions.
+
+| Role | Explicitly approved provider/model/settings | Assignment |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol high | /root/cdc03 coordinates design, slice review and assembly. |
+| CC | OpenAI gpt-6-luna high | Separate no-history /root/cdc03/cc implements preserved prompts. |
+| Fresh composition CDC | OpenAI gpt-6.1-sol high | Fresh no-history context reviews the assembled arc. |
+
+Two-Contributor Workflow, direct handoffs and Expedited Mode apply. Source checkout is /Users/oubiwann/lab/calyau/mathscribe; canonical orphan planning is .worktrees/planning. CDC owns planning/index. During each CC assignment CC exclusively owns source/index and that slice's closing-report.md; CDC suspends planning writes until explicit release. Fresh composition review owns its verification record and build/temporary outputs while CDC suspends planning writes. No local command triggers an external pipeline. Use cdc-verification.md for independent slice/arc evidence, preserve every issued prompt and all findings, retain five-pass limits and include Codex plus Billo AI co-author trailers on every local commit. Prior retrospective lessons remain binding: derive commit identities directly from Git, print actual values/metadata, inspect full affected modules, retain exact boundary witnesses and all three bubble-up answers, and run an actual extracted-package consumer.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -80,3 +94,5 @@ The roadmap needs no scope or sequencing change. Typed Rust next bindings remain
 - v1.3 · 2026-12-29 · Duncan authorized full local Arc 02 after both prior branches were pushed. Recorded unchanged selected models, dedicated ordered-data branch, ownership, independent gates and preservation recommendations.
 
 - v1.4 · 2026-12-29 · Arc 02 bubbled up after fresh independent composition at cab904a18712722c625e549c5a0cb4f52385b996. P02 done, all closing retrospectives complete and source/package/provenance evidence reconciled. Roadmap and later scope remain unchanged.
+
+- v1.5 · 2026-12-29 · Duncan integrated and pushed both prior arcs, then authorized local Arc 03 with unchanged selected models and settings. Recorded source, ownership and unchanged external-action gates.
