@@ -59,7 +59,7 @@ fn bits(a: f64, b: f64) {
 }
 fn math(m: &PublishedMath) -> String {
     format!(
-        "<div class=\"equation\">{}<details><summary>LaTeX</summary><code>{}</code></details></div>",
+        "<div class=\"equation\"><div class=\"math-scroll\" role=\"region\" aria-label=\"Mathematical expression\" tabindex=\"0\">{}</div><details><summary>LaTeX</summary><code>{}</code></details></div>",
         m.mathml(),
         escape(m.latex())
     )
@@ -577,19 +577,33 @@ fn comparison(run: &DocumentEvaluation, label: &str) -> Result<String> {
     );
     write!(
         out,
-        "<p>The first repeated nearest key is MIDI {}, at partials {} and {}. Both supplied names are {} and {}.</p>",
-        midi.to_html(),
+        "<p>The first repeated piano key occurs at partials {} and {}. ",
         p.resolve(ValueRef::SelectedCoordinate("first-repeated-key"))?
             .to_html(),
         p.resolve(ValueRef::SelectedField {
             selection: "first-repeated-key",
             path: "partial",
-            offset: RowOffset::Next
+            offset: RowOffset::Next,
         })?
         .to_html(),
-        r0.to_html(),
-        r1.to_html()
     )?;
+    if r0.value() == r1.value() {
+        write!(
+            out,
+            "Both map to {} (MIDI {}).",
+            r0.to_html(),
+            midi.to_html()
+        )?;
+    } else {
+        write!(
+            out,
+            "Their supplied names are {} and {} (MIDI {}).",
+            r0.to_html(),
+            r1.to_html(),
+            midi.to_html()
+        )?;
+    }
+    out.push_str("</p>");
     write!(
         out,
         "{}<details><summary>Selection and clipped view</summary>{}{}<p>Global first: partial {}. Visible in 20–24: {}. The interval at {} uses source partial {}.</p>",
@@ -801,9 +815,10 @@ main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}header{padding:1
 .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);font-weight:700}
 h1,h2,h3{line-height:1.16;overflow-wrap:anywhere}h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(2.4rem,7vw,5rem);letter-spacing:-.045em;margin:.3em 0}
 h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 .6em}h3{font-size:1.18rem}p{max-width:70ch}section,figure{margin:2.4rem 0}figure{margin-inline:0}
-.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem}
+.compare{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
 .comparison{margin:0;padding:0 1rem;border-left:3px solid var(--teal)}.comparison:nth-child(2){border-color:var(--amber)}
-.equation,.scroll{overflow-x:auto;max-width:100%}.equation{padding:.6rem 0}math{font-size:1.15em}
+.math-scroll,.scroll{overflow-x:auto;max-width:100%}.equation{padding:.6rem 0}.math-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:2px}math{font-size:1.15em}
+@media(max-width:40rem){.math-scroll{padding-bottom:.4rem}.equation:has(.math-scroll) .math-scroll{overscroll-behavior-x:contain}}
 code{font-size:.86em;overflow-wrap:anywhere;white-space:pre-wrap}details{margin:.65rem 0}summary{cursor:pointer;color:var(--teal);font-weight:600}
 svg{width:100%;height:auto;display:block;background:#fffdf7;border:1px solid var(--rule);border-radius:.5rem}
 svg text{fill:var(--muted);font:13px system-ui,sans-serif}.axis-title{font-weight:700;fill:var(--ink)}.grid{stroke:var(--rule);stroke-width:1}.trace{stroke:var(--teal);fill:none;stroke-width:2.5}.dot{fill:var(--teal)}
@@ -811,12 +826,12 @@ svg text{fill:var(--muted);font:13px system-ui,sans-serif}.axis-title{font-weigh
 .marker{stroke:white;stroke-width:2;stroke-dasharray:none}.marker.original{fill:var(--teal)}.marker.edited{fill:var(--amber)}
 figcaption,small{color:var(--muted)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem}
 caption{text-align:left;font-weight:700;padding:.5rem 0}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{vertical-align:bottom}
-section+section{border-top:1px solid var(--rule);padding-top:2rem}.legend{color:var(--teal)}.amber{color:var(--amber)}
+main > section + section{border-top:1px solid var(--rule);padding-top:2rem}.legend{color:var(--teal)}.amber{color:var(--amber)}
 </style></head><body><main>
 <header><div class="eyebrow">Mathscribe · Chapter 65</div><h1>One calculation. Every view.</h1>
-<p>How far apart are adjacent piano partials, and when do two neighbours share a rounded MIDI key? Follow one source edit through the same calculation, its words, notation and chart.</p>
+<p>In the harmonic series of C2, when does the interval between neighbouring partials first fall below the chosen threshold? When do two neighbours first round to the same piano key? Follow one source edit through the calculation, its words, notation and chart.</p>
 <small>This specimen illustrates interval thresholds and rounded keys. It does not establish a hearing limit.</small></header>
-<section><h2>The interval</h2><p>The interval uses the ratio of the next frequency to the current frequency, expressed in cents.</p>"#,
+<section><h2>The interval</h2><p>The interval uses the ratio of the next frequency to the current frequency, expressed in cents.</p><small>On narrow screens, focus a mathematical expression and scroll horizontally if needed.</small>"#,
     );
     out.push_str(&math(&p.equation("interval")?));
     out.push_str("</section><section><h2>Change the threshold</h2><div class=\"compare\">");
