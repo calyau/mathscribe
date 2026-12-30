@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Ordered immutable ingestion accepted | Reconcile Slice 01 ledger, source, return and independent verification. | correctness-grade | Slice 01 | open |  |  |
+| A01 | Ordered immutable ingestion accepted | Reconcile Slice 01 ledger, source, return and independent verification. | correctness-grade | Slice 01 | done | Reproduced at a438b8fe9b57ef03381adeaaaeab05c99aa558eb, [ingestion verification](slice01-ingestion/cdc-verification.md). | Local candidate accepted. |
 | A02 | Checked current/successor series accepted | Reconcile Slice 02 ledger, source, return and independent verification. | correctness-grade | Slice 02 | open |  |  |
 | A03 | Complete reproducible consumer accepted | Reconcile Slice 03 ledger, source, return and independent verification. | correctness-grade | Slice 03 | open |  |  |
 | A04 | Full chapter data and ideal oracle | At final source/package load all 33 raw rows, verify all 297 nested numeric cell bits, evaluate all 32 ordered intervals and compare each to 1200*log2((n+1)/n) within 1e-9 cents. Reconcile worked pair 17 and preserved raw row 33. | serious | Project roadmap 02 | open |  |  |

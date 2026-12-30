@@ -1,6 +1,6 @@
 # Slice 01 · Load and order immutable JSON
 
-**Prepared · v1.0** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and source
 
@@ -92,4 +92,8 @@ CDC inspected the accepted source, full fixture, dependency APIs and the explici
 
 - cc-prompt-iteration01.md · 2026-12-29 · superseded after intake, no report or source edit. Predecessor cc-prompt.md. Reconcile a malformed duplicate candidate hash in the report, retaining reproduced source evidence at a438b8f. CC found its diagnosis contradicted Git and returned ownership before editing.
 
-- cc-prompt-iteration02.md · 2026-12-29 · active. Predecessor cc-prompt-iteration01.md, whose author diagnosis was incorrect. Reconcile the truncated primary report hash against actual Git HEAD while preserving the correct original bubble-up hash. Current assignment is cc-prompt-iteration02.md. No implementation pass or source change is involved.
+- cc-prompt-iteration02.md · 2026-12-29 · accepted. Predecessor cc-prompt-iteration01.md, whose author diagnosis was incorrect. Reconcile the truncated primary report hash against actual Git HEAD while preserving the correct original bubble-up hash. Current assignment cc-prompt-iteration02.md is accepted. No active CC work remains in this slice. No implementation pass or source change is involved.
+
+## Closure
+
+All eight rows accepted at `a438b8fe9b57ef03381adeaaaeab05c99aa558eb` after independent reproduction and authoritative report reconciliation. Source required no review repair. See cdc-verification.md and cdc-retrospective.md. No capability or sequence change was required.
