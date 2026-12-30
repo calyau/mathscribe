@@ -90,4 +90,6 @@ CDC inspected the accepted source, full fixture, dependency APIs and the explici
 
 - Initial cc-prompt.md · 2026-12-29 · returned for review, based on 4a9875d. CC owns source/index and this slice’s closing report during dispatch. CDC suspends planning writes until explicit return. Initial assignment is cc-prompt.md.
 
-- cc-prompt-iteration01.md · 2026-12-29 · active. Predecessor cc-prompt.md. Reconcile a malformed duplicate candidate hash in the report, retaining reproduced source evidence at a438b8f. Current assignment is cc-prompt-iteration01.md.
+- cc-prompt-iteration01.md · 2026-12-29 · superseded after intake, no report or source edit. Predecessor cc-prompt.md. Reconcile a malformed duplicate candidate hash in the report, retaining reproduced source evidence at a438b8f. CC found its diagnosis contradicted Git and returned ownership before editing.
+
+- cc-prompt-iteration02.md · 2026-12-29 · active. Predecessor cc-prompt-iteration01.md, whose author diagnosis was incorrect. Reconcile the truncated primary report hash against actual Git HEAD while preserving the correct original bubble-up hash. Current assignment is cc-prompt-iteration02.md. No implementation pass or source change is involved.
