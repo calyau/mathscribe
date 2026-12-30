@@ -215,3 +215,12 @@ complete valid domains and matches, with an optional first match. See
 [authored documents](docs/documents.md) for the contract and limits.
 
 See [bounded domains and replay](docs/bounded-replay.md) for immutable replay, provenance and display settings.
+
+## Reproduce a complete document from a package
+
+Run `cargo run --offline --locked --example document_reproduction` to
+compare the original chapter document with an actual threshold edit and a
+pinned replay. The host reads supplied names from the source data. The program
+also checks the generated ideal intervals and an unrelated population example.
+The [document consumer procedure](docs/document-consumer.md) builds the clean
+local package and runs the shipped program in an independent Cargo project.

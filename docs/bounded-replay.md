@@ -19,14 +19,16 @@ replays the population calculation with a changed scale.
 
 ```rust
 use mathscribe::{DisplaySettings, Document};
-let source = include_str!("../tests/fixtures/ideal.toml");
-let doc = Document::parse("ideal.toml", source)?;
-let run = doc.evaluate_generated(&[])?;
-let changed = run.replay(&[("threshold", 90.0)])?;
-let view = changed.with_display_settings(DisplaySettings::new(0)?);
-assert_eq!(run.column("interval").unwrap().rows().len(), 128);
-assert_eq!(view.replay(&[])?.provenance().identity(), view.provenance().identity());
-# Ok::<(), Box<dyn std::error::Error>>(())
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let source = include_str!("../tests/fixtures/ideal.toml");
+    let doc = Document::parse("ideal.toml", source)?;
+    let run = doc.evaluate_generated(&[])?;
+    let changed = run.replay(&[("threshold", 90.0)])?;
+    let view = changed.with_display_settings(DisplaySettings::new(0)?);
+    assert_eq!(run.column("interval").unwrap().rows().len(), 128);
+    assert_eq!(view.replay(&[])?.provenance().identity(), view.provenance().identity());
+    Ok(())
+}
 ```
 
 An external document is evaluated with a host resolver. Replay uses the
