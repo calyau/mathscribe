@@ -1,7 +1,7 @@
 use crate::Error;
 
 /// An owned snapshot of a successful scalar evaluation.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Evaluation {
     source: String,
     value: f64,

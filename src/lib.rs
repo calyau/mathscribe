@@ -54,11 +54,31 @@
 //! # }
 //! ```
 
+//! Select unrounded results while retaining their original operands.
+//!
+//! ```
+//! use mathscribe::{Comparison, Expression, FieldBinding, InputSource, OrderedData,
+//!     Predicate, PredicateValue, ScalarCalculation, SeriesCalculation};
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":2,"v":6},{"n":1,"v":3}]"#)?;
+//! let data = OrderedData::from_json(source, "", "n", Some(1))?;
+//! let scalar = ScalarCalculation::new("reading", "r", "Reading", None, Expression::parse("a")?)?;
+//! let series = SeriesCalculation::new(scalar, vec![FieldBinding::current("a", "v")?])?.evaluate(&data)?;
+//! let predicate = Predicate::new(PredicateValue::Result, Comparison::Greater, PredicateValue::Constant(4.0))?;
+//! let selection = series.filter(&predicate)?;
+//! let row = selection.first().expect("one reading exceeds four");
+//! assert_eq!(row.coordinate(), 2);
+//! assert_eq!(row.lineage()[0].value(), 6.0);
+//! # Ok(())
+//! # }
+//! ```
+
 mod calculation;
 mod data;
 mod data_error;
 mod evaluation;
 mod expression;
+mod selection;
 mod series;
 
 pub use calculation::{CalculationEvaluation, ScalarCalculation};
@@ -67,6 +87,7 @@ pub use data_error::{DataError, DataErrorKind};
 pub use evaluation::Evaluation;
 pub use expression::Error;
 use expression::Node;
+pub use selection::{Comparison, Predicate, PredicateValue, SelectionError, SelectionEvaluation};
 pub use series::{
     FieldBinding, OperandOrigin, RowOffset, SeriesCalculation, SeriesEvaluation, SeriesRow,
 };

@@ -119,3 +119,36 @@ The [ordered consumer procedure](docs/ordered-consumer.md) builds the local
 package and runs both examples from a separate consumer using the extracted
 package. The [scalar consumer procedure](docs/packaged-consumer.md) remains
 available for the ratio example.
+
+## Selecting results
+
+Compare the full binary64 results or bound operands using a typed predicate.
+The selection owns its matching rows, including their original operand origins.
+The first match is determined by ascending coordinate over the complete valid
+series. An empty selection has no first row.
+
+~~~rust
+use mathscribe::{Comparison, Expression, FieldBinding, InputSource, OrderedData,
+    Predicate, PredicateValue, ScalarCalculation, SeriesCalculation};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":2,"v":6},{"n":1,"v":3}]"#)?;
+    let data = OrderedData::from_json(source, "", "n", Some(1))?;
+    let scalar = ScalarCalculation::new("reading", "r", "Reading", None, Expression::parse("a")?)?;
+    let series = SeriesCalculation::new(scalar, vec![FieldBinding::current("a", "v")?])?.evaluate(&data)?;
+    let predicate = Predicate::new(PredicateValue::Result, Comparison::Greater, PredicateValue::Constant(4.0))?;
+    let selected = series.filter(&predicate)?;
+    let row = selected.first().expect("one reading exceeds four");
+    assert_eq!(row.coordinate(), 2);
+    assert_eq!(row.lineage()[0].value(), 6.0);
+    println!("{}", selected.filter_latex());
+    Ok(())
+}
+~~~
+
+Use `PredicateValue::Operand("a".into())` to refer to a scalar binding.
+Aliases are single ASCII letters and must exist in the original series,
+even when its domain is empty. Constants must be finite. Numeric equality
+treats signed zeros as equal, and matching rows retain their original bits
+and multiplicity. The predicate, filter and first-match LaTeX use the same
+typed comparison and original domain. Formatting never changes selection.

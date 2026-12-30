@@ -163,7 +163,7 @@ impl ScalarCalculation {
 }
 
 /// An owned snapshot of a successful named calculation.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct CalculationEvaluation {
     metadata: Metadata,
     evaluation: Evaluation,

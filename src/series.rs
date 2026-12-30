@@ -72,6 +72,15 @@ impl FieldBinding {
     }
 }
 
+pub(crate) fn binding_latex(binding: &FieldBinding, unit_step: bool) -> String {
+    let index = match binding.offset() {
+        RowOffset::Current => "n",
+        RowOffset::Next if unit_step => "n+1",
+        RowOffset::Next => r"\operatorname{succ}(n)",
+    };
+    format!("{}_{{{index}}}", text_latex(binding.field()))
+}
+
 /// A scalar calculation with an exact set of typed field bindings.
 #[derive(Debug)]
 pub struct SeriesCalculation {
@@ -138,14 +147,9 @@ impl SeriesCalculation {
             .bindings
             .iter()
             .map(|binding| {
-                let index = match binding.offset() {
-                    RowOffset::Current => "n",
-                    RowOffset::Next if data.has_unit_step() => "n+1",
-                    RowOffset::Next => r"\operatorname{succ}(n)",
-                };
                 (
                     binding.alias(),
-                    format!("{}_{{{index}}}", text_latex(binding.field())),
+                    binding_latex(binding, data.has_unit_step()),
                 )
             })
             .collect();
@@ -260,6 +264,19 @@ pub struct SeriesEvaluation {
 }
 
 impl SeriesEvaluation {
+    /// Select matching rows across the complete validated output domain.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a predicate references an unbound operand alias,
+    /// including when the output domain is empty.
+    pub fn filter(
+        &self,
+        predicate: &crate::Predicate,
+    ) -> Result<crate::SelectionEvaluation, crate::SelectionError> {
+        crate::selection::select(self, predicate)
+    }
+
     /// Return the input source identity.
     pub fn source(&self) -> &SourceIdentity {
         &self.source
@@ -323,7 +340,7 @@ impl SeriesEvaluation {
 }
 
 /// A successful scalar result anchored to an ordered input row.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct SeriesRow {
     coordinate: i64,
     original_index: usize,
@@ -380,7 +397,7 @@ impl SeriesRow {
 }
 
 /// The exact source and position of one scalar operand.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct OperandOrigin {
     binding: FieldBinding,
     source: Arc<SourceIdentity>,
