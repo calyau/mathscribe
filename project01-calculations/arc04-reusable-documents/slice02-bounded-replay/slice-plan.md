@@ -1,6 +1,6 @@
 # Slice 02 · Bounded domains and immutable replay
 
-**Status · v1.0** · Open. Current assignment cc-prompt.md, initial pass. Source baseline6930b66b537b456de801393472a555e2063043e1 on feature/reusable-documents. Main remains b872337c2b30d85983cf499832823dffcb99d227. [Arc](../arc-plan.md), [ledger](ledger.md).
+**Status · v1.1** · Open for evidence-only intake completion. Current assignment cc-prompt-iteration01.md, first refinement. Source baseline6930b66b537b456de801393472a555e2063043e1 on feature/reusable-documents. Main remains b872337c2b30d85983cf499832823dffcb99d227. [Arc](../arc-plan.md), [ledger](ledger.md).
 
 A Rust author evaluates a finite generated document or replays an owned data-backed result after dropping its resolver. Each result records the exact specification/input identities, effective parameters, named dependencies, software and actual default display settings. A new override or display choice creates another immutable result with explicit identity. Original data-backed behavior and the selected-coordinate correction stay intact. Final complete chapter/extracted-package proof is Slice03, with native examples and tests landing now.
 
@@ -36,4 +36,11 @@ CDC inspected the accepted frontend/Raw/Spec, final shared handles, evaluation d
 
 ## Assignment history
 
-- 2026-12-29 · cc-prompt.md · Initial bounded-replay increment, no predecessor. Current active assignment.
+- 2026-12-29 · cc-prompt.md · Initial bounded-replay increment, no predecessor. Returned at 732842d328e771d15f125e49a4cb63831a97976e; independent product checks pass, reading-coverage completion pending.
+
+- 2026-12-29 · cc-prompt-iteration01.md · Predecessor cc-prompt.md. Evidence-only completion of the declared methodology reading extent and applicability record, no source changes. Current active assignment.
+
+## Version History
+
+- v1.0 · Initial bounded-replay assignment.
+- v1.1 · Product candidate passes independent native and extra public checks; preserved first evidence refinement completes the declared reading extent without rewriting history or source.
