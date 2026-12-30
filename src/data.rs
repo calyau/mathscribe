@@ -506,6 +506,17 @@ fn take_path(mut value: Json, path: &str) -> Json {
     value
 }
 
+/// A scalar read from an input field.
+#[derive(Debug, Clone, PartialEq)]
+pub enum DataScalar {
+    /// A finite binary64 number.
+    Number(f64),
+    /// An exactly representable integer token.
+    Integer(i64),
+    /// Text supplied by the input producer.
+    Text(String),
+}
+
 impl OrderedRow {
     /// Return the source identity.
     pub fn source(&self) -> &SourceIdentity {
@@ -522,6 +533,35 @@ impl OrderedRow {
     /// Return the complete row as reserialized JSON.
     pub fn raw_json(&self) -> &str {
         &self.raw_json
+    }
+
+    /// Read a number or text from a nested field.
+    ///
+    /// # Errors
+    /// Returns a contextual path, type or numeric fidelity error.
+    pub fn scalar(&self, field: &str) -> Result<DataScalar, DataError> {
+        let context = |kind| {
+            DataError::new(kind, self.source.id()).at(
+                field,
+                Some(self.original_index),
+                Some(self.coordinate),
+            )
+        };
+        validate_path(field, false).map_err(context)?;
+        match resolve(&self.record, field).map_err(context)? {
+            Json::Number(text) => {
+                let value = numeric(text).map_err(context)?;
+                if integer_token(text) && text != "-0" {
+                    safe_integer(text)
+                        .map(DataScalar::Integer)
+                        .ok_or_else(|| context(Kind::InexactInteger))
+                } else {
+                    Ok(DataScalar::Number(value))
+                }
+            }
+            Json::String(text) => Ok(DataScalar::Text(text.clone())),
+            _ => Err(context(Kind::WrongType)),
+        }
     }
 
     /// Read a finite binary64 number from a nested field.

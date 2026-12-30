@@ -224,3 +224,7 @@ pinned replay. The host reads supplied names from the source data. The program
 also checks the generated ideal intervals and an unrelated population example.
 The [document consumer procedure](docs/document-consumer.md) builds the clean
 local package and runs the shipped program in an independent Cargo project.
+
+## Structured publishing
+
+See [structured publishing](docs/publishing.md) and run `cargo run --offline --locked --example publication` for typed cells, tables, numeric series and global annotations.

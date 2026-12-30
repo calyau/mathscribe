@@ -16,11 +16,17 @@ use std::{
 mod domain;
 mod frontend;
 mod provenance;
+mod publication;
 use self::DocumentReference as Reference;
 pub use domain::GeneratedDomain;
 use frontend::Compiled;
 pub use provenance::{
     DisplaySettings, DocumentProvenance, InputKind, ProvenanceNode, ProvenanceNodeKind,
+};
+pub use publication::{
+    Annotation, CellOrigin, ChartPoint, CoordinateRange, NumericColumn, Publication,
+    PublicationError, PublishedCell, PublishedScalar, PublishedSeries, PublishedTable, TableColumn,
+    TableRow, ValueRef,
 };
 
 /// A request for host-owned data, resolved relative to the authored document.
@@ -923,12 +929,17 @@ impl DocumentSelection {
 pub struct DocumentEvaluation {
     document: Document,
     input: InputSource,
+    data: Arc<OrderedData>,
     provenance: DocumentProvenance,
     columns: Vec<DocumentColumn>,
     selections: Vec<DocumentSelection>,
     order: Vec<String>,
 }
 impl DocumentEvaluation {
+    /// Borrow the structured publisher for this captured run.
+    pub fn publication(&self) -> Publication<'_> {
+        Publication::new(self)
+    }
     /// Return the original validated document.
     pub fn document(&self) -> &Document {
         &self.document
@@ -1397,6 +1408,7 @@ impl Document {
         Ok(DocumentEvaluation {
             document: self.clone(),
             input,
+            data: Arc::new(data),
             provenance,
             columns,
             selections,

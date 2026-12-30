@@ -102,7 +102,7 @@ mod selection;
 mod series;
 
 pub use calculation::{CalculationEvaluation, ScalarCalculation};
-pub use data::{InputSource, OrderedData, OrderedRow, SourceIdentity};
+pub use data::{DataScalar, InputSource, OrderedData, OrderedRow, SourceIdentity};
 pub use data_error::{DataError, DataErrorKind};
 pub use evaluation::Evaluation;
 pub use expression::Error;
@@ -181,8 +181,10 @@ impl Expression {
 
 mod document;
 pub use document::{
-    DataRequest, DataResolver, DisplaySettings, Document, DocumentColumn, DocumentError,
-    DocumentEvaluation, DocumentMatch, DocumentOperand, DocumentOrigin, DocumentProvenance,
-    DocumentReference, DocumentRow, DocumentSelection, FieldOrigin, GeneratedDomain, InputKind,
-    ParameterOrigin, ProvenanceNode, ProvenanceNodeKind,
+    Annotation, CellOrigin, ChartPoint, CoordinateRange, DataRequest, DataResolver,
+    DisplaySettings, Document, DocumentColumn, DocumentError, DocumentEvaluation, DocumentMatch,
+    DocumentOperand, DocumentOrigin, DocumentProvenance, DocumentReference, DocumentRow,
+    DocumentSelection, FieldOrigin, GeneratedDomain, InputKind, NumericColumn, ParameterOrigin,
+    ProvenanceNode, ProvenanceNodeKind, Publication, PublicationError, PublishedCell,
+    PublishedScalar, PublishedSeries, PublishedTable, TableColumn, TableRow, ValueRef,
 };
