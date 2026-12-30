@@ -1,0 +1,9 @@
+# Slice 02 CDC retrospective
+
+CDC /root/cdc inspected the complete series assignment and return, all new and altered source/test surfaces at `3148aae6abe13e5f5b764daf9800e3f3e0c48c5f`, the full-fixture witnesses and independent replay in cdc-verification.md. The first data-backed series increment is accepted with current/successor domains, full operand origins and justified mathematical views. No independent-review repair was needed.
+
+The concrete exact-binding and validation-order contract resolved two potentially misleading cases before implementation. Unused successor bindings cannot silently narrow a current-only expression, and required fields on role-excluded rows are still checked before arithmetic. Discriminating native tests and direct source inspection confirm both. The binding-aware visitor and private view helpers preserve one numeric and precision owner while keeping the original scalar record intact. These are observed within-scope successes, without comparative method claims.
+
+Clippy detected a large error return after adding wrapped scalar context. CC reduced private context storage with boxed strings, preserving the typed public surface and source chain. Final gates and retained diagnostics pass. This was an evidence-backed local representation choice. No new public behavior or acceptance rule was selected silently.
+
+The prior provenance recommendation was adopted. Current source and planning IDs were obtained directly from Git and matched during review, with no reporting correction. Full inventory and bubble-up were again present in the first return. Exact boundary and full-module inspection recommendations remain in force. The final slice will now test the same accepted APIs against full reordering, content/version revisions and the actual extracted-package consumer. No framework amendment is proposed.

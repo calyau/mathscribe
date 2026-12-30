@@ -1,6 +1,6 @@
 # Slice 02 · Checked ordered current/successor calculations
 
-**Prepared · v1.0** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and baseline
 
@@ -98,4 +98,8 @@ Rust API-02 and OB-05/OB-07 SHOULD support owned immutable snapshots with borrow
 
 ## Assignment history
 
-- Initial cc-prompt.md · 2026-12-29 · active at a438b8fe9b57ef03381adeaaaeab05c99aa558eb. CC receives source/index and this slice’s closing report. CDC suspends planning writes until explicit return. Current assignment is cc-prompt.md.
+- Initial cc-prompt.md · 2026-12-29 · accepted at a438b8fe9b57ef03381adeaaaeab05c99aa558eb. CC receives source/index and this slice’s closing report. CDC suspends planning writes until explicit return. Current assignment cc-prompt.md is accepted with no pending CC work.
+
+## Closure
+
+All eight rows accepted at `3148aae6abe13e5f5b764daf9800e3f3e0c48c5f` after independent complete gate and source review. No source or report correction was required. See cdc-verification.md and cdc-retrospective.md. No arc capability or sequencing change is needed.
