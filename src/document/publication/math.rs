@@ -187,7 +187,7 @@ impl<'a> Publication<'a> {
             m::signed(&rounded, false)?
         );
         if let Some(unit) = col.unit() {
-            body.push_str(&m::text(&format!(" {unit}"))?);
+            body.push_str(&m::unit(unit)?);
         }
         let latex = row
             .to_latex(self.display().decimal_places())
@@ -250,7 +250,7 @@ impl PublishedCell {
             DataScalar::Number(_) | DataScalar::Integer(_) => m::signed(self.text(), false)?,
         };
         if let Some(unit) = self.unit() {
-            body.push_str(&m::text(&format!(" {unit}"))?);
+            body.push_str(&m::unit(unit)?);
         }
         Ok(m::root(&m::row(&body)))
     }

@@ -42,6 +42,11 @@ pub(crate) fn ident(s: &str) -> RenderResult {
 pub(crate) fn text(s: &str) -> RenderResult {
     token("mtext", s)
 }
+// MathML token whitespace can be trimmed by renderers. Use explicit spacing
+// between a value and its exact unit label.
+pub(crate) fn unit(s: &str) -> RenderResult {
+    Ok(format!("<mspace width=\"0.1667em\"/>{}", text(s)?))
+}
 pub(crate) fn op(s: &str) -> RenderResult {
     token("mo", s)
 }

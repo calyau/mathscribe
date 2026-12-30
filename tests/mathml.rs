@@ -42,6 +42,17 @@ fn children<'a, 'b>(n: Node<'a, 'b>) -> Vec<Node<'a, 'b>> {
     n.children().filter(Node::is_element).collect()
 }
 
+fn assert_unit(doc: &Xml<'_>, label: &str) {
+    let units: Vec<_> = doc
+        .descendants()
+        .filter(|n| n.has_tag_name((NS, "mtext")) && n.text() == Some(label))
+        .collect();
+    assert_eq!(units.len(), 1);
+    let space = units[0].prev_sibling().unwrap();
+    assert!(space.has_tag_name((NS, "mspace")));
+    assert_eq!(space.attribute("width"), Some("0.1667em"));
+}
+
 #[test]
 fn chapter_worked_stages_have_actual_operands() {
     let run = chapter();
@@ -92,7 +103,18 @@ fn chapter_worked_stages_have_actual_operands() {
             .filter(|n| content(*n) == "log2")
             .collect();
         assert_eq!(logs.len(), 2);
-        assert!(content(doc.root_element()).ends_with(&format!("≈{rounded} cents")));
+        assert!(content(doc.root_element()).ends_with(&format!("≈{rounded}cents")));
+        assert_unit(&doc, "cents");
+        let cell = p
+            .resolve(ValueRef::SelectedColumn {
+                selection: "first-below",
+                column: "interval",
+            })
+            .unwrap();
+        let cell_markup = cell.to_mathml().unwrap();
+        let cell_doc = xml(&cell_markup);
+        assert_unit(&cell_doc, "cents");
+        assert_eq!(content(cell_doc.root_element()), format!("{rounded}cents"));
         assert!(
             doc.descendants()
                 .any(|n| n.has_tag_name((NS, "mo")) && n.text() == Some("("))
@@ -269,7 +291,18 @@ fn xml_text_validation_precision_and_owned_cells() {
     assert_eq!(content(doc.root_element()), "<>&\"'\\{}$#%_^~");
     let worked = p.worked("delta", -3).unwrap();
     let doc = xml(worked.mathml());
-    assert!(content(doc.root_element()).ends_with(" a<&> \"'_%"));
+    assert!(content(doc.root_element()).ends_with("a<&> \"'_%"));
+    assert_unit(&doc, "a<&> \"'_%");
+    let cell = p
+        .resolve(ValueRef::Column {
+            name: "delta",
+            coordinate: -3,
+        })
+        .unwrap();
+    let cell_markup = cell.to_mathml().unwrap();
+    let cell_doc = xml(&cell_markup);
+    assert_unit(&cell_doc, "a<&> \"'_%");
+    assert_eq!(content(cell_doc.root_element()), "−2.50a<&> \"'_%");
     for c in [-3, 2] {
         let cell = p
             .resolve(ValueRef::Field {
@@ -291,6 +324,22 @@ fn xml_text_validation_precision_and_owned_cells() {
         assert_eq!(worked.display().decimal_places(), precision);
     }
     assert!(DisplaySettings::new(16).is_err());
+    let invalid_unit = r#"schema=1
+id="invalid-unit"
+[domain]
+variable="n"
+start=1
+end=2
+step=1
+[derive.copy]
+expression="n"
+description="Copy"
+unit="bad\u0001"
+"#;
+    assert!(matches!(
+        Document::parse("invalid-unit", invalid_unit),
+        Err(mathscribe::DocumentError::Schema(_))
+    ));
     drop(run);
     xml(&hostile.to_mathml().unwrap());
 }
