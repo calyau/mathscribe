@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.9** · Arcs 01–04 are accepted and merged to main at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. Arc 05 is active under the authorization below. Was v1.8 with Arc 04 accepted locally and Arc 05 unopened. P01–P04 are done; P05–P10 remain open.
+**Status · v1.10** · Arcs 01–04 are accepted and merged to main at `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. Arc 05 is accepted locally at `b5e3a69291c853e399bf307c0e43ce043c6019a0` on `feature/publishing`. P01–P05 are done. P06–P10 remain open for independent project review and Duncan’s sign-off. Was v1.9 with Arc 05 active.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The founding source baseline was `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. That founding revision contained a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -133,6 +133,16 @@ Two-Contributor Workflow, direct Autonomous Mode handoffs and Expedited Mode app
 
 The accepted evaluator, immutable data, comparison, exact mean and captured replay remain owners of meaning. Publishing projects the same evaluated run into structured references, table cells, numeric series and annotations. Direct MathML walks the typed expression tree and bound references; it does not recover numbers or meaning from displayed TeX. Keep numeric precision separate from view formatting and preserve raw/derived lineage, truthful valid domains, global selections and hidden successors. No mdBook, Plotters or music dependency enters the library. The [Arc 04 retrospective](arc04-reusable-documents/cdc-retrospective.md) informs concrete point-of-use checks, bounded intake, complete worked forms, full affected-module review and actual package use.
 
+## Accepted local Arc 05 outcome
+
+Arc 05 is closed at source `b5e3a69291c853e399bf307c0e43ce043c6019a0` on `feature/publishing`. All three slices, 23 child criteria and eight arc criteria are done after independent slice review, a fresh no-history composition gate and all required retrospectives. The [arc close](arc05-publishing/closing-report.md), [fresh independent gate](arc05-publishing/cdc-verification.md) and [arc retrospective](arc05-publishing/cdc-retrospective.md) establish this local result. P05 is done alongside P01–P04. P06–P10 retain their original separate project-scale guarantees and acceptance gates.
+
+One immutable evaluated authored document now supplies typed prose/cell/table references, raw and derived projections, unrounded numeric series, global annotations with lineage and actual mathematical explanations in LaTeX and direct typed-tree MathML. Rounding and clipping preserve full meaning, domain and hidden successor. No displayed-output parser, competing numeric owner, concrete publisher or music dependency was added. The actual packaged Rust consumer emits a self-contained offline HTML reading with native MathML, an accessible SVG and semantic tables.
+
+Both CDC and a fresh reviewer reproduced 78 integration tests, six doctests, ten examples and all five unchanged external consumer procedures. The fresh probe covers all 297 original numeric witnesses through three public view APIs across original/edit/replay, complete 33/32 populations and origins, all 128 ideal values and 32 physical comparisons. The actual 100→90 authored edit moves 17/18 at 98.95 to 19/20 at 88.80, while repeated 22/23 MIDI 90/F♯6 stays fixed. Viewport 20–24 retains source 25. Generated/nonmusical reuse, precision, replay, errors and explicit emptiness pass. The full 61-file/63-member archive and normalized/source metadata reconcile.
+
+Native WebKit checks at desktop and narrow widths confirm actual rendering and reachable results, including the repaired explicit unit separator. Wording/layout/unit-space findings are closed, and historical intake/count/report-clarity issues remain honestly dispositioned. No capability is missing or deferred, and no new arc or roadmap change is needed. Main remains the integrated Arc 04 revision. No further remote, integration or release action occurred. Local Arc 05 authority has reached its endpoint and all contributor mutation ownership is released. Independent project composition and Duncan’s sign-off remain pending; local arc acceptance does not close P06–P10 or publish the crate.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -154,3 +164,5 @@ The accepted evaluator, immutable data, comparison, exact mean and captured repl
 - v1.8 · 2026-12-30 · Arc 04 bubbled up after fresh independent composition accepted `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`. P04 done, all 24 child and eight arc criteria reconciled, and all retrospectives complete. Clarified founding baseline and final reader-facing status. Preserved issued history. No scope or sequence change, and Arc 05 remains unopened.
 
 - v1.9 · 2026-12-30 · Duncan integrated and pushed Arc 04, then authorized complete local Arc 05 with unchanged role models/settings. Recorded dedicated branch, serial ownership, direct typed MathML and unchanged independent project/release gates before implementation.
+
+- v1.10 · 2026-12-30 · Arc 05 bubbled up after fresh independent composition accepted b5e3a69291c853e399bf307c0e43ce043c6019a0. P05 done; all 23 child/eight arc rows and retrospectives complete. Linked evidence for still-open P06–P10, with independent project/Duncan gates preserved. No roadmap change or further integration/publication.
