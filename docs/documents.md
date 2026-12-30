@@ -60,3 +60,5 @@ parentheses and 64 operators. Input limits and numeric conversion follow
 [ordered data](../README.md#ordered-json-data). Required fields are checked
 across the input before arithmetic. A failure aborts the run. Previously
 returned snapshots remain usable after subsequent resolutions or failures.
+
+Generated domains and resolver-free replay are described in [bounded replay](bounded-replay.md).

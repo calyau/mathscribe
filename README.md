@@ -213,3 +213,5 @@ parameter overrides, returning an owned snapshot. Columns retain full precision,
 typed operand origins and symbolic and worked LaTeX. Selections retain their
 complete valid domains and matches, with an optional first match. See
 [authored documents](docs/documents.md) for the contract and limits.
+
+See [bounded domains and replay](docs/bounded-replay.md) for immutable replay, provenance and display settings.

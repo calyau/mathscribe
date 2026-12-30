@@ -181,7 +181,8 @@ impl Expression {
 
 mod document;
 pub use document::{
-    DataRequest, DataResolver, Document, DocumentColumn, DocumentError, DocumentEvaluation,
-    DocumentMatch, DocumentOperand, DocumentOrigin, DocumentReference, DocumentRow,
-    DocumentSelection, FieldOrigin, ParameterOrigin,
+    DataRequest, DataResolver, DisplaySettings, Document, DocumentColumn, DocumentError,
+    DocumentEvaluation, DocumentMatch, DocumentOperand, DocumentOrigin, DocumentProvenance,
+    DocumentReference, DocumentRow, DocumentSelection, FieldOrigin, GeneratedDomain, InputKind,
+    ParameterOrigin, ProvenanceNode, ProvenanceNodeKind,
 };

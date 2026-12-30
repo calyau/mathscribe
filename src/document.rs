@@ -13,9 +13,15 @@ use std::{
     sync::Arc,
 };
 
+mod domain;
 mod frontend;
+mod provenance;
 use self::DocumentReference as Reference;
+pub use domain::GeneratedDomain;
 use frontend::Compiled;
+pub use provenance::{
+    DisplaySettings, DocumentProvenance, InputKind, ProvenanceNode, ProvenanceNodeKind,
+};
 
 /// A request for host-owned data, resolved relative to the authored document.
 #[derive(Debug, Clone)]
@@ -136,7 +142,8 @@ impl From<DataError> for DocumentError {
 struct Raw {
     schema: i64,
     id: String,
-    data: RawData,
+    data: Option<RawData>,
+    domain: Option<domain::RawDomain>,
     #[serde(default)]
     parameters: toml::Table,
     #[serde(default)]
@@ -190,15 +197,35 @@ struct Selection {
 struct Spec {
     source: String,
     id: String,
-    request: DataRequest,
-    records: String,
-    coordinate: String,
-    step: Option<i64>,
+    location: PathBuf,
+    input: InputSpec,
     parameters: Vec<(String, f64)>,
     symbols: BTreeMap<String, String>,
     definitions: Vec<Definition>,
     selections: Vec<Selection>,
     order: Vec<usize>,
+}
+
+#[derive(Debug)]
+enum InputSpec {
+    External {
+        request: DataRequest,
+        records: String,
+        coordinate: String,
+        step: Option<i64>,
+    },
+    Generated(GeneratedDomain),
+}
+impl InputSpec {
+    fn coordinate(&self) -> &str {
+        match self {
+            Self::External { coordinate, .. } => coordinate,
+            Self::Generated(domain) => domain.variable(),
+        }
+    }
+    fn unit_step(&self, data: &OrderedData) -> bool {
+        data.has_unit_step()
+    }
 }
 
 /// An owned, validated document. Parsing performs no I/O.
@@ -271,16 +298,37 @@ impl Document {
         {
             return Err(DocumentError::Limit("named entries".into()));
         }
-        if raw.data.source.is_empty()
-            || raw.data.source.contains('\0')
-            || raw.data.step.is_some_and(|v| v <= 0)
-        {
-            return Err(DocumentError::Schema("data source or step".into()));
-        }
-        crate::data::validate_path(&raw.data.records, true)
-            .map_err(|_| DocumentError::Schema("records path".into()))?;
-        crate::data::validate_path(&raw.data.order_by, false)
-            .map_err(|_| DocumentError::Schema("order-by path".into()))?;
+        let input = match (raw.data, raw.domain) {
+            (Some(data), None) => {
+                if data.source.is_empty()
+                    || data.source.contains('\0')
+                    || data.step.is_some_and(|v| v <= 0)
+                {
+                    return Err(DocumentError::Schema("data source or step".into()));
+                }
+                crate::data::validate_path(&data.records, true)
+                    .map_err(|_| DocumentError::Schema("records path".into()))?;
+                crate::data::validate_path(&data.order_by, false)
+                    .map_err(|_| DocumentError::Schema("order-by path".into()))?;
+                let parent = location.as_ref().parent().unwrap_or_else(|| Path::new(""));
+                InputSpec::External {
+                    request: DataRequest {
+                        location: location.as_ref().to_owned(),
+                        path: parent.join(&data.source),
+                        reference: data.source,
+                    },
+                    records: data.records,
+                    coordinate: data.order_by,
+                    step: data.step,
+                }
+            }
+            (None, Some(domain)) => InputSpec::Generated(GeneratedDomain::validate(domain)?),
+            _ => {
+                return Err(DocumentError::Schema(
+                    "exactly one of data or domain is required".into(),
+                ));
+            }
+        };
         let mut names = HashSet::new();
         let mut parameters = Vec::new();
         for name in ordered_keys(source, "parameters")? {
@@ -376,20 +424,18 @@ impl Document {
             }
         }
         let order = topo(&definitions)?;
-        let parent = location.as_ref().parent().unwrap_or_else(|| Path::new(""));
-        let request = DataRequest {
-            location: location.as_ref().to_owned(),
-            path: parent.join(&raw.data.source),
-            reference: raw.data.source,
-        };
+        if matches!(&input, InputSpec::Generated(_)) && names.contains(input.coordinate()) {
+            return Err(DocumentError::Binding(format!(
+                "coordinate collision {}",
+                input.coordinate()
+            )));
+        }
         Ok(Self {
             spec: Arc::new(Spec {
                 source: source.into(),
                 id: raw.id,
-                request,
-                records: raw.data.records,
-                coordinate: raw.data.order_by,
-                step: raw.data.step,
+                location: location.as_ref().to_owned(),
+                input,
                 parameters,
                 symbols,
                 definitions,
@@ -407,8 +453,22 @@ impl Document {
         &self.spec.id
     }
     /// Return the host data request.
-    pub fn data_request(&self) -> &DataRequest {
-        &self.spec.request
+    pub fn data_request(&self) -> Option<&DataRequest> {
+        match &self.spec.input {
+            InputSpec::External { request, .. } => Some(request),
+            InputSpec::Generated(_) => None,
+        }
+    }
+    /// Return the generated domain, when present.
+    pub fn generated_domain(&self) -> Option<&GeneratedDomain> {
+        match &self.spec.input {
+            InputSpec::Generated(domain) => Some(domain),
+            InputSpec::External { .. } => None,
+        }
+    }
+    /// Return the supplied document location.
+    pub fn location(&self) -> &Path {
+        &self.spec.location
     }
 }
 fn valid_name(s: &str) -> bool {
@@ -863,7 +923,7 @@ impl DocumentSelection {
 pub struct DocumentEvaluation {
     document: Document,
     input: InputSource,
-    parameters: Vec<(String, f64)>,
+    provenance: DocumentProvenance,
     columns: Vec<DocumentColumn>,
     selections: Vec<DocumentSelection>,
     order: Vec<String>,
@@ -879,7 +939,36 @@ impl DocumentEvaluation {
     }
     /// Return effective parameters.
     pub fn parameters(&self) -> &[(String, f64)] {
-        &self.parameters
+        self.provenance.parameters()
+    }
+    /// Return the captured run provenance.
+    pub fn provenance(&self) -> &DocumentProvenance {
+        &self.provenance
+    }
+    /// Recompute from captured input and effective parameters without a resolver.
+    ///
+    /// # Errors
+    /// Returns an invalid override, data or evaluation error. This run remains unchanged.
+    pub fn replay(&self, overrides: &[(&str, f64)]) -> Result<Self, DocumentError> {
+        let parameters = effective_parameters(self.parameters(), overrides)?;
+        self.document
+            .evaluate_owned(self.input.clone(), parameters, self.provenance.display())
+    }
+    /// Return a snapshot with different display metadata and unchanged numeric results.
+    pub fn with_display_settings(&self, settings: DisplaySettings) -> Self {
+        let mut result = self.clone();
+        result.provenance = self.provenance.with_display(settings);
+        result
+    }
+    /// Render a row with the recorded display precision, or return None if absent.
+    ///
+    /// # Errors
+    /// Returns a formatting error if the precision is invalid.
+    pub fn worked_latex(&self, column: &str, coordinate: i64) -> Result<Option<String>, Error> {
+        self.column(column)
+            .and_then(|c| c.row(coordinate))
+            .map(|r| r.to_latex(self.provenance.display().decimal_places()))
+            .transpose()
     }
     /// Return columns in declaration order.
     pub fn columns(&self) -> &[DocumentColumn] {
@@ -910,10 +999,10 @@ fn label(r: &Reference, spec: &Spec, unit_step: bool) -> String {
             .map_or_else(|| text_latex(name), |s| symbol_latex(s))
     };
     let is_parameter = spec.parameters.iter().any(|(n, _)| n == &r.name);
-    if is_parameter || (r.name == spec.coordinate && !r.next) {
+    if is_parameter || (r.name == spec.input.coordinate() && !r.next) {
         return symbol(&r.name);
     }
-    let n = symbol(&spec.coordinate);
+    let n = symbol(spec.input.coordinate());
     let index = if r.next && unit_step {
         format!("{n}+1")
     } else if r.next {
@@ -921,18 +1010,25 @@ fn label(r: &Reference, spec: &Spec, unit_step: bool) -> String {
     } else {
         n
     };
-    if r.name == spec.coordinate {
+    if r.name == spec.input.coordinate() {
         index
     } else {
         indexed_symbol(&r.name, spec, &index)
+    }
+}
+fn coordinate_label(n: i64) -> String {
+    if n < 0 {
+        format!(r"\left({n}\right)")
+    } else {
+        n.to_string()
     }
 }
 fn worked_latex(expr: &Compiled, operands: &[DocumentOperand], spec: &Spec) -> String {
     // operands() collects exactly one origin per slot in the same first-use order.
     expr.latex_with_slots(|i, reference| match operands[i].origin() {
         DocumentOrigin::Parameter(_) => label(reference, spec, false),
-        DocumentOrigin::Field(field) if reference.name == spec.coordinate => {
-            field.coordinate().to_string()
+        DocumentOrigin::Field(field) if reference.name == spec.input.coordinate() => {
+            coordinate_label(field.coordinate())
         }
         DocumentOrigin::Field(field) => {
             indexed_symbol(&reference.name, spec, &field.coordinate().to_string())
@@ -1043,27 +1139,46 @@ impl Document {
         resolver: &mut impl DataResolver,
         overrides: &[(&str, f64)],
     ) -> Result<DocumentEvaluation, DocumentError> {
-        let spec = &self.spec;
-        let mut parameters = spec.parameters.clone();
-        let mut seen = HashSet::new();
-        for &(name, value) in overrides {
-            if !seen.insert(name) || !value.is_finite() {
-                return Err(DocumentError::Override(name.into()));
+        let parameters = effective_parameters(&self.spec.parameters, overrides)?;
+        let input = match &self.spec.input {
+            InputSpec::External { request, .. } => {
+                resolver
+                    .resolve(request)
+                    .map_err(|error| DocumentError::Resolve {
+                        request: request.clone(),
+                        error: Box::new(error),
+                    })?
             }
-            let (_, target) = parameters
-                .iter_mut()
-                .find(|(n, _)| n == name)
-                .ok_or_else(|| DocumentError::Override(name.into()))?;
-            *target = value;
-        }
-        let input = resolver
-            .resolve(&spec.request)
-            .map_err(|error| DocumentError::Resolve {
-                request: spec.request.clone(),
-                error: Box::new(error),
-            })?;
-        let data =
-            OrderedData::from_json(input.clone(), &spec.records, &spec.coordinate, spec.step)?;
+            InputSpec::Generated(domain) => domain.input()?,
+        };
+        self.evaluate_owned(input, parameters, DisplaySettings::default())
+    }
+    /// Evaluate a generated document without a resolver.
+    ///
+    /// # Errors
+    /// Returns a schema error for external documents, or an override, data or evaluation error.
+    pub fn evaluate_generated(
+        &self,
+        overrides: &[(&str, f64)],
+    ) -> Result<DocumentEvaluation, DocumentError> {
+        let InputSpec::Generated(domain) = &self.spec.input else {
+            return Err(DocumentError::Schema("generated input required".into()));
+        };
+        let parameters = effective_parameters(&self.spec.parameters, overrides)?;
+        self.evaluate_owned(domain.input()?, parameters, DisplaySettings::default())
+    }
+    fn evaluate_owned(
+        &self,
+        input: InputSource,
+        parameters: Vec<(String, f64)>,
+        display: DisplaySettings,
+    ) -> Result<DocumentEvaluation, DocumentError> {
+        let spec = &self.spec;
+        let (records, step) = match &spec.input {
+            InputSpec::External { records, step, .. } => (records.as_str(), *step),
+            InputSpec::Generated(domain) => ("", Some(domain.step())),
+        };
+        let data = OrderedData::from_json(input.clone(), records, spec.input.coordinate(), step)?;
         for name in parameters
             .iter()
             .map(|p| &p.0)
@@ -1109,7 +1224,7 @@ impl Document {
         }
         for name in spec.symbols.keys() {
             if !known(name)
-                && name != &spec.coordinate
+                && name != spec.input.coordinate()
                 && !spec.selections.iter().any(|s| &s.name == name)
                 && !names.contains(name)
                 && !data.rows().is_empty()
@@ -1122,7 +1237,7 @@ impl Document {
         }
         let mut columns = HashMap::new();
         let mut order = Vec::new();
-        let unit_step = data.has_unit_step();
+        let unit_step = spec.input.unit_step(&data);
         for &i in &spec.order {
             let d = &spec.definitions[i];
             let body = d.expression.latex(|r| label(r, spec, unit_step));
@@ -1247,8 +1362,8 @@ impl Document {
                 predicate,
                 index_symbol: spec
                     .symbols
-                    .get(&spec.coordinate)
-                    .map_or_else(|| text_latex(&spec.coordinate), |s| symbol_latex(s)),
+                    .get(spec.input.coordinate())
+                    .map_or_else(|| text_latex(spec.input.coordinate()), |s| symbol_latex(s)),
                 references: s
                     .left
                     .occurrences
@@ -1272,18 +1387,39 @@ impl Document {
                 rows,
             });
         }
-        let columns = spec
+        let columns: Vec<DocumentColumn> = spec
             .definitions
             .iter()
             .filter_map(|d| columns.remove(&d.name))
             .collect();
+        let provenance =
+            DocumentProvenance::build(self, &input, parameters, &columns, &selections, display);
         Ok(DocumentEvaluation {
             document: self.clone(),
             input,
-            parameters,
+            provenance,
             columns,
             selections,
             order,
         })
     }
+}
+
+fn effective_parameters(
+    base: &[(String, f64)],
+    overrides: &[(&str, f64)],
+) -> Result<Vec<(String, f64)>, DocumentError> {
+    let mut parameters = base.to_vec();
+    let mut seen = HashSet::new();
+    for &(name, value) in overrides {
+        if !seen.insert(name) || !value.is_finite() {
+            return Err(DocumentError::Override(name.into()));
+        }
+        let (_, target) = parameters
+            .iter_mut()
+            .find(|(n, _)| n == name)
+            .ok_or_else(|| DocumentError::Override(name.into()))?;
+        *target = value;
+    }
+    Ok(parameters)
 }
