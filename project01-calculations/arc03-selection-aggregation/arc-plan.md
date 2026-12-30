@@ -1,6 +1,6 @@
 # Arc 03 · Selection and aggregation
 
-**Composition review pending · v1.3** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Closed locally · v1.4 · Autonomous Mode endpoint reached** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 A Rust author compares unrounded results or bound operands, filters their complete valid ordered domain, obtains the first match or an explicit empty outcome and reduces explicitly selected values. Every selected row retains its actual operands and source positions. Mathematical output states the actual predicate, domain and operation, with no minimum asserted for an empty set. The complete C2 fixture demonstrates the two original piano questions through the public API and an extracted local package.
 
@@ -34,7 +34,7 @@ At every close, account for all rows, inventory and three bubble-up answers, wri
 
 ## Current execution
 
-Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is independently accepted at ab606a48c3baf0bf58fdc98bc505c249e0dc2966 with seven rows done. Slice 03 is independently accepted at b872337c2b30d85983cf499832823dffcb99d227 with eight rows done. All22 child rows are accepted; arc composition remains pending. CDC owns both worktrees after CC release and prepares the fresh composition review below. No open implementation finding remains.
+All three slices and 22 child rows are independently accepted at `b872337c2b30d85983cf499832823dffcb99d227`. Fresh /root/cdc03/composition accepted substantive arc composition at that unchanged source. Its independent record reconciles all seven arc criteria, leaving CDC's explicitly sequenced retrospective and final status/P03 follow-through. Those duties are now complete; all seven arc rows are done. No current contributor assignment or unresolved product finding remains. Source and planning/index ownership return to /root at the final handoff. The preserved fresh assignment below is historical. No external action or Arc 04 work is authorized by this closure.
 
 ## Version History
 
@@ -45,6 +45,8 @@ Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. 
 - v1.2 · 2026-12-29 · Slice 02 accepted after full gates and separate exact-rational consumer; selected reductions compose without source repair. Open the planned full C2/package demonstration with unchanged scope.
 
 - v1.3 · 2026-12-29 · Slice03 accepted after actual complete C2/API/package use, full permutation and discriminating rounding witness. All22 child rows accepted; assemble independent arc gate with unchanged scope.
+
+- v1.4 · 2026-12-29 · Fresh independent composition accepted at b872337c2b30d85983cf499832823dffcb99d227. Completed all closing retrospectives, seven final arc rows and project P03/status follow-through, with the planning-trailer formatting deviation preserved under the explicit disposition. Local endpoint reached; no next arc opened.
 
 ## Fresh independent composition assignment
 

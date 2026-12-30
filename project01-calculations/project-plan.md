@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.5** · Arcs 01 and 02 are accepted and merged to main. Arc 03 is active under its new authorization; Arcs 04–05 remain outlines.
+**Status · v1.6** · Arcs 01 and 02 are accepted and merged to main. Arc 03 is accepted and closed locally. Project 01 remains active; Arcs 04–05 remain outlines awaiting authorization.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -14,7 +14,7 @@ A downstream Rust author can load the chapter 65 example, compute a series, publ
 |---|---|---|
 | [01 · Expressions and explanations](arc01-expressions/arc-plan.md) | Initial repository and scalar examples | A compiled scalar expression yields a value and LaTeX from the same meaning. A worked example shows the actual substitution. |
 | [02 · Ordered data](arc02-ordered-data/arc-plan.md) | Accepted expression and error contracts | Bind named fields and nested JSON, validate coordinates, support neighbours and return ordered series with lineage. Demonstrate all 32 intervals and all 33 raw rows. |
-| 03 · Selection and aggregation | Ordered series and validity domains | Add predicates, first match, filters and simple reductions with mathematical descriptions. Expose selected operands and distinguish empty results. Demonstrate both piano questions. |
+| [03 · Selection and aggregation](arc03-selection-aggregation/arc-plan.md) | Ordered series and validity domains | Add predicates, first match, filters and simple reductions with mathematical descriptions. Expose selected operands and distinguish empty results. Demonstrate both piano questions. |
 | 04 · Reusable documents | Bound definitions, predicates and scalar parameter overrides | Implement versioned TOML and a host data resolver, validate dependencies and produce a reproducible immutable evaluation. Include bounded generated domains. Ship the chapter fixture, provenance and a non-music example. |
 | 05 · Publishing from Rust | Evaluated document and worked examples | Expose prose references, table projections, numerical series and selected annotations alongside LaTeX and MathML. Build a documented consumer using the packaged crate, replay parameter changes and reconcile all views. |
 
@@ -83,6 +83,14 @@ The authorized endpoint is complete local Arc 03: plans, slices, corrections, in
 
 Two-Contributor Workflow, direct handoffs and Expedited Mode apply. Source checkout is /Users/oubiwann/lab/calyau/mathscribe; canonical orphan planning is .worktrees/planning. CDC owns planning/index. During each CC assignment CC exclusively owns source/index and that slice's closing-report.md; CDC suspends planning writes until explicit release. Fresh composition review owns its verification record and build/temporary outputs while CDC suspends planning writes. No local command triggers an external pipeline. Use cdc-verification.md for independent slice/arc evidence, preserve every issued prompt and all findings, retain five-pass limits and include Codex plus Billo AI co-author trailers on every local commit. Prior retrospective lessons remain binding: derive commit identities directly from Git, print actual values/metadata, inspect full affected modules, retain exact boundary witnesses and all three bubble-up answers, and run an actual extracted-package consumer.
 
+## Accepted local Arc 03 outcome
+
+Arc 03 is closed at source `b872337c2b30d85983cf499832823dffcb99d227` on feature/selection-aggregation after all three planned slices and 22 child rows, independent slice review, a fresh independent composition gate and all required slice/arc retrospectives. The [arc closure](arc03-selection-aggregation/closing-report.md), [fresh verification](arc03-selection-aggregation/cdc-verification.md) and [retrospective](arc03-selection-aggregation/cdc-retrospective.md) establish this local outcome. P03 is done alongside P01/P02. P04–P10 retain their original larger open guarantees.
+
+The crate compares unrounded results or bound operands, returns owned selected rows with original lineage, exposes first match or explicit absence, and computes count, first-coordinate extrema and correctly rounded mean over explicit populations. Mathematical descriptions share that typed meaning. Actual package use answers both C2 questions: 100 → 90 cents moves 17/18 at 98.95 to 19/20 at 88.80, while the first equal key remains 22/23, MIDI 90, with supplied F♯6 names. Cropping and display rounding leave the global query unchanged. An unrelated sensor uses the same API. Exact bounded accumulation preserves representable cancellation residuals and subnormal rounding; no music inference or second evaluator entered the library.
+
+The roadmap needs no capability or sequencing change. Arc 04's eventual author frontend will map to the accepted typed bindings/predicates; its detail remains unopened. The four earlier Arc 03 planning commits preserve both textual co-author lines but only their final paragraph parses as a Git trailer; the fresh review and retrospective record the explicit preserve-history disposition and adjacent verified closure block. No referenced assignment history was rewritten. Main integration of this new candidate, remote actions, publication and project acceptance remain Duncan's decisions. The authorized local Arc 03 endpoint is reached and no contributor assignment remains active.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -96,3 +104,5 @@ Two-Contributor Workflow, direct handoffs and Expedited Mode apply. Source check
 - v1.4 · 2026-12-29 · Arc 02 bubbled up after fresh independent composition at cab904a18712722c625e549c5a0cb4f52385b996. P02 done, all closing retrospectives complete and source/package/provenance evidence reconciled. Roadmap and later scope remain unchanged.
 
 - v1.5 · 2026-12-29 · Duncan integrated and pushed both prior arcs, then authorized local Arc 03 with unchanged selected models and settings. Recorded source, ownership and unchanged external-action gates.
+
+- v1.6 · 2026-12-29 · Arc 03 bubbled up after fresh independent composition at b872337c2b30d85983cf499832823dffcb99d227. P03 done, all closing retrospectives and seven arc rows complete; prior integrated outcomes clarified. Preserved planning trailer formatting history under explicit disposition. Roadmap and future scope unchanged.

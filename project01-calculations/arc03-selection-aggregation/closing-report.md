@@ -1,4 +1,24 @@
-# Arc03 closing assembly
+# Arc 03 closing report
+
+**Closed locally.** Fresh independent context /root/cdc03/composition accepted the complete substantive capability at source `b872337c2b30d85983cf499832823dffcb99d227` on feature/selection-aggregation. Its [verification](cdc-verification.md) independently reproduces all six substantive arc rows and reconciles all 22 child rows. CDC has now completed the [arc retrospective](cdc-retrospective.md), all seven final arc dispositions and project P03/status bubble-up. The preserved assembly below was written before that gate; its pending-status and next-owner statements are historical. Main remains `cab904a18712722c625e549c5a0cb4f52385b996`. No contributor assignment or product finding remains open.
+
+The crate provides typed full-precision predicates, owned filters, first match or explicit absence, complete selected operands, count, first-coordinate extrema and correctly rounded mean over explicit selections, with truthful mathematical descriptions. Both piano questions and the unrelated measurement run from the actual extracted package. The fresh gate passed 41 integration tests, six doctests, four examples, all three unchanged consumer procedures, complete 34-entry package reconciliation and 768 exact-rational mean cases covering 4,741 values with zero mismatches.
+
+| Arc row | Final status | Evidence |
+|---|---|---|
+| A01 | done | Seven selection rows reconciled against actual source and current full native gates. |
+| A02 | done | Seven reduction rows reconciled, exact mean source proof and fresh extracted-package rational replay. |
+| A03 | done | Eight piano/package rows reconciled and actual independent consumers executed. |
+| A04 | done | Fresh typed meaning, full-domain selection, explicit reduction, notation and lineage composition. |
+| A05 | done | Actual 17/18 → 19/20, 98.95 → 88.80, unchanged 22/23 MIDI 90 F♯6, global selection before display. |
+| A06 | done | Full provenance, permutation, snapshots, preservation and difficult numeric populations reproduced. |
+| A07 | done | Fresh independent gate plus all child retrospectives, this arc retrospective and final P03/status follow-through. |
+
+Seven opening arc rows equal seven done dispositions; all 22 child rows retain their original criteria and done statuses. No deferral, no-op, scope omission or unresolved finding. The roadmap needs no new arc or sequence change. P01/P02 remain accepted and were integrated before Arc 03; P03 is now accepted locally. P04–P10 keep their original larger open guarantees. Arc 04 is unopened. Main integration, remote actions, publication and project acceptance remain outside this completed local authorization.
+
+The four earlier planning commits' co-author paragraph formatting issue is independently recorded and explicitly dispositioned: preserve referenced history, retain both textual lines, and use an adjacent verified block in the closure commit. Source commits already parse both trailers. Final commit identities and parsed verification are supplied by the closing command and handoff, avoiding a self-referential hash in this document. Source is unchanged from the accepted gate. CDC's administrative follow-through is self-checked and attributed to CDC; no fresh independent review of this writing is implied.
+
+## Pre-gate assembly, retained
 
 CDC /root/cdc03 assembled this report on2026-12-29 at source `b872337c2b30d85983cf499832823dffcb99d227` on feature/selection-aggregation. Main remains cab904a18712722c625e549c5a0cb4f52385b996, from which this branch was created. Planning assembly is separately committed and identified by Git at the gate. All22 child rows are independently accepted locally. Arc-level substantive acceptance is proposed pending a fresh OpenAI gpt-6.1-sol high no-history reviewer; A04–A07 remain open until that gate and sequenced CDC follow-through. Project P03 remains open. No contributor currently owns source/index after CC release.
 
