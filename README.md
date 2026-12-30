@@ -230,3 +230,12 @@ local package and runs the shipped program in an independent Cargo project.
 See [structured publishing](docs/publishing.md) and run `cargo run --offline --locked --example publication` for typed cells, tables, numeric series and global annotations.
 
 See [mathematical publishing](docs/publishing.md#mathematical-notation) and run `cargo run --offline --locked --example mathml` for direct MathML alongside LaTeX.
+
+### Complete offline publication
+
+Run `cargo run --offline --locked --example publishing -- /path/to/publication.html`
+with an output path you own, then open the HTML locally. The chapter compares
+a source edit and a replay using typed views, native MathML, SVG and tables.
+See [publishing structured views](docs/publishing.md) and the
+[actual-package consumer recipe](docs/publishing-consumer.md) for the
+complete downstream workflow.

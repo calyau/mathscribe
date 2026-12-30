@@ -123,3 +123,17 @@ Dynamic text is escaped for XML 1.0. A forbidden character in a displayed
 cell produces `PublicationError::InvalidXmlText` and leaves the original
 cell available. Units remain plain text labels. MathML is a presentation
 fragment with the MathML namespace and no external resources.
+
+## Complete publication
+
+Run `cargo run --offline --locked --example publishing -- /path/to/publication.html`
+with an output path you own. Open the resulting self-contained HTML locally.
+The author program reads the shipped fixtures, evaluates the original and
+threshold-only source edit, and replays the original with an override. It
+reconciles the full tables, series, references and lineage before composing
+native MathML, an accessible SVG and semantic tables. It also exercises the
+generated ideal, unrelated population document and typed failure cases.
+
+For a fresh Cargo consumer using the actual packaged crate, follow the
+[packaged publication recipe](publishing-consumer.md). The example can be
+copied unchanged from the archive into the consumer's `src/main.rs`.
