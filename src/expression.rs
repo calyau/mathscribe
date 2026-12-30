@@ -2,7 +2,7 @@ use std::{collections::HashMap, fmt};
 
 use eqn_parser::{Assoc, Ast, Grammar};
 
-/// A failure while parsing or evaluating a scalar expression.
+/// A failure while defining, parsing or evaluating a scalar calculation.
 #[derive(Debug, PartialEq)]
 #[non_exhaustive]
 pub enum Error {
@@ -22,6 +22,12 @@ pub enum Error {
     DivisionByZero,
     /// A logarithm argument is nonpositive.
     LogDomain,
+    /// The calculation identifier is invalid.
+    InvalidIdentifier(String),
+    /// The display symbol is invalid.
+    InvalidSymbol(String),
+    /// A metadata field is invalid.
+    InvalidMetadata(String),
     /// The requested number of decimal places exceeds 15.
     InvalidPrecision,
     /// A literal, binding or arithmetic result is not finite.
@@ -39,6 +45,9 @@ impl fmt::Display for Error {
             Self::MissingBinding(name) => write!(f, "missing binding: {name}"),
             Self::DivisionByZero => f.write_str("division by zero"),
             Self::LogDomain => f.write_str("logarithm requires a positive argument"),
+            Self::InvalidIdentifier(id) => write!(f, "invalid identifier: {id}"),
+            Self::InvalidSymbol(symbol) => write!(f, "invalid symbol: {symbol}"),
+            Self::InvalidMetadata(field) => write!(f, "invalid metadata: {field}"),
             Self::InvalidPrecision => f.write_str("decimal places must be between 0 and 15"),
             Self::NonFinite => f.write_str("non-finite number"),
         }

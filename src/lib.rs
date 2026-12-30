@@ -11,9 +11,23 @@
 //! # Ok::<(), mathscribe::Error>(())
 //! ```
 
+//!
+//! ```
+//! use mathscribe::{Expression, ScalarCalculation};
+//! let calculation = ScalarCalculation::new(
+//!     "growth", "g", "Growth", Some("doublings"), Expression::parse("log2(b / a)")?
+//! )?;
+//! let result = calculation.evaluate(&[("a", 1.0), ("b", 8.0)])?;
+//! assert_eq!(result.value(), 3.0);
+//! assert!(result.to_latex(0)?.ends_with(r"\approx 3 \,\text{doublings}"));
+//! # Ok::<(), mathscribe::Error>(())
+//! ```
+
+mod calculation;
 mod evaluation;
 mod expression;
 
+pub use calculation::{CalculationEvaluation, ScalarCalculation};
 pub use evaluation::Evaluation;
 pub use expression::Error;
 use expression::Node;

@@ -43,3 +43,26 @@ fn main() -> Result<(), mathscribe::Error> {
 ```
 
 The worked fragment uses actual operands in their shortest round-trip decimal spelling and groups negative bindings, including negative zero. Written literals and explicit groups are retained. The final approximation uses 0–15 decimal places, rounding the represented binary64 value to nearest with ties to even. A rounded negative zero retains its sign. Larger precision returns `Error::InvalidPrecision`. Evaluation errors match `evaluate()`, and a failed evaluation produces no record. The stored value remains unrounded.
+
+## Named calculations
+
+A stable identifier, display symbol and expression bindings have independent roles. The same symbol can appear on different calculations. Description and unit labels are plain text and are escaped when rendered. Units do not convert or validate numeric dimensions.
+
+```rust
+use mathscribe::{Expression, ScalarCalculation};
+
+fn main() -> Result<(), mathscribe::Error> {
+    let calculation = ScalarCalculation::new(
+        "growth_doublings", "g", "Growth", Some("doublings"),
+        Expression::parse("log2(b / a)")?,
+    )?;
+    let result = calculation.evaluate(&[("a", 1.0), ("b", 8.0)])?;
+    assert_eq!(result.value(), 3.0);
+    assert!(result.to_latex(0)?.ends_with(r"\approx 3 \,\text{doublings}"));
+    Ok(())
+}
+```
+
+Identifiers begin with an ASCII letter and contain up to 64 ASCII letters, digits, underscores or hyphens. Display symbols are one ASCII letter with an optional underscore and 1–16 ASCII alphanumeric subscript characters. Descriptions contain 1–1024 UTF-8 bytes and unit labels 1–64 bytes. Control characters are rejected. The evaluation owns its metadata and underlying scalar trace.
+
+See [the packaged consumer procedure](docs/packaged-consumer.md) to exercise the locally built crate from a separate project.
