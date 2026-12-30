@@ -14,3 +14,6 @@ serde_json = { version = "=1.0.157", features = ["arbitrary_precision", "float_r
 sha2 = "=0.10.9"
 
 toml = { version = "=0.9.8", features = ["preserve_order"] }
+
+[dev-dependencies]
+roxmltree = "=0.21.3"

@@ -1,6 +1,8 @@
 //! Structured views of a captured document evaluation.
+mod math;
 use super::{DisplaySettings, DocumentEvaluation, DocumentMatch, DocumentRow};
 use crate::{DataError, DataScalar, Error, RowOffset, SourceIdentity, calculation::text_latex};
+pub use math::PublishedMath;
 use std::{error::Error as StdError, fmt};
 
 /// A borrowed reference to existing document meaning.
@@ -309,6 +311,8 @@ pub enum PublicationError {
     NoMatch(String),
     /// A contextual source data error.
     Data(DataError),
+    /// A character forbidden by XML 1.0.
+    InvalidXmlText(char),
     /// A formatting failure.
     Format(Error),
 }
@@ -320,6 +324,7 @@ impl fmt::Display for PublicationError {
             Self::InvalidRange { first, last } => write!(f, "invalid range {first}..={last}"),
             Self::InvalidProjection => f.write_str("invalid projection"),
             Self::NoMatch(n) => write!(f, "no match for {n}"),
+            Self::InvalidXmlText(c) => write!(f, "character {c:?} is forbidden in XML 1.0"),
             Self::Data(e) => write!(f, "{e}"),
             Self::Format(e) => write!(f, "{e}"),
         }

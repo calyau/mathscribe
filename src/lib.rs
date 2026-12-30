@@ -98,6 +98,7 @@ mod data;
 mod data_error;
 mod evaluation;
 mod expression;
+mod mathml;
 mod selection;
 mod series;
 
@@ -186,5 +187,6 @@ pub use document::{
     DocumentOperand, DocumentOrigin, DocumentProvenance, DocumentReference, DocumentRow,
     DocumentSelection, FieldOrigin, GeneratedDomain, InputKind, NumericColumn, ParameterOrigin,
     ProvenanceNode, ProvenanceNodeKind, Publication, PublicationError, PublishedCell,
-    PublishedScalar, PublishedSeries, PublishedTable, TableColumn, TableRow, ValueRef,
+    PublishedMath, PublishedScalar, PublishedSeries, PublishedTable, TableColumn, TableRow,
+    ValueRef,
 };

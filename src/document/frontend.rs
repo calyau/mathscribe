@@ -60,6 +60,17 @@ impl Compiled {
             .collect();
         self.expression.labeled_latex(&labels)
     }
+    pub fn mathml_with_slots(
+        &self,
+        mut label: impl FnMut(usize, &Reference) -> Result<String, crate::PublicationError>,
+    ) -> Result<String, crate::PublicationError> {
+        crate::mathml::expression(&self.expression, |name| {
+            let i = (0..self.slots.len())
+                .find(|&i| alias(i) == name)
+                .ok_or(crate::PublicationError::InvalidProjection)?;
+            label(i, &self.slots[i])
+        })
+    }
     pub fn evaluate(&self, values: &[(String, f64)]) -> Result<Evaluation, Error> {
         let bindings: Vec<_> = values
             .iter()

@@ -62,3 +62,64 @@ Unknown names, unavailable coordinates, reversed ranges, empty table
 projections, absent referenced matches and contextual data failures have
 distinct publication errors. An existing selection's `first()` returns
 `None` normally when it has no match. Empty tables and series are valid.
+
+## Mathematical notation
+
+Run `cargo run --offline --locked --example mathml` for the chapter's
+definition, worked row, selection, selected cell and threshold replay.
+The same publisher supplies the existing LaTeX and complete native MathML.
+
+~~~rust
+use mathscribe::{Document, ValueRef};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let spec = r#"schema=1
+id="ideal"
+[domain]
+variable="n"
+start=1
+end=4
+step=1
+[symbols]
+n="n"
+[derive.ratio]
+expression="(n + 1) / n"
+description="Adjacent ratio"
+[select.first]
+first="ratio < 2"
+symbol="n_s"
+"#;
+    let run = Document::parse("ideal", spec)?.evaluate_generated(&[])?;
+    let p = run.publication();
+    let definition = p.equation("ratio")?;
+    let worked = p.worked("ratio", 2)?;
+    let selection = p.selection("first")?;
+    let cell = p.resolve(ValueRef::SelectedColumn { selection: "first", column: "ratio" })?;
+    assert_eq!(worked.domain(), &[1, 2, 3, 4]);
+    println!("{}\n{}", definition.latex(), definition.mathml());
+    println!("{}\n{}", worked.latex(), worked.mathml());
+    println!("{}\n{}", selection.latex(), selection.mathml());
+    println!("{}", cell.to_mathml()?);
+    Ok(())
+}
+~~~
+
+`equation` publishes a column definition, `worked` shows actual indexed
+operands, their full-precision substitutions and the rounded result, and
+`selection` states the predicate and global first match. A selection with
+no matches renders an explicit no-match statement. Each `PublishedMath`
+owns both strings and exposes the run identity, display settings and complete
+valid coordinate domain. Unknown names and unavailable worked coordinates
+return the corresponding publication errors.
+
+MathML traverses the validated expression tree directly. It preserves
+authored groups and decimal literals, arithmetic operators and base-two
+logarithms. An index uses a unit step only when the input established one.
+Irregular neighbours use an explicit successor in general notation and their
+actual coordinates in worked notation. Display rounding follows the run's
+0–15 decimal settings. Arithmetic and selection use the captured full values.
+
+Dynamic text is escaped for XML 1.0. A forbidden character in a displayed
+cell produces `PublicationError::InvalidXmlText` and leaves the original
+cell available. Units remain plain text labels. MathML is a presentation
+fragment with the MathML namespace and no external resources.

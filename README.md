@@ -228,3 +228,5 @@ local package and runs the shipped program in an independent Cargo project.
 ## Structured publishing
 
 See [structured publishing](docs/publishing.md) and run `cargo run --offline --locked --example publication` for typed cells, tables, numeric series and global annotations.
+
+See [mathematical publishing](docs/publishing.md#mathematical-notation) and run `cargo run --offline --locked --example mathml` for direct MathML alongside LaTeX.

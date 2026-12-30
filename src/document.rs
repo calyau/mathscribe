@@ -25,8 +25,8 @@ pub use provenance::{
 };
 pub use publication::{
     Annotation, CellOrigin, ChartPoint, CoordinateRange, NumericColumn, Publication,
-    PublicationError, PublishedCell, PublishedScalar, PublishedSeries, PublishedTable, TableColumn,
-    TableRow, ValueRef,
+    PublicationError, PublishedCell, PublishedMath, PublishedScalar, PublishedSeries,
+    PublishedTable, TableColumn, TableRow, ValueRef,
 };
 
 /// A request for host-owned data, resolved relative to the authored document.
