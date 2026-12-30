@@ -73,6 +73,26 @@
 //! # }
 //! ```
 
+//! Reduce an explicit selection of readings.
+//!
+//! ~~~
+//! use mathscribe::{Comparison, Expression, FieldBinding, InputSource, OrderedData,
+//!     Predicate, PredicateValue, ScalarCalculation, SeriesCalculation};
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":1,"v":3},{"n":2,"v":6}]"#)?;
+//! let data = OrderedData::from_json(source, "", "n", Some(1))?;
+//! let scalar = ScalarCalculation::new("reading", "r", "Reading", None, Expression::parse("a")?)?;
+//! let series = SeriesCalculation::new(scalar, vec![FieldBinding::current("a", "v")?])?.evaluate(&data)?;
+//! let predicate = Predicate::new(PredicateValue::Result, Comparison::Greater, PredicateValue::Constant(4.0))?;
+//! let selected = series.filter(&predicate)?;
+//! assert_eq!(selected.count(), 1);
+//! assert_eq!(selected.minimum().map(|row| row.coordinate()), Some(2));
+//! assert_eq!(selected.mean(), Some(6.0));
+//! # Ok(())
+//! # }
+//! ~~~~
+
+mod aggregation;
 mod calculation;
 mod data;
 mod data_error;

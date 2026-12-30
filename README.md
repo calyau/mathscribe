@@ -152,3 +152,36 @@ even when its domain is empty. Constants must be finite. Numeric equality
 treats signed zeros as equal, and matching rows retain their original bits
 and multiplicity. The predicate, filter and first-match LaTeX use the same
 typed comparison and original domain. Formatting never changes selection.
+
+## Reducing a selection
+
+Count, extrema and mean operate on the selected result values, retaining
+multiplicity. Extrema return the first matching row on a numeric tie, so the
+coordinate and full operand lineage remain available. Empty selections have
+count zero and no extrema or mean. The mean rounds the exact sum divided by
+the count once to binary64, with ties to even. An exact zero sum gives positive
+zero, while a negative nonzero mean can round to negative zero.
+
+~~~rust
+use mathscribe::{Comparison, Expression, FieldBinding, InputSource, OrderedData,
+    Predicate, PredicateValue, ScalarCalculation, SeriesCalculation};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":1,"v":3},{"n":2,"v":6}]"#)?;
+    let data = OrderedData::from_json(source, "", "n", Some(1))?;
+    let scalar = ScalarCalculation::new("reading", "r", "Reading", None, Expression::parse("a")?)?;
+    let series = SeriesCalculation::new(scalar, vec![FieldBinding::current("a", "v")?])?.evaluate(&data)?;
+    let predicate = Predicate::new(PredicateValue::Result, Comparison::Greater, PredicateValue::Constant(4.0))?;
+    let selected = series.filter(&predicate)?;
+    assert_eq!(selected.count(), 1);
+    assert_eq!(selected.minimum().map(|row| (row.coordinate(), row.value())), Some((2, 6.0)));
+    assert_eq!(selected.mean(), Some(6.0));
+    println!("{}", selected.mean_latex());
+    Ok(())
+}
+~~~
+
+The four LaTeX methods state the original domain and selection. Count is
+dimensionless. Extrema show the value and first witness coordinate separately.
+The mean is displayed as an approximation to the mathematical mean. Each
+undefined empty reduction is described explicitly.

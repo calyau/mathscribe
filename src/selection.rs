@@ -184,7 +184,7 @@ fn resolve(value: &PredicateValue, series: &SeriesEvaluation) -> Result<Resolved
     }
 }
 
-fn constant_latex(value: f64) -> String {
+pub(crate) fn constant_latex(value: f64) -> String {
     let magnitude = value.abs().to_string();
     let magnitude = if magnitude.len() > 20 {
         let scientific = format!("{:e}", value.abs());
@@ -253,7 +253,7 @@ pub(crate) fn select(
     })
 }
 
-fn coordinates_latex(coordinates: impl Iterator<Item = i64>) -> String {
+pub(crate) fn coordinates_latex(coordinates: impl Iterator<Item = i64>) -> String {
     let items: Vec<_> = coordinates.map(|n| n.to_string()).collect();
     if items.is_empty() {
         r"\varnothing".into()
