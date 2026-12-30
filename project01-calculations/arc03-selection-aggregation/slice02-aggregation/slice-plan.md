@@ -1,6 +1,6 @@
 # Slice 02 · Reduce explicitly selected values
 
-**Prepared · v1.0** · Depends on accepted selection `a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229`. Source feature/selection-aggregation; canonical planning/index CDC /root/cdc03, selected OpenAI gpt-6.1-sol high. CC /root/cdc03/cc is explicitly selected OpenAI gpt-6-luna high and exclusively owns source/index plus this closing-report.md during assignment. Artifacts: none expected. Endpoint is a reviewed local candidate; no external action, integration, main or later arc work.
+**Accepted locally · v1.1** · Depends on accepted selection `a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229`. Source feature/selection-aggregation; canonical planning/index CDC /root/cdc03, selected OpenAI gpt-6.1-sol high. CC /root/cdc03/cc is explicitly selected OpenAI gpt-6-luna high and exclusively owns source/index plus this closing-report.md during assignment. Artifacts: none expected. Endpoint is a reviewed local candidate; no external action, integration, main or later arc work.
 
 A downstream author obtains count, minimum, maximum and arithmetic mean from an already explicit immutable SelectionEvaluation. The selection's derived result values, including equal-valued rows, are the population. No raw-series default or presentation range may silently replace that population. Add methods count()->usize, minimum()->Option<&SeriesRow>, maximum()->Option<&SeriesRow>, mean()->Option<f64>, count_latex()->String, minimum_latex()->String, maximum_latex()->String and mean_latex()->String. Extrema return the complete first ascending-coordinate row on numeric ties; compare with strict < or >, preserving first signed-zero witness. Empty count is zero; other methods return None with mathematical output explicitly saying undefined on empty, no min/max of empty or division by zero. A singleton mean preserves its actual finite value bits except exact zero-sum canonicalisation described below.
 
@@ -26,4 +26,8 @@ Add README and crate doctest teaching count, witness versus value, mean and empt
 
 ## Assignment history
 
-Current: cc-prompt.md, initial assignment, 2026-12-29. Predecessor none; next usable reduction increment after accepted selection. Status active after dispatch. Five refinement passes maximum.
+Current: cc-prompt.md, initial assignment, 2026-12-29. Predecessor none; next usable reduction increment after accepted selection. Status accepted after independent review at ab606a48c3baf0bf58fdc98bc505c249e0dc2966. Five refinement passes maximum.
+
+## Closing follow-through
+
+All seven rows done after independent review, full native/package replay and separate 768-case exact rational public-API comparison. See cdc-verification.md and cdc-retrospective.md. No scope change or supporting artifacts.

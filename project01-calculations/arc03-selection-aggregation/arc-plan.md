@@ -1,6 +1,6 @@
 # Arc 03 · Selection and aggregation
 
-**Active · v1.1** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Active · v1.2** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 A Rust author compares unrounded results or bound operands, filters their complete valid ordered domain, obtains the first match or an explicit empty outcome and reduces explicitly selected values. Every selected row retains its actual operands and source positions. Mathematical output states the actual predicate, domain and operation, with no minimum asserted for an empty set. The complete C2 fixture demonstrates the two original piano questions through the public API and an extracted local package.
 
@@ -34,10 +34,12 @@ At every close, account for all rows, inventory and three bubble-up answers, wri
 
 ## Current execution
 
-Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is prepared next. CDC holds both worktrees until its direct handoff; no open design decision blocks it.
+Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is independently accepted at ab606a48c3baf0bf58fdc98bc505c249e0dc2966 with seven rows done. Slice 03 is prepared next. CDC holds both worktrees until its direct handoff; no open design decision blocks it.
 
 ## Version History
 
 - v1.0 · 2026-12-29 · Detailed authorized Arc 03 into typed selection, explicit reductions and the actual two-question/package demonstration, preserving the earlier plans and later frontends.
 
 - v1.1 · 2026-12-29 · Slice 01 accepted with all seven rows and no source repair. Corrected the provisional mean recipe before Slice 02 after the representable-residual witness; scope and sequence unchanged.
+
+- v1.2 · 2026-12-29 · Slice 02 accepted after full gates and separate exact-rational consumer; selected reductions compose without source repair. Open the planned full C2/package demonstration with unchanged scope.
