@@ -175,3 +175,59 @@ The prior independent evidence for unaffected rows is referenced from cdc-verifi
 1. The authored-document slice now provides coordinate-specific worked notation at local source d31158c3ce41e40fc537bf421a62bb550f308b48. The unchanged original document, exact 17/19 witnesses and irregular dependent coordinates pass through the public API. General definition and numerical meaning are preserved.
 2. No additional slice or resequencing is proposed. Actual operand coordinates must drive worked notation independently of the general successor notation. AP20's public Arc slice remains an API ergonomics consideration for CDC at the bounded-replay increment.
 3. Scope as specified versus delivered retains all original slice obligations and adds the F01 correction and complete pre-correction missing-guidance review. The historical initial intake lapse remains disclosed. Generated domains, replay and package proof remain in their assigned later slices. No product scope is deferred by this correction.
+
+## Iteration 02 · Intake before correction
+
+Assignment cc-prompt-iteration02.md, planning df56aed562ffa311b5d085acd8b1a75233b6a5da, source d31158c3ce41e40fc537bf421a62bb550f308b48 clean on feature/reusable-documents. Requested OpenAI gpt-6-luna high, backend identity unverified. Second of five refinements. Historical initial intake deviation remains disclosed above.
+
+Loaded current prompt, slice-plan, ledger, CDC verification and entire closing report. Read initial prompt Paths, gates and return, arc-plan Architecture and binding decisions and Verification and ownership, and iteration01 prompt. Read current src/document.rs lines 1–1271 and tests/documents.rs lines 1–734, recovering the initially truncated source output with focused reads.
+
+Loaded rust-guidelines/guides/02-api-design.md lines 178–209 (API-07), 11-anti-patterns.md 645–671 (AP-20), 04-ownership-borrowing.md 184–262 (OB-06–07), and 06-traits.md 305–354 (TR-08) in full before source edits. API-07 and AP-20 require hiding the sharing wrapper in DocumentColumn::rows and DocumentOrigin::Derived. OB-06 supports intentional cheap handle clones at origin resolution, and OB-07 supports owned handles with references borrowed from self. TR-08 supports Clone and Debug with semantics suited to this shared graph. RowContents will own the existing payload, the public handle will provide existing accessors, and Debug will report local fields and operand count without traversing ancestors. No arithmetic, binding or notation changes are needed.
+
+## Iteration 02 · Corrected candidate
+
+Source 6930b66b537b456de801393472a555e2063043e1, parent d31158c3ce41e40fc537bf421a62bb550f308b48, feature/reusable-documents. Changed src/document.rs, tests/documents.rs and docs/documents.md only. Source/index clean after commit. Git parsed the adjacent Codex and Billo AI trailers. No supporting artifacts. Planning changes are limited to this uncommitted report.
+
+F02 is corrected. DocumentRow owns a private Arc<RowContents>, with cheap Clone. DocumentColumn exposes a slice of DocumentRow and Derived contains a DocumentRow. Origin resolution clones the handle. The custom Debug reports name, coordinate, value and operand count without traversing ancestors. No public identity method was added. The prior consumer's Arc::ptr_eq observation remains valid for its earlier source; its representation-specific code needs adjustment for this intentional API correction. Numeric and notation observations remain applicable for independent rerun.
+
+The owned-row test drops the evaluation and checks actual upstream values and notation. The deepest admitted branching diamond uses 63 definitions and depth 32, then formats its final owned row after dropping the run. It verifies the local Debug fields and bounded output. Source inspection establishes private sharing. The initial targeted compile failed on mistaken method calls and a missed field access; corrected both. One test expected escaped text for an explicitly supplied v symbol and was corrected to the authored symbol. The first full gate stopped at fmt check after that edit. Formatting and the complete rerun passed.
+
+## Iteration 02 · Native verification
+
+All final commands exit 0. Disposable logs are in /tmp/mathscribe-slice01-iteration02.a9E62N.
+
+- cargo fmt --all -- --check
+- cargo check --offline --locked
+- cargo test --offline --locked — 56 integration tests and 6 doctests, including 15 document tests
+- cargo clippy --offline --locked --all-targets -- -D warnings
+- RUSTDOCFLAGS='-D warnings' cargo doc --offline --locked --no-deps
+- cargo run --offline --locked --example ratio
+- cargo run --offline --locked --example ordered
+- cargo run --offline --locked --example harmonics
+- cargo run --offline --locked --example selection
+- cargo run --offline --locked --example documents
+- git diff --check and git diff --cached --check
+- git log -1 --format=%B | git interpret-trailers --parse
+
+The documents example retains first 17/19, repeated 22 and actual-coordinate worked notation. The independent consumer must adapt its pointer identity checks to the public owned handle and rerun applicable behavioral checks.
+
+## Iteration 02 · Proposed row walk
+
+| Row | Proposed status | Evidence and applicability |
+|---|---|---|
+| S01 | done | Parser unchanged; prior source/span/schema/cap evidence remains applicable. Native suite rerun. |
+| S02 | done | Resolver and input unchanged; prior rooted denial evidence remains applicable. Native suite rerun. |
+| S03 | done | Private handle replaces public pointer wrapper. Forward/diamond/narrowing and binding tests pass. Deepest admitted diamond Debug test passes. |
+| S04 | done | Owned row survives run drop with upstream values and notation. Full typed-path/ideal tests pass. Private Arc payload shares upstream handles. |
+| S05 | done | F01 coordinate-specific notation unchanged. Exact original and irregular worked witnesses pass. |
+| S06 | done | Comparison and override code unchanged. Threshold 98.953 discriminator and selection tests pass. |
+| S07 | done | Documentation clarifies owned row lifetime. All native gates and five examples pass. |
+| S08 | done | Eight rows accounted for, historical intake deviation preserved, new guidance read before edits, both trailers parsed. Independent review pending. |
+
+Prior independent evidence and the F01 reproduction remain in cdc-verification.md. CDC will assess applicability after the representation change. These results are CC attestation.
+
+## Iteration 02 · Bubble-up
+
+1. The authored-document increment retains its numeric, source, resolver and notation behavior, with owned row handles and private sharing at local source 6930b66b537b456de801393472a555e2063043e1.
+2. No new slice or resequencing is needed. The public pointer identity observation no longer applies to the corrected API. Shallow Debug avoids expanding shared ancestry.
+3. Scope as specified versus delivered retains the complete authored-document contract and corrects the sharing boundary. Historical intake deviation remains disclosed. Generated domains, replay and package proof remain assigned to later slices. No supporting artifacts or remote actions.

@@ -1,6 +1,6 @@
 # Arc 04 · Reusable documents
 
-**Status · v1.0** · Active. Source feature/reusable-documents starts at b872337c2b30d85983cf499832823dffcb99d227. Planning remains the canonical orphan worktree. [Project authorization](../project-plan.md#arc-04-execution-authorization), [design](../design.md), [ledger](ledger.md).
+**Status · v1.1** · Active. Slice01 is accepted locally at6930b66b537b456de801393472a555e2063043e1; Slice02 is next. Source feature/reusable-documents starts at b872337c2b30d85983cf499832823dffcb99d227. Planning remains the canonical orphan worktree. [Project authorization](../project-plan.md#arc-04-execution-authorization), [design](../design.md), [ledger](ledger.md).
 
 A Rust host loads one versioned TOML document, supplies data through its resolver, evaluates named dependent definitions and selections, and retains an immutable replayable result with complete provenance. The unchanged original chapter specimen is a required user input. Bounded inclusive generated domains and an unrelated measurement must use the same meaning. This is a local candidate capability, not a release or project acceptance.
 
@@ -35,3 +35,5 @@ Native gates at each source candidate are fmt --check, cargo check/test --offlin
 ## Version History
 
 - v1.0 · 2026-12-29 · Opened the complete authorized arc as three useful increments. Grounded the frontend in the original specimen and accepted owners, with explicit limits, host boundary and package gate.
+
+- v1.1 · 2026-12-29 · Slice01 closed with eight rows, two preserved refinements and complete retrospective. Actual-coordinate notation and private row handles strengthen the original contract. Scope and three-slice sequence unchanged.

@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Authored document slice independently closed | Inspect all Slice01 rows, source and CDC verification. | correctness-grade | Slice01 | open | | |
+| A01 | Authored document slice independently closed | Inspect all Slice01 rows, source and CDC verification. | correctness-grade | Slice01 | done | Reconciled at6930b66b537b456de801393472a555e2063043e1, slice01-authored-documents/cdc-verification.md. | Eight child rows done. |
 | A02 | Bounded replay slice independently closed | Inspect all Slice02 rows, source and CDC verification. | correctness-grade | Slice02 | open | | |
 | A03 | Chapter/package slice independently closed | Inspect all Slice03 rows, source and CDC verification. | correctness-grade | Slice03 | open | | |
 | A04 | One typed meaning across authored dependencies, values and notation | Run unchanged original TOML plus forward/narrowing/error cases through public API and inspect shared owners. | correctness-grade | Roadmap/design | open | | |
