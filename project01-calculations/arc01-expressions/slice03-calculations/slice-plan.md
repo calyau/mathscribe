@@ -75,4 +75,6 @@ CDC read the actual accepted source and tests, independently reproduced all prio
 
 ## Assignment history
 
-- Initial cc-prompt.md · 2026-12-29 · active, based on bf4c242. CC owns source/index and this slice’s closing report during dispatch, and CDC suspends planning writes until explicit return. Current assignment is cc-prompt.md.
+- Initial cc-prompt.md · 2026-12-29 · returned for review, based on bf4c242. CC owns source/index and this slice’s closing report during dispatch, and CDC suspends planning writes until explicit return. Initial assignment is cc-prompt.md.
+
+- cc-prompt-iteration01.md · 2026-12-29 · active. Predecessor cc-prompt.md. Restore derived standalone output and add exact immediately-past UTF-8 byte boundaries. Current assignment is cc-prompt-iteration01.md. No contract or scope change.
