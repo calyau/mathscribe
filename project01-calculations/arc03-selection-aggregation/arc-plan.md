@@ -1,6 +1,6 @@
 # Arc 03 · Selection and aggregation
 
-**Active · v1.0** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Active · v1.1** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 A Rust author compares unrounded results or bound operands, filters their complete valid ordered domain, obtains the first match or an explicit empty outcome and reduces explicitly selected values. Every selected row retains its actual operands and source positions. Mathematical output states the actual predicate, domain and operation, with no minimum asserted for an empty set. The complete C2 fixture demonstrates the two original piano questions through the public API and an extracted local package.
 
@@ -24,7 +24,7 @@ Binding: validate predicate aliases against bindings before walking rows, includ
 
 Binding: predicate mathematics uses the actual result identifier or actual bound field and validated current/next index. Retain unit-step/successor policy from Arc 02. The selection carries its exact applicable coordinate domain D and selected coordinates. A nonempty first can be written min{n in D | predicate} because coordinate order is established. An empty selection must state no match and cannot show a bare min of the empty set. Filters select indices/rows, not a deduplicated mathematical set of numeric values. Aggregates operate on the selected values with multiplicity and distinguish argmin/argmax witnesses from min/max values. Finite constants render accurately as mathematical numeric literals, grouping negative values; no authored raw TeX is accepted.
 
-Recommendation: isolate selection.rs and aggregation.rs behind root exports; reuse existing row snapshots, safe text rendering and field-label owner rather than create another evaluator. Arithmetic mean should scale by maximum absolute magnitude, use compensated accumulation and divide before restoring scale, avoiding overflowing sums; preserve meaningful cancellation and subnormal results within a documented binary64 approximation contract. The exact aggregation recipe is detailed in Slice 02 before its handoff.
+Recommendation: isolate selection.rs and aggregation.rs behind root exports; reuse existing row snapshots, safe text rendering and field-label owner rather than create another evaluator. The original v1.0 recommendation was max-magnitude scaling with compensated accumulation. Before Slice 02, the witness [MAX,1e-100,-MAX] showed that scaling can discard a representable residual. Superseding that implementation recommendation, use a bounded exact signed binary accumulator, divide exactly by count and round once to nearest binary64 with ties to even. Slice 02 details the private recipe and independent rational witnesses; the numerically responsible mean capability is unchanged.
 
 ## Verification and closure
 
@@ -34,8 +34,10 @@ At every close, account for all rows, inventory and three bubble-up answers, wri
 
 ## Current execution
 
-Slice 01 is prepared and ready for CC. CDC holds both worktrees until dispatch. No unresolved design decision blocks its contract.
+Slice 01 is independently accepted at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229. All seven child rows are done. Slice 02 is prepared next. CDC holds both worktrees until its direct handoff; no open design decision blocks it.
 
 ## Version History
 
 - v1.0 · 2026-12-29 · Detailed authorized Arc 03 into typed selection, explicit reductions and the actual two-question/package demonstration, preserving the earlier plans and later frontends.
+
+- v1.1 · 2026-12-29 · Slice 01 accepted with all seven rows and no source repair. Corrected the provisional mean recipe before Slice 02 after the representable-residual witness; scope and sequence unchanged.

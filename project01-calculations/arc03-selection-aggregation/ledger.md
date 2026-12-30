@@ -1,6 +1,6 @@
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Selection slice independently accepted | Inspect all Slice 01 rows, source and independent record | correctness-grade | Arc 03 design | open | | |
+| A01 | Selection slice independently accepted | Inspect all Slice 01 rows, source and independent record | correctness-grade | Arc 03 design | done | Reconciled: slice01-selection/cdc-verification.md at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229 | |
 | A02 | Aggregation slice independently accepted | Inspect all Slice 02 rows, source and independent record | correctness-grade | Arc 03 design | open | | |
 | A03 | Piano and package increment independently accepted | Inspect all Slice 03 rows and extracted consumer | correctness-grade | Arc 03 design | open | | |
 | A04 | Typed meaning and mathematics compose | Run full-domain predicates/filter/first and reductions with correct finite domains, empties and lineage | correctness-grade | Arc 03 design | open | | |

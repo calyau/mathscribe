@@ -1,6 +1,6 @@
 # Slice 01 · Select values and retain their meaning
 
-**Prepared · v1.0** · Depends on accepted Arc 02 `cab904a18712722c625e549c5a0cb4f52385b996`. Source feature/selection-aggregation. CDC /root/cdc03 owns planning; CC receives source/index and only closing-report.md during assignment. Artifacts: none expected. Deliver a reviewed local source candidate; integration/release remains held.
+**Accepted locally · v1.1** · Depends on accepted Arc 02 `cab904a18712722c625e549c5a0cb4f52385b996`. Source feature/selection-aggregation. CDC /root/cdc03 owns planning; CC receives source/index and only closing-report.md during assignment. Artifacts: none expected. Deliver a reviewed local source candidate; integration/release remains held.
 
 A downstream author can compare full-precision derived results or already bound operands, obtain all matching rows, find their first coordinate or explicit absence and inspect actual original operands. Implement Arc 03 Design decisions exactly, with Comparison, PredicateValue, Predicate, SelectionEvaluation and typed SelectionError. Public field constructors may expose PredicateValue variants; Predicate::new validates finite constants and one-letter aliases, and SeriesEvaluation::filter validates actual aliases even on empty input. Comparisons: <, <=, ==, !=, >=, >. No string parser or callbacks.
 
@@ -14,4 +14,8 @@ Exit: all seven ledger rows independently reproduced with no unresolved finding,
 
 ## Assignment history
 
-Current: cc-prompt.md, initial CC implementation assignment, 2026-12-29, prepared for direct dispatch. Predecessor: none. Reason: first usable Arc 03 increment. Status: active after dispatch.
+Current: cc-prompt.md, initial CC implementation assignment, 2026-12-29, prepared for direct dispatch. Predecessor: none. Reason: first usable Arc 03 increment. Status: accepted after independent review at a0aaeac0ee45e8a5d82d0c1fd9f6a55254120229.
+
+## Closing follow-through
+
+All seven rows are done after independent review; see cdc-verification.md and cdc-retrospective.md. No source repair, scope drop or supporting artifact. Ownership returned before review.
