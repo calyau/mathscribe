@@ -14,7 +14,8 @@ test -z "$(git status --porcelain)"
 source_commit=$(git rev-parse HEAD)
 cargo package --offline --locked
 archive="$source_root/target/package/mathscribe-0.1.0.crate"
-witness=$(mktemp -d /private/tmp/mathscribe-publishing.XXXXXX)
+witness=$(mktemp -d "${TMPDIR:-/tmp}/mathscribe-publishing.XXXXXX")
+witness=$(cd "$witness" && pwd -P)
 case "$witness/" in "$source_root/"*) echo "Consumer inside source" >&2; exit 1;; esac
 cp "$archive" "$witness/mathscribe-0.1.0.crate"
 tar -xzf "$witness/mathscribe-0.1.0.crate" -C "$witness"

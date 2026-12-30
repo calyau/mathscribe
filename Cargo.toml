@@ -4,7 +4,11 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
-description = "Evaluate and typeset authored mathematical calculations and documents"
+description = "Evaluate calculations once and publish worked equations, tables and chart data with LaTeX and MathML"
+repository = "https://github.com/calyau/mathscribe"
+documentation = "https://docs.rs/mathscribe"
+keywords = ["math", "latex", "mathml", "typesetting", "publishing"]
+categories = ["mathematics", "science", "text-processing"]
 readme = "README.md"
 
 [dependencies]

@@ -1,6 +1,58 @@
-# mathscribe
+# Mathscribe
 
-A Rust library for writing mathematics that can be evaluated and typeset from a single source.
+Write a calculation once and use it in prose, equations, tables and plots.
+Mathscribe evaluates the expression, remembers the operands and produces
+LaTeX and MathML for the worked result.
+
+For example, which neighbouring harmonics are the first to lie less
+than a semitone apart? The answer is partials **17 and 18** (98.95 cents).
+Change the threshold from 100 to 90 cents and the first pair becomes
+**19 and 20** (88.80 cents). The same calculation supplies the new
+substitution, the values quoted in prose and the point to mark on a graph.
+
+## Getting started
+
+Mathscribe requires Rust 1.95 or later. To use a local checkout, run
+`cargo add --path /path/to/mathscribe` from your consuming project, using
+the path to the repository. For installation from crates.io after publication, use
+
+```sh
+cargo add mathscribe@0.1
+```
+
+Start with an `Expression` for a single value. For a dataset or a finite
+range, use a [TOML document](docs/documents.md). A document evaluation
+can be [replayed with new parameters](docs/bounded-replay.md) and queried
+for [publication views](docs/publishing.md).
+
+To see the complete example from a source checkout, run
+
+```sh
+cargo run --locked --example publishing -- publication.html
+```
+
+Open `publication.html` in a browser to compare the two thresholds. The
+example writes a self-contained page with native MathML, a two-panel SVG
+figure and the data behind it. The command replaces the output file if it
+already exists. All `cargo run --example` commands below assume a checkout.
+
+## Skill and guides
+
+The [Mathscribe skill](skills/mathscribe/SKILL.md) is a task-based wayfinder
+for coding agents. Keep `skills/` and `docs/` together in the checkout so
+the relative links work. You can also read the guides directly. Each has
+a standalone Rust program, an expected result and counterexamples.
+
+| I want to… | Guide |
+|---|---|
+| Evaluate a formula and show the substitution | [01 · First calculation](docs/guides/01-first-calculation.md) |
+| Write readable TOML, choose symbols and label units | [02 · Authoring style](docs/guides/02-authoring-style.md) |
+| Read nested JSON and handle irregular samples | [03 · Ordered data](docs/guides/03-ordered-data.md) |
+| Filter observations and calculate a mean | [04 · Selection and aggregation](docs/guides/04-selection-aggregation.md) |
+| Keep prose, equations, tables and plots in agreement | [05 · Publishing](docs/guides/05-publishing.md) |
+| Compare a source edit with a parameter override | [06 · Replay and provenance](docs/guides/06-replay-provenance.md) |
+| Distinguish a missing result from an error | [07 · Diagnosis and review](docs/guides/07-diagnosis-review.md) |
+| Work through a population growth study from start to finish | [08 · A worked investigation](docs/guides/08-worked-investigation.md) |
 
 ## Scalar expressions
 
@@ -188,7 +240,7 @@ undefined empty reduction is described explicitly.
 
 ## Both piano questions
 
-Run cargo run --locked --example selection to compare strict 100- and
+Run `cargo run --locked --example selection` to compare strict 100- and
 90-cent thresholds over all 32 adjacent physical-frequency intervals. The
 first matching row supplies the worked substitution and its original operands.
 A separate predicate compares the supplied adjacent MIDI numbers and reads

@@ -13,19 +13,37 @@ pub enum ValueRef<'a> {
     /// An input coordinate.
     Coordinate(i64),
     /// An input field at a coordinate.
-    Field { path: &'a str, coordinate: i64 },
+    Field {
+        /// Dotted path within the input record, such as `midi.number`.
+        path: &'a str,
+        /// Value of the input ordering key.
+        coordinate: i64,
+    },
     /// A derived column at a coordinate.
-    Column { name: &'a str, coordinate: i64 },
+    Column {
+        /// Name declared in the document's `derive` section.
+        name: &'a str,
+        /// Input coordinate at which the column must have a value.
+        coordinate: i64,
+    },
     /// The first matching coordinate.
     SelectedCoordinate(&'a str),
     /// An input field relative to the first match.
     SelectedField {
+        /// Name of the selection whose first match anchors the lookup.
         selection: &'a str,
+        /// Dotted field path within the chosen input record.
         path: &'a str,
+        /// Read the matching row or its successor in input coordinate order.
         offset: RowOffset,
     },
     /// A derived value at the first match.
-    SelectedColumn { selection: &'a str, column: &'a str },
+    SelectedColumn {
+        /// Name of the selection supplying the first matching coordinate.
+        selection: &'a str,
+        /// Name of the derived column to read at that coordinate.
+        column: &'a str,
+    },
 }
 
 /// A table projection in the caller's requested order.
@@ -86,13 +104,21 @@ pub type PublishedScalar = DataScalar;
 #[non_exhaustive]
 pub enum CellOrigin {
     /// An effective parameter.
-    Parameter { name: String },
+    Parameter {
+        /// Name of the parameter whose effective value was published.
+        name: String,
+    },
     /// A source field, including coordinates and positions in the captured input.
     Raw {
+        /// Identity of the input captured by the evaluation.
         source: SourceIdentity,
+        /// Dotted path to the field in its source record.
         path: String,
+        /// Value of the ordering key for the source record.
         coordinate: i64,
+        /// Zero-based position before sorting the input.
         original_index: usize,
+        /// Zero-based position after sorting by coordinate, before clipping.
         ordered_index: usize,
     },
     /// An evaluated row with its actual operands.
@@ -304,7 +330,12 @@ pub enum PublicationError {
     /// No input or derived row at the requested coordinate.
     UnavailableCoordinate(i64),
     /// A reversed viewport.
-    InvalidRange { first: i64, last: i64 },
+    InvalidRange {
+        /// Requested inclusive start, greater than the end.
+        first: i64,
+        /// Requested inclusive end.
+        last: i64,
+    },
     /// An invalid projection such as an empty table.
     InvalidProjection,
     /// A referenced selection has no match.

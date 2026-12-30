@@ -1,3 +1,65 @@
+//! Evaluate a calculation once and use the same result in prose, tables,
+//! charts and mathematical notation.
+//!
+//! Use [`Expression`] for a scalar formula or [`Document`] for a named set
+//! of calculations over ordered data. A [`DocumentEvaluation`] captures
+//! the inputs and results. Its [`Publication`] provides numeric series,
+//! formatted cells, LaTeX and MathML.
+//!
+//! # Publish a worked calculation
+//!
+//! Find the first consecutive harmonics less than 100 cents apart.
+//! Replay the same document with a 90-cent threshold, keeping the original
+//! evaluation available for comparison.
+//!
+//! ```
+//! use mathscribe::{Document, NumericColumn};
+//!
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let source = r#"
+//! schema = 1
+//! id = "harmonics"
+//! [domain]
+//! variable = "n"
+//! start = 1
+//! end = 32
+//! step = 1
+//! [parameters]
+//! threshold = 100
+//! [symbols]
+//! n = "n"
+//! interval = "I"
+//! threshold = "τ"
+//! [derive.interval]
+//! expression = "1200 * log2((n + 1) / n)"
+//! description = "Interval between adjacent harmonics"
+//! unit = "cents"
+//! [select.below]
+//! first = "interval < threshold"
+//! symbol = "s"
+//! "#;
+//! let original = Document::parse("harmonics.toml", source)?.evaluate_generated(&[])?;
+//! let edited = original.replay(&[("threshold", 90.0)])?;
+//! for (run, n, cents) in [(&original, 17, "98.95"), (&edited, 19, "88.80")] {
+//!     let views = run.publication();
+//!     let mark = views.annotation("below", NumericColumn::Column("interval"), None)?;
+//!     let point = mark.point();
+//!     assert_eq!(point.coordinate(), n);
+//!     assert_eq!(point.cell().text(), cents);
+//!     let worked = views.worked("interval", point.coordinate())?;
+//!     println!("{}", worked.latex());
+//!     println!("{}", worked.mathml());
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! The selection compares unrounded values. Formatting controls how many
+//! decimal places the reader sees. For external JSON data, supply a
+//! [`DataResolver`] to [`Document::evaluate`].
+//!
+//! # Ordered input
+//!
 //! Load ordered data from owned JSON bytes.
 //!
 //! ```
@@ -10,7 +72,9 @@
 //! assert_eq!(data.rows()[0].number("v")?, 3.0);
 //! # Ok::<(), mathscribe::DataError>(())
 //! ```
-
+//!
+//! # Scalar expressions
+//!
 //! Evaluate and typeset the same authored scalar expression.
 //!
 //! ```
@@ -23,7 +87,8 @@
 //! assert!(record.to_latex(2)?.ends_with(r"\approx 3.00"));
 //! # Ok::<(), mathscribe::Error>(())
 //! ```
-
+//!
+//! # Named calculations
 //!
 //! ```
 //! use mathscribe::{Expression, ScalarCalculation};
@@ -35,7 +100,9 @@
 //! assert!(result.to_latex(0)?.ends_with(r"\approx 3 \,\text{doublings}"));
 //! # Ok::<(), mathscribe::Error>(())
 //! ```
-
+//!
+//! # Ordered calculations
+//!
 //! Bind a scalar expression to adjacent ordered fields.
 //!
 //! ```
@@ -53,7 +120,9 @@
 //! # Ok(())
 //! # }
 //! ```
-
+//!
+//! # Selections
+//!
 //! Select unrounded results while retaining their original operands.
 //!
 //! ```
@@ -72,10 +141,12 @@
 //! # Ok(())
 //! # }
 //! ```
-
+//!
+//! # Reductions
+//!
 //! Reduce an explicit selection of readings.
 //!
-//! ~~~
+//! ```
 //! use mathscribe::{Comparison, Expression, FieldBinding, InputSource, OrderedData,
 //!     Predicate, PredicateValue, ScalarCalculation, SeriesCalculation};
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -90,7 +161,7 @@
 //! assert_eq!(selected.mean(), Some(6.0));
 //! # Ok(())
 //! # }
-//! ~~~~
+//! ```
 
 mod aggregation;
 mod calculation;
