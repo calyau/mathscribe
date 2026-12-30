@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.6** · Arcs 01 and 02 are accepted and merged to main. Arc 03 is accepted and closed locally. Project 01 remains active; Arcs 04–05 remain outlines awaiting authorization.
+**Status · v1.7** · Arcs 01–03 are accepted and merged to main. Arc 04 is active under the authorization below. Arc 05 remains an outline awaiting authorization.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -91,6 +91,22 @@ The crate compares unrounded results or bound operands, returns owned selected r
 
 The roadmap needs no capability or sequencing change. Arc 04's eventual author frontend will map to the accepted typed bindings/predicates; its detail remains unopened. The four earlier Arc 03 planning commits preserve both textual co-author lines but only their final paragraph parses as a Git trailer; the fresh review and retrospective record the explicit preserve-history disposition and adjacent verified closure block. No referenced assignment history was rewritten. Main integration of this new candidate, remote actions, publication and project acceptance remain Duncan's decisions. The authorized local Arc 03 endpoint is reached and no contributor assignment remains active.
 
+## Arc 04 execution authorization
+
+Duncan requested “Fantastic!! :-D Okay, let's merge Arc 03 to main, push main and planning, and then dive into Arc 04 in Autonomous Mode, same models and settings as Arc 03, all the way through without pausing unless we hit issues :-)”. The relay verified main at `b872337c2b30d85983cf499832823dffcb99d227` and planning at `a573042e83ee129bd34bda606814ff3936a3ba18`. CDC inspected both clean and created `feature/reusable-documents` from main before implementation.
+
+The endpoint is complete local Arc 04, including architecture and serial slice planning, implementation, bounded corrections, independent reviews, source/planning commits, actual extracted-package use, all slice/arc retrospectives and P04 bubble-up. No further push, PR, merge, publication, main edit or Arc 05 work is authorized. Previous arc limits are historical within their completed endpoints. Duncan retains integration, release and project acceptance authority.
+
+| Role | Explicitly approved provider/model/settings | Assignment |
+|---|---|---|
+| CDC | OpenAI gpt-6.1-sol high | /root/cdc04 coordinates architecture, planning, slice review and assembly. |
+| CC | OpenAI gpt-6-luna high | Separate no-history /root/cdc04/cc implements preserved prompts. |
+| Fresh composition CDC | OpenAI gpt-6.1-sol high | Fresh no-history context independently reviews complete Arc 04 composition. |
+
+Two contributors with direct Autonomous Mode handoffs and Expedited Mode. Source is /Users/oubiwann/lab/calyau/mathscribe. Canonical orphan planning is .worktrees/planning. CDC owns planning/index, except that during an issued CC assignment CC exclusively owns source/index and its named slice closing-report.md and CDC suspends all planning mutation. Ownership returns explicitly on completion/blocker. A fresh reviewer owns only its verification record plus build/temporary outputs while CDC suspends planning writes. Independent slice and arc records use cdc-verification.md. Preserve all issued prompts, findings and five-pass limits. Every commit must have adjacent Codex and Billo AI trailers in one paragraph, verified with Git's trailer parser. Derive identities from Git. No authorized local command triggers an external pipeline.
+
+The accepted typed evaluator, JSON numeric fidelity, ordering, comparisons and exact bounded mean remain owners of meaning. The new frontend may add mapping and document orchestration, not a competing arithmetic/comparison/reduction implementation. The unchanged founding TOML must work, including dotted midi.number, next(frequency_hz) and symbols n, f, m, τ, I, n_s, n_r. The arc plan details delivery without narrowing the roadmap or original example. Prior recommendations apply to actual printed data, full affected module review, discriminating tests, stable ownership, exact boundary witnesses, complete row and bubble-up accounting, package identity and preserved history.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -106,3 +122,5 @@ The roadmap needs no capability or sequencing change. Arc 04's eventual author f
 - v1.5 · 2026-12-29 · Duncan integrated and pushed both prior arcs, then authorized local Arc 03 with unchanged selected models and settings. Recorded source, ownership and unchanged external-action gates.
 
 - v1.6 · 2026-12-29 · Arc 03 bubbled up after fresh independent composition at b872337c2b30d85983cf499832823dffcb99d227. P03 done, all closing retrospectives and seven arc rows complete; prior integrated outcomes clarified. Preserved planning trailer formatting history under explicit disposition. Roadmap and future scope unchanged.
+
+- v1.7 · 2026-12-29 · Duncan integrated and pushed Arc 03, then authorized full local Arc 04 with unchanged approved models. Recorded dedicated branch, serial ownership and external-action boundary before execution.
