@@ -1,6 +1,6 @@
 # Arc 01 · Expressions and explanations
 
-**Composition review pending · v1.4 · Autonomous Mode endpoint** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
+**Closed locally · v1.5 · Autonomous Mode endpoint reached** · [Project](../project-plan.md) · [Design](../design.md) · [Ledger](ledger.md)
 
 Give a Rust author a numerical value, its authored symbolic form and a worked substitution without requiring a book, chart or external data file. Preserve the mathematical choices an author makes, particularly the ratio, grouping and base. Deliver a documented example and tests with each public increment.
 
@@ -18,7 +18,7 @@ CDC records each accepted revision before deriving the next baseline. Resolve fi
 
 ## Current execution
 
-Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Slice 01 is accepted locally at `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5`. All eight rows passed independent review, with a report-only correction preserved. The accepted scalar surface is the baseline for Slice 02. Slice 02 is accepted locally at `bf4c242eac24262b9479f03ff71e916b725ebde1`. All seven rows passed independent review. Slice 03 is accepted locally at `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235`. All 23 slice rows are done. Current action is the fresh independent composition review assignment below.
+Use the [project authorization](../project-plan.md#arc-01-execution-authorization). CDC created `feature/scalar-expression` at `2808c716164de0a5dd51db67e255ce1789c9c561`. CC implements each slice on this same branch. CDC independently reviews each returned candidate, commits closure and opens the next slice. Fresh independent arc composition review follows Slice 03. The endpoint is local arc closure and project bubble-up. Slice 01 is accepted locally at `afdc30918bc0663fb7a772db1b2ec649fa4e8cb5`. All eight rows passed independent review, with a report-only correction preserved. The accepted scalar surface is the baseline for Slice 02. Slice 02 is accepted locally at `bf4c242eac24262b9479f03ff71e916b725ebde1`. All seven rows passed independent review. Slice 03 is accepted locally at `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235`. All 23 slice rows are done. Fresh context `/root/cdc/composition` accepted composition at this source revision. All six arc rows are done, all three slice retrospectives and the arc retrospective are complete, and P01 is bubbled up to the project. No active contributor assignment remains. The preserved review assignment below records the completed gate.
 
 ## Version History
 
@@ -31,6 +31,8 @@ Use the [project authorization](../project-plan.md#arc-01-execution-authorizatio
 - v1.3 · 2026-12-29 · Slice 02 accepted at bf4c242 with immutable records and faithful substitution. No capability, sequence or scope change was needed. Open Slice 03 from that accepted surface.
 
 - v1.4 · 2026-12-29 · Slice 03 accepted at 4a9875d after derived-output and exact-boundary corrections. All planned slices delivered without scope change. Arc assembly is ready for fresh independent composition review.
+
+- v1.5 · 2026-12-29 · Fresh independent composition accepted all six arc criteria at 4a9875d. Completed arc retrospective and project P01 bubble-up. Authorized endpoint reached with no remaining arc finding and no Arc 02 opening.
 
 ## Independent composition review assignment
 

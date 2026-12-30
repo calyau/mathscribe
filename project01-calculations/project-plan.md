@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.1** · Arc 01 active in Autonomous Mode. Subsequent arcs remain outlines.
+**Status · v1.2** · Arc 01 accepted and closed locally. Project 01 remains active. Subsequent arcs remain outlines awaiting their own authorization.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -39,8 +39,16 @@ The source checkout is `/Users/oubiwann/lab/calyau/mathscribe`. CDC created `fea
 
 The Two-Contributor Workflow remains active. CDC records slice review in `cdc-verification.md`. A fresh independent CDC context records arc composition in the arc closing report or its linked review record. Required independent gates and Duncan’s integration and project acceptance authority remain in force. Routine handoffs proceed directly. Existing five-pass iteration limits apply. All local commits include the Codex and Billo AI co-author trailers. The canonical collaboration-framework, Rust guidance, plans and per-scale ledgers govern execution. No automatic external pipeline is triggered by the authorized local work.
 
+## Accepted local Arc 01 outcome
+
+Arc 01 is closed at source `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235` on `feature/scalar-expression`. All three planned slices and 23 child rows are done, with CDC slice review, fresh independent composition acceptance and completed slice/arc retrospectives. The [arc closing report](arc01-expressions/closing-report.md) and [independent gate](arc01-expressions/cdc-verification.md) establish this local outcome. Project P01 is done. P02–P10 remain open with their original larger guarantees.
+
+The crate can calculate a scalar value, preserve its authored symbolic definition, substitute actual operands and render a named worked explanation with escaped metadata. A real external consumer of the extracted local package demonstrates both named contexts and changed inputs. The roadmap needs no capability or sequencing amendment. This accepted API is available for future authorized Arc 02 planning, whose detail remains unopened. Main integration, registry publication, release and project acceptance are still Duncan’s decisions. The Autonomous Mode endpoint has been reached and no contributor work remains active.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
 
 - v1.1 · 2026-12-29 · Duncan authorized Autonomous Mode through Arc 01. Recorded selected models, dedicated branch, stable ownership and unchanged external-action gates before implementation.
+
+- v1.2 · 2026-12-29 · Arc 01 bubbled up after fresh independent composition acceptance at 4a9875d. P01 done, local package and external consumer verified, all closing retrospectives complete. Roadmap and future scope unchanged.

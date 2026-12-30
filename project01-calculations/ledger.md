@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| P01 | Expression and explanation accepted | Inspect arc 01 closing report, child status, independent composition and accepted source revision. | correctness-grade | Roadmap 01 | open |  |  |
+| P01 | Expression and explanation accepted | Inspect arc 01 closing report, child status, independent composition and accepted source revision. | correctness-grade | Roadmap 01 | done | Reconciled at 4a9875d, [arc close](arc01-expressions/closing-report.md) and [independent composition](arc01-expressions/cdc-verification.md). | Accepted local candidate. Main integration remains Duncan’s decision. |
 | P02 | Ordered fields and provenance accepted | Inspect arc 02 closing report, child status, independent composition and accepted source revision. | correctness-grade | Roadmap 02 | open |  |  |
 | P03 | Selection and aggregation accepted | Inspect arc 03 closing report, child status, independent composition and accepted source revision. | correctness-grade | Roadmap 03 | open |  |  |
 | P04 | Declarative documents and bounded domains accepted | Inspect arc 04 closing report, child status, independent composition and accepted source revision. | correctness-grade | Roadmap 04 | open |  |  |
