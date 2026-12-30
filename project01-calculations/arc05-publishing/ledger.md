@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Structured views slice accepted | Inspect slice01 rows and independent gate. | correctness-grade | Slice 01 | open | | |
+| A01 | Structured views slice accepted | Inspect slice01 rows and independent gate. | correctness-grade | Slice 01 | done | Reconciled: [Slice01 verification](slice01-structured-views/cdc-verification.md), eight rows at `1044983c47867531105a8e68ebe9488a5a849fbc`. | |
 | A02 | Mathematical publishing slice accepted | Inspect slice02 rows and independent gate. | correctness-grade | Slice 02 | open | | |
 | A03 | Packaged publication slice accepted | Inspect slice03 rows and independent gate. | correctness-grade | Slice 03 | open | | |
 | A04 | One run supplies all structured and formatted views without numeric duplication | Reconcile complete chapter cells/series/prose/annotations against raw and derived owners. | correctness-grade | Roadmap 05 / design | open | | |

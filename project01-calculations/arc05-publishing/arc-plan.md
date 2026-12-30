@@ -1,6 +1,6 @@
 # Arc 05 · Publishing from Rust
 
-**Status · v1.0 · active**. Source baseline `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`; planning baseline `b80a814efaee8bc96685c4277b05cd0b6f7e39f2`. Feature branch `feature/publishing`. Governing [project authorization](../project-plan.md#arc-05-execution-authorization), [design](../design.md), [proposal](../../artifacts/mathscribe-proposal.md) and [ledger](ledger.md). Prior Arc 04 is integrated. CDC /root/cdc05 and separate CC use the approved models and direct handoffs. This arc ends at local closure; project acceptance remains separate.
+**Status · v1.1 · active**. Source baseline `ed25dfda409ef9ce26cc2f3ac39453cffd4ed739`; planning baseline `b80a814efaee8bc96685c4277b05cd0b6f7e39f2`. Feature branch `feature/publishing`. Governing [project authorization](../project-plan.md#arc-05-execution-authorization), [design](../design.md), [proposal](../../artifacts/mathscribe-proposal.md) and [ledger](ledger.md). Prior Arc 04 is integrated. CDC /root/cdc05 and separate CC use the approved models and direct handoffs. This arc ends at local closure; project acceptance remains separate.
 
 An ordinary Rust publisher can ask one immutable evaluated document for structured prose references and formatted values, table projections of raw and derived fields, numeric series/chart coordinates, selected annotations with lineage, equations, actual substitutions, results and selections in both LaTeX and sound MathML. Formatting and clipping change a view, never mathematical meaning, global first match or available successor. The packaged crate supports the entire unchanged chapter specimen, an actual 100→90 edit, generated and unrelated reuse, failures, precision and replay.
 
@@ -29,3 +29,5 @@ CDC independently checks each actual diff, intake and per-row evidence, records 
 ## Version History
 
 - v1.0 · 2026-12-30 · Initial three-slice decomposition of approved Roadmap 05, grounded in the integrated Arc 04 public API and prior retrospective. No capability change.
+
+- v1.1 · 2026-12-30 · Slice01 independently accepted at `1044983c47867531105a8e68ebe9488a5a849fbc`. Eight rows and retrospective complete. Intake timing deviation preserved; no capability or sequence change. Slice02 opens against this accepted API.
