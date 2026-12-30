@@ -64,13 +64,21 @@ impl Evaluation {
     ///
     /// Returns [`Error::InvalidPrecision`] when decimal_places exceeds 15.
     pub fn to_latex(&self, decimal_places: u8) -> Result<String, Error> {
+        self.render_with_symbolic(&self.symbolic, decimal_places)
+    }
+
+    pub(crate) fn render_with_symbolic(
+        &self,
+        symbolic: &str,
+        decimal_places: u8,
+    ) -> Result<String, Error> {
         if decimal_places > 15 {
             return Err(Error::InvalidPrecision);
         }
         let rounded = format!("{:.*}", usize::from(decimal_places), self.value);
         Ok(format!(
             "{} = {} \\approx {rounded}",
-            self.symbolic, self.substituted
+            symbolic, self.substituted
         ))
     }
 }

@@ -36,11 +36,30 @@
 //! # Ok::<(), mathscribe::Error>(())
 //! ```
 
+//! Bind a scalar expression to adjacent ordered fields.
+//!
+//! ```
+//! use mathscribe::{Expression, FieldBinding, InputSource, OrderedData, ScalarCalculation, SeriesCalculation};
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":2,"v":6},{"n":1,"v":3}]"#)?;
+//! let data = OrderedData::from_json(source, "", "n", Some(1))?;
+//! let scalar = ScalarCalculation::new("ratio", "r", "Ratio", None, Expression::parse("b / a")?)?;
+//! let calculation = SeriesCalculation::new(scalar, vec![
+//!     FieldBinding::current("a", "v")?, FieldBinding::next("b", "v")?,
+//! ])?;
+//! let result = calculation.evaluate(&data)?;
+//! assert_eq!(result.rows()[0].value(), 2.0);
+//! assert_eq!(result.rows()[0].lineage()[1].coordinate(), 2);
+//! # Ok(())
+//! # }
+//! ```
+
 mod calculation;
 mod data;
 mod data_error;
 mod evaluation;
 mod expression;
+mod series;
 
 pub use calculation::{CalculationEvaluation, ScalarCalculation};
 pub use data::{InputSource, OrderedData, OrderedRow, SourceIdentity};
@@ -48,6 +67,9 @@ pub use data_error::{DataError, DataErrorKind};
 pub use evaluation::Evaluation;
 pub use expression::Error;
 use expression::Node;
+pub use series::{
+    FieldBinding, OperandOrigin, RowOffset, SeriesCalculation, SeriesEvaluation, SeriesRow,
+};
 
 /// An immutable authored expression and its validated structure.
 #[derive(Debug)]
@@ -100,6 +122,14 @@ impl Expression {
             self.to_latex(),
             substituted,
         ))
+    }
+
+    pub(crate) fn variables(&self) -> Vec<&str> {
+        expression::variables(&self.root)
+    }
+
+    pub(crate) fn labeled_latex(&self, labels: &std::collections::HashMap<&str, String>) -> String {
+        expression::labeled_latex(&self.root, labels)
     }
 
     /// Render a LaTeX fragment without math delimiters.

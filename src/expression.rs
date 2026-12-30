@@ -171,7 +171,7 @@ pub(crate) fn evaluate_substituted(
     let values = prepare_bindings(bindings)?;
     let value = visit(root, &values)?;
     let mut output = String::new();
-    write_latex(root, &mut output, Some(&values));
+    write_latex(root, &mut output, RenderMode::Values(&values));
     Ok((value, output))
 }
 
@@ -210,46 +210,86 @@ fn visit(node: &Node, values: &HashMap<&str, f64>) -> Result<f64, Error> {
 
 pub(crate) fn latex(root: &Node) -> String {
     let mut output = String::new();
-    write_latex(root, &mut output, None);
+    write_latex(root, &mut output, RenderMode::Symbolic);
     output
 }
 
-fn write_latex(node: &Node, out: &mut String, values: Option<&HashMap<&str, f64>>) {
+#[derive(Clone, Copy)]
+enum RenderMode<'a> {
+    Symbolic,
+    Values(&'a HashMap<&'a str, f64>),
+    Labels(&'a HashMap<&'a str, String>),
+}
+
+pub(crate) fn variables(root: &Node) -> Vec<&str> {
+    fn collect<'a>(node: &'a Node, names: &mut Vec<&'a str>) {
+        match node {
+            Node::Variable(name) if !names.contains(&name.as_str()) => names.push(name),
+            Node::Group(inner) | Node::Log2(inner) => collect(inner, names),
+            Node::Binary(_, left, right) => {
+                collect(left, names);
+                collect(right, names);
+            }
+            Node::Number(..) | Node::Variable(_) => {}
+        }
+    }
+    let mut names = Vec::new();
+    collect(root, &mut names);
+    names
+}
+
+pub(crate) fn labeled_latex(root: &Node, labels: &HashMap<&str, String>) -> String {
+    let mut output = String::new();
+    write_latex(root, &mut output, RenderMode::Labels(labels));
+    output
+}
+
+fn write_latex(node: &Node, out: &mut String, mode: RenderMode<'_>) {
     match node {
         Node::Number(text, _) => out.push_str(text),
-        Node::Variable(name) => {
-            if let Some(value) = values.and_then(|map| map.get(name.as_str())) {
-                write_operand(*value, out);
-            } else {
-                out.push_str(name);
+        Node::Variable(name) => match mode {
+            RenderMode::Symbolic => out.push_str(name),
+            RenderMode::Values(values) => {
+                if let Some(value) = values.get(name.as_str()) {
+                    write_operand(*value, out);
+                } else {
+                    out.push_str(name);
+                }
             }
-        }
+            RenderMode::Labels(labels) => {
+                out.push_str(
+                    labels
+                        .get(name.as_str())
+                        .map_or(name.as_str(), String::as_str),
+                );
+            }
+        },
         Node::Group(inner) => {
             out.push_str(r"\left(");
-            write_latex(inner, out, values);
+            write_latex(inner, out, mode);
             out.push_str(r"\right)");
         }
         Node::Log2(inner) => {
             out.push_str(r"\log_{2}\left(");
-            write_latex(inner, out, values);
+            write_latex(inner, out, mode);
             out.push_str(r"\right)");
         }
         Node::Binary(Op::Divide, left, right) => {
             out.push_str(r"\frac{");
-            write_latex(left, out, values);
+            write_latex(left, out, mode);
             out.push_str("}{");
-            write_latex(right, out, values);
+            write_latex(right, out, mode);
             out.push('}');
         }
         Node::Binary(op, left, right) => {
-            write_latex(left, out, values);
+            write_latex(left, out, mode);
             out.push_str(match op {
                 Op::Add => " + ",
                 Op::Subtract => " - ",
                 Op::Multiply => r" \cdot ",
                 Op::Divide => unreachable!("division handled separately"),
             });
-            write_latex(right, out, values);
+            write_latex(right, out, mode);
         }
     }
 }

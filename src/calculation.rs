@@ -57,7 +57,7 @@ fn valid_text(text: &str, max_bytes: usize) -> bool {
     (1..=max_bytes).contains(&text.len()) && !text.chars().any(char::is_control)
 }
 
-fn text_latex(text: &str) -> String {
+pub(crate) fn text_latex(text: &str) -> String {
     let mut out = String::from(r"\text{");
     for c in text.chars() {
         match c {
@@ -123,6 +123,10 @@ impl ScalarCalculation {
     /// Return the optional plain unit label.
     pub fn unit(&self) -> Option<&str> {
         self.metadata.unit.as_deref()
+    }
+
+    pub(crate) fn symbol_latex(&self) -> String {
+        self.metadata.symbol_latex()
     }
 
     /// Return the underlying expression.
@@ -216,7 +220,17 @@ impl CalculationEvaluation {
     ///
     /// Returns [`Error::InvalidPrecision`] for more than 15 decimal places.
     pub fn to_latex(&self, decimal_places: u8) -> Result<String, Error> {
-        let body = self.evaluation.to_latex(decimal_places)?;
+        self.render_with_symbolic(self.evaluation.symbolic_latex(), decimal_places)
+    }
+
+    pub(crate) fn render_with_symbolic(
+        &self,
+        symbolic: &str,
+        decimal_places: u8,
+    ) -> Result<String, Error> {
+        let body = self
+            .evaluation
+            .render_with_symbolic(symbolic, decimal_places)?;
         let mut out = format!("{} = {body}", self.metadata.symbol_latex());
         if let Some(unit) = self.unit() {
             out.push_str(r" \,");

@@ -274,7 +274,7 @@ pub struct OrderedRow {
     raw_json: String,
 }
 
-fn validate_path(path: &str, allow_empty: bool) -> Result<(), Kind> {
+pub(crate) fn validate_path(path: &str, allow_empty: bool) -> Result<(), Kind> {
     if path.is_empty() {
         return if allow_empty {
             Ok(())

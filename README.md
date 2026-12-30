@@ -74,3 +74,35 @@ Run `cargo run --locked --example ordered` for a nested measurement example. Sup
 `OrderedData::from_json` resolves object paths, checks exact integer coordinates and sorts rows while retaining their original zero-based positions. A positive declared step is checked on actual adjacent pairs. `has_unit_step()` requires a declared step of one and at least two rows. Numeric fields are read through `OrderedRow::number` with checked binary64 conversion. Plain integers must lie within ±9007199254740991. Decimal and exponent tokens retain their spelling until conversion. Overflow and nonzero underflow are errors.
 
 Paths use dotted ASCII object names, with up to 16 segments and 255 bytes. Literal dotted keys that collide with descent are ambiguous. Duplicate JSON members are rejected throughout the document. Input bytes are limited to 1 MiB, container depth to 64 and records to 4096. Errors expose available source, field, original index and coordinate context. The library performs no file I/O.
+
+
+## Ordered calculations
+
+Bind each scalar alias to a numeric field in the current or next ordered row.
+The complete input is validated before arithmetic. A next binding produces
+one fewer output row, with each result anchored to the current coordinate.
+
+~~~rust
+use mathscribe::{Expression, FieldBinding, InputSource, OrderedData, ScalarCalculation, SeriesCalculation};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let source = InputSource::new("sensor", "v1", "sample", br#"[{"n":2,"v":6},{"n":1,"v":3}]"#)?;
+    let data = OrderedData::from_json(source, "", "n", Some(1))?;
+    let scalar = ScalarCalculation::new("ratio", "r", "Ratio", None, Expression::parse("b / a")?)?;
+    let calculation = SeriesCalculation::new(scalar, vec![
+        FieldBinding::current("a", "v")?,
+        FieldBinding::next("b", "v")?,
+    ])?;
+    let result = calculation.evaluate(&data)?;
+    assert_eq!(result.rows()[0].value(), 2.0);
+    assert_eq!(result.rows()[0].lineage()[1].coordinate(), 2);
+    Ok(())
+}
+~~~
+
+Each result owns its scalar evaluation and operand origins, including source
+identity, original and ordered positions, coordinates and binary64 values.
+Binding-aware LaTeX uses n+1 only for a declared, validated unit step with
+at least two rows. Other inputs use successor notation. The original scalar
+trace retains its alias-based notation. Field failures precede arithmetic
+failures, and any failure aborts the complete series.
