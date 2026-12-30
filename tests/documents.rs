@@ -732,3 +732,71 @@ description = "Later difference plus coordinate"
     assert_eq!(later.worked_symbolic_latex(), "d_{5} + 2");
     assert!(later.to_latex(0).unwrap().contains("d_{5} + 2"));
 }
+
+#[test]
+fn owned_row_retains_upstream_values_and_notation() {
+    let row = {
+        let doc = Document::parse("sensor.toml", &sensor_doc(SENSOR)).unwrap();
+        let mut sensor = Sensor(r#"[{"n":9,"v":10},{"n":2,"v":1},{"n":5,"v":4},{"n":12,"v":18}]"#);
+        let run = doc.evaluate(&mut sensor, &[]).unwrap();
+        run.column("twice").unwrap().row(2).unwrap().clone()
+    };
+    assert_eq!(
+        (row.name(), row.coordinate(), row.value()),
+        ("twice", 2, 12.0)
+    );
+    assert_eq!(
+        row.worked_symbolic_latex(),
+        r"\text{delta}_{5} \cdot \text{gain}"
+    );
+    let DocumentOrigin::Derived(delta) = row.operands()[0].origin() else {
+        panic!("derived origin");
+    };
+    assert_eq!(
+        (delta.name(), delta.coordinate(), delta.value()),
+        ("delta", 5, 6.0)
+    );
+    assert_eq!(
+        delta
+            .operands()
+            .iter()
+            .map(|o| o.value())
+            .collect::<Vec<_>>(),
+        [10.0, 4.0]
+    );
+    assert!(delta.to_latex(2).unwrap().contains(r"v_{9} - v_{5}"));
+}
+
+#[test]
+fn deepest_admitted_diamond_debug_is_shallow() {
+    let mut extra = String::from("[derive.base]\nexpression = 'v'\ndescription = 'Base'\n");
+    for level in 1..=31 {
+        let previous = if level == 1 {
+            ("base".to_owned(), "base".to_owned())
+        } else {
+            (format!("a{}", level - 1), format!("b{}", level - 1))
+        };
+        for (prefix, offset) in [("a", 1), ("b", 2)] {
+            extra.push_str(&format!(
+                "[derive.{prefix}{level}]\nexpression = '{} + {} + {offset}'\ndescription = 'Branch'\n",
+                previous.0, previous.1
+            ));
+        }
+    }
+    let doc = Document::parse("sensor.toml", &sensor_doc(&extra)).unwrap();
+    let run = doc
+        .evaluate(&mut Sensor(r#"[{"n":1,"v":1}]"#), &[])
+        .unwrap();
+    let row = run.column("b31").unwrap().row(1).unwrap().clone();
+    drop(run);
+    assert_eq!(row.value(), 5_368_709_119.0);
+    let debug = format!("{row:?}");
+    assert!(debug.contains("b31"));
+    assert!(debug.contains("operand_count: 2"));
+    assert!(debug.len() < 160);
+    let DocumentOrigin::Derived(parent) = row.operands()[0].origin() else {
+        panic!("derived origin");
+    };
+    assert_eq!(parent.name(), "a30");
+    assert_eq!(parent.operands().len(), 2);
+}

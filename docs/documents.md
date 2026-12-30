@@ -33,7 +33,9 @@ coordinate. The change at coordinate 1 is 3 and the selection contains that
 coordinate. A missing successor reduces the valid domain by one. Derived
 columns may refer forward to other columns. Dependencies are evaluated once
 in stable topological order, with declaration order breaking ties. Derived
-references retain their upstream rows. A selection compares two numeric
+references retain their upstream rows. A cloned `DocumentRow` retains its
+immutable provenance after the evaluation is dropped. Inspect operands to
+follow that lineage. A selection compares two numeric
 expressions using `<`, `<=`, `==`, `!=`, `>=` or `>`. Its first match
 is optional. Comparisons use unrounded values.
 

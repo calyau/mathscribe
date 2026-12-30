@@ -559,7 +559,7 @@ pub enum DocumentOrigin {
     /// An effective parameter.
     Parameter(ParameterOrigin),
     /// A previously evaluated named column row.
-    Derived(Arc<DocumentRow>),
+    Derived(DocumentRow),
 }
 impl DocumentOrigin {
     /// Return the actual operand value.
@@ -596,9 +596,7 @@ impl DocumentOperand {
         self.origin.value()
     }
 }
-/// One evaluated numeric column row.
-#[derive(Debug, Clone)]
-pub struct DocumentRow {
+struct RowContents {
     name: String,
     coordinate: i64,
     original: usize,
@@ -610,42 +608,59 @@ pub struct DocumentRow {
     worked_symbolic: String,
     unit: Option<String>,
 }
+/// One evaluated numeric column row. Clones share immutable provenance.
+#[derive(Clone)]
+pub struct DocumentRow {
+    contents: Arc<RowContents>,
+}
+
+impl fmt::Debug for DocumentRow {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("DocumentRow")
+            .field("name", &self.name())
+            .field("coordinate", &self.coordinate())
+            .field("value", &self.value())
+            .field("operand_count", &self.operands().len())
+            .finish()
+    }
+}
+
 impl DocumentRow {
     /// Return the defining column name.
     pub fn name(&self) -> &str {
-        &self.name
+        &self.contents.name
     }
     /// Return the anchor coordinate.
     pub fn coordinate(&self) -> i64 {
-        self.coordinate
+        self.contents.coordinate
     }
     /// Return the anchor's original input position.
     pub fn original_index(&self) -> usize {
-        self.original
+        self.contents.original
     }
     /// Return the anchor's sorted input position.
     pub fn ordered_index(&self) -> usize {
-        self.ordered
+        self.contents.ordered
     }
     /// Return the unrounded result.
     pub fn value(&self) -> f64 {
-        self.evaluation.value()
+        self.contents.evaluation.value()
     }
     /// Return the scalar evaluation trace.
     pub fn evaluation(&self) -> &Evaluation {
-        &self.evaluation
+        &self.contents.evaluation
     }
     /// Return the actual typed operands in first-use order.
     pub fn operands(&self) -> &[DocumentOperand] {
-        &self.operands
+        &self.contents.operands
     }
     /// Return the symbolic definition.
     pub fn definition_latex(&self) -> &str {
-        &self.definition
+        &self.contents.definition
     }
     /// Return the symbolic expression with actual operand coordinates.
     pub fn worked_symbolic_latex(&self) -> &str {
-        &self.worked_symbolic
+        &self.contents.worked_symbolic
     }
     /// Render the actual worked row with a fixed display precision.
     ///
@@ -653,10 +668,11 @@ impl DocumentRow {
     /// Returns an error for precision above 15.
     pub fn to_latex(&self, precision: u8) -> Result<String, Error> {
         let body = self
+            .contents
             .evaluation
-            .render_with_symbolic(&self.worked_symbolic, precision)?;
-        let mut out = format!("{} = {body}", self.worked_symbol);
-        if let Some(unit) = &self.unit {
+            .render_with_symbolic(&self.contents.worked_symbolic, precision)?;
+        let mut out = format!("{} = {body}", self.contents.worked_symbol);
+        if let Some(unit) = &self.contents.unit {
             out.push_str(r" \,");
             out.push_str(&text_latex(unit));
         }
@@ -674,7 +690,7 @@ pub struct DocumentColumn {
     dependencies: Vec<String>,
     references: Vec<DocumentReference>,
     definition: String,
-    rows: Vec<Arc<DocumentRow>>,
+    rows: Vec<DocumentRow>,
 }
 impl DocumentColumn {
     /// Return the column identifier.
@@ -710,15 +726,15 @@ impl DocumentColumn {
         &self.definition
     }
     /// Return rows in ascending coordinate order.
-    pub fn rows(&self) -> &[Arc<DocumentRow>] {
+    pub fn rows(&self) -> &[DocumentRow] {
         &self.rows
     }
     /// Return a row by coordinate.
     pub fn row(&self, coordinate: i64) -> Option<&DocumentRow> {
         self.rows
-            .binary_search_by_key(&coordinate, |r| r.coordinate)
+            .binary_search_by_key(&coordinate, DocumentRow::coordinate)
             .ok()
-            .map(|i| self.rows[i].as_ref())
+            .map(|i| &self.rows[i])
     }
 }
 /// A matching predicate row with both actual evaluated operands.
@@ -945,10 +961,10 @@ fn operands(
             } else if let Some(col) = columns.get(&r.name) {
                 let i = col
                     .rows
-                    .binary_search_by_key(&index, |row| row.ordered)
+                    .binary_search_by_key(&index, DocumentRow::ordered_index)
                     .ok()?;
                 let row = col.rows.get(i + usize::from(r.next))?;
-                DocumentOrigin::Derived(Arc::clone(row))
+                DocumentOrigin::Derived(row.clone())
             } else {
                 let i = index + usize::from(r.next);
                 let row = data.rows().get(i)?;
@@ -1133,22 +1149,24 @@ impl Document {
                         &d.name,
                         anchor.coordinate(),
                     )?;
-                    rows.push(Arc::new(DocumentRow {
-                        name: d.name.clone(),
-                        coordinate: anchor.coordinate(),
-                        original: anchor.original_index(),
-                        ordered: index,
-                        evaluation,
-                        worked_symbolic: worked_latex(&d.expression, &ops, spec),
-                        operands: ops,
-                        definition: definition.clone(),
-                        worked_symbol: indexed_symbol(
-                            &d.name,
-                            spec,
-                            &anchor.coordinate().to_string(),
-                        ),
-                        unit: d.unit.clone(),
-                    }));
+                    rows.push(DocumentRow {
+                        contents: Arc::new(RowContents {
+                            name: d.name.clone(),
+                            coordinate: anchor.coordinate(),
+                            original: anchor.original_index(),
+                            ordered: index,
+                            evaluation,
+                            worked_symbolic: worked_latex(&d.expression, &ops, spec),
+                            operands: ops,
+                            definition: definition.clone(),
+                            worked_symbol: indexed_symbol(
+                                &d.name,
+                                spec,
+                                &anchor.coordinate().to_string(),
+                            ),
+                            unit: d.unit.clone(),
+                        }),
+                    });
                 }
             }
             let mut dependencies = Vec::new();
