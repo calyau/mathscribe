@@ -141,3 +141,133 @@ CDC owns native browser previews and any purpose-bound review evidence.
 [CDC retrospective](cdc-retrospective.md) · pending CDC.
 
 Source/index and this planning-report ownership are explicitly released to CDC.
+
+## Iteration 01 · pre-edit intake and readback
+
+Current assignment [cc-prompt-iteration01.md](cc-prompt-iteration01.md),
+planning `b154e29100379bf83e7e0e806fab8b6708d991a7`, source clean on
+`feature/publishing` at `6c938a84e0ce7a0358409031cb7fc76d2817ea71`.
+CC owns source/index and this report, with CDC planning writes suspended.
+Read current prompt, slice-plan, ledger, CDC verification, initial prompt and
+this report in full, and arc plan/ledger. Read project-plan Arc05 authorization
+and design Explain/Refer and Data and selection contract. Read host source,
+composition tests and package recipe in full. The host currently uses a
+two-column grid and repeats supplied names, while the publisher owns native
+notation and all numeric values.
+
+Read installed collaboration-framework (635 lines), rust-guidelines (611),
+visual-design-system (197), data-and-comparison (151), closing-slices (122),
+framework engineering-methodology Roles/Shared Invariants, Two-Contributor
+Workflow and Autonomous Mode, and prompt-authoring Required reading and CC
+intake. Read Rust anti-patterns Summary/Critical Reminders and AP-06/09/20,
+API-23/27/39, EH-04/06 and DC-01/04/05/08/09. Required sections cover
+typed boundaries, honest examples and independent closure. Prior numerical
+query evidence remains in the initial report and CDC verification at
+`6c938a84`; no numerical query is claimed fresh at intake.
+
+F01: The specimen models the harmonic series of C2. Ask when adjacent
+partials first fall below the threshold and first round to the same piano key.
+Resolve current/next coordinates and both supplied names plus MIDI from the
+existing selection. Equal names can be described once, while differing names
+must both remain visible. F02: stack the source comparisons at full available
+width, preserving actual MathML and LaTeX. Give narrow math a labelled,
+keyboard-focusable local scroll region and clear affordance. Limit sibling
+section rules to main sections. Keep provenance expandable. The correction
+changes host explanation and layout alone, with no library or data changes.
+CDC retains native rendering and independent package review.
+
+The initial report's 73 integrations/79 total claim omitted five MathML tests.
+Its historical text remains intact. CDC reproduced 78 integrations and six
+doctests. The final candidate will derive counts from actual Cargo output and
+record the corrected disposition here.
+
+## Iteration 01 · proposed return
+
+Assignment [cc-prompt-iteration01.md](cc-prompt-iteration01.md), planning
+`b154e29100379bf83e7e0e806fab8b6708d991a7`. Source
+`37227dfd1b4cd6a5d0f7a23b84bd0d75220fc8ec` on
+`feature/publishing`, parent `6c938a84e0ce7a0358409031cb7fc76d2817ea71`.
+Only `examples/publishing.rs` changed. Git parsed adjacent trailers
+`Co-authored-by: Codex <noreply@openai.com>` and
+`Co-authored-by: Billo AI <ai-engineering@billo.systems>`.
+Source/index clean.
+
+F01 replaces the piano-partial wording with the two C2 harmonic-series
+questions. The repeated-key sentence resolves both coordinates, names and
+MIDI from the same selection. Equal names appear once, while unequal supplied
+names are both rendered. F02 stacks the comparisons at full width and gives
+each mathematical expression a labelled keyboard-focusable local scroll
+region. The section divider applies to main sections only. The native
+MathML, LaTeX and data remain unchanged. Final native layout review remains
+with CDC.
+
+The initial historical claim of 73 integrations and 79 total was incorrect.
+Actual Cargo output was parsed for target results
+`[0,3,7,5,3,3,15,5,7,2,5,2,6,5,5,5,6]`.
+The final six are doctests, the preceding results sum to 78 integrations,
+and the total is 84. The initial summary omitted five MathML tests.
+No test was removed. The earlier claim remains above for provenance.
+
+## Iteration 01 · ledger accounting
+
+| Row | Proposed status | Evidence |
+|---|---|---|
+| S01 | done | Prior CDC numeric evidence applies to unchanged owners. New packaged HTML compared against the prior actual HTML across all 33 raw rows, 32 intervals, and all 202 typed table cells and origins. |
+| S02 | done | Actual source edit and replay preserved. All 17 MathML roots match the prior HTML structurally, with the same worked forms and selections. New prose resolves actual selected coordinates and names. |
+| S03 | done | Three clipped five-row tables, global selections and 24→25 worked forms preserved. All table values and origins unchanged. |
+| S04 | done | Generated and population computations unchanged, all values and table outputs preserved. Existing full numerical checks rerun. |
+| S05 | done | Existing typed failure, precision, escaping and immutable replay checks pass in the host and tests. No numerical owner changed. |
+| S06 | proposed | F01/F02 host repair implemented. Actual HTML has 17 identical native MathML roots, one identical SVG and six tables. Native desktop/mobile visual checks and previews remain CDC duties. |
+| S07 | proposed | Unchanged clean-package recipe passed on this commit, actual identities below. Independent new and four prior consumer checks remain CDC duties. |
+| S08 | proposed | Pre-edit readback, corrected count, complete row walk, identities, inventory and bubble-up recorded. Independent closure and retrospective remain pending. |
+
+## Iteration 01 · gates and package
+
+`cargo fmt --check`, `cargo check --all-targets --locked --offline`,
+`cargo test --locked --offline` (78 integrations, 6 doctests, 84 total),
+`cargo clippy --all-targets --locked --offline -- -D warnings` and
+`RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --locked --offline` passed.
+All ten examples ran. Source example HTML
+`/private/tmp/mathscribe-publishing-iteration01.oBeIkZ/publication.html`.
+The complete unchanged documented Bash recipe passed after commit.
+Cargo packaged 63 files and checked 59 tracked files against Git. VCS,
+original manifest and lock matched the commit, normalized manifest existed,
+and metadata resolved the extracted package outside source ancestry. The
+copied consumer source matched the packaged example. Cargo retained the
+existing optional documentation/homepage/repository metadata warning.
+
+- Archive `/private/tmp/mathscribe-publishing.qLuqZe/mathscribe-0.1.0.crate`
+- Archive SHA-256 `9dd93c3527f9b07301002087d9829fc1ad7ef1273c19d5f2c56816d54e7d3f39`
+- Extracted package `/private/tmp/mathscribe-publishing.qLuqZe/mathscribe-0.1.0`
+- Consumer `/private/tmp/mathscribe-publishing.qLuqZe/consumer`
+- HTML `/private/tmp/mathscribe-publishing.qLuqZe/publication.html`
+- HTML SHA-256 `ea63601132ab0acbbb70160766bf7384d1ef38aa17f79f42efde255bdbf6cf36`
+
+ElementTree inspected all 33 complete rows, all 32 derived intervals and
+all six table populations. All 202 typed table cells and origins match the
+prior HTML, as do the 17 MathML roots and SVG. New prose reports 17→18 at
+98.95, 19→20 at 88.80, and 22/23 with F♯6, MIDI 90. The initial package and
+native previews remain preserved at their original paths and revision.
+
+## Iteration 01 · supporting artifacts
+
+No durable supporting artifacts added by CC. The new package, consumer and
+HTML are retained at the paths above. Earlier native previews remain with
+the initial CDC evidence.
+
+## Iteration 01 · Bubble-up to the arc
+
+1. The final assigned Slice03 publication now includes the clarified reader
+   explanation and full-width worked forms at
+   `37227dfd1b4cd6a5d0f7a23b84bd0d75220fc8ec`. The clean packaged
+   consumer runs locally. Independent native rendering and arc acceptance
+   remain pending.
+2. No arc scope, sequence or architecture change is proposed. The native
+   review identified a host layout and wording correction, now applied.
+3. The original capability, data, notation, failure witnesses and package
+   procedure remain present. The count-summary error is corrected above.
+   Final native visual checks, independent consumer reproduction and fresh
+   arc composition remain pending. Project P06–P10 remain open.
+
+Source/index and this planning-report ownership are explicitly released
+to CDC. [CDC retrospective](cdc-retrospective.md) remains a pending duty.
