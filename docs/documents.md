@@ -44,7 +44,10 @@ are finite scalars and cannot be passed to next. Overrides replace declared
 parameters only. Symbols affect rendering only. Unit labels are descriptive.
 LaTeX uses the supplied coordinate symbol and writes its successor as
 `n+1` only for a validated declared unit step with at least two input rows.
-Other ordered inputs use successor notation. Source spans identify TOML
+Other ordered inputs use successor notation. A column definition retains
+the general index. A worked row renders each field and derived operand at
+its actual coordinate, including irregular successors. Its scalar evaluation
+retains the general notation and full precision. Source spans identify TOML
 string literals in UTF-8 bytes. Reference spans identify tokens within the
 decoded expression, also in UTF-8 bytes.
 

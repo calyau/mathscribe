@@ -607,6 +607,7 @@ pub struct DocumentRow {
     operands: Vec<DocumentOperand>,
     definition: String,
     worked_symbol: String,
+    worked_symbolic: String,
     unit: Option<String>,
 }
 impl DocumentRow {
@@ -642,6 +643,10 @@ impl DocumentRow {
     pub fn definition_latex(&self) -> &str {
         &self.definition
     }
+    /// Return the symbolic expression with actual operand coordinates.
+    pub fn worked_symbolic_latex(&self) -> &str {
+        &self.worked_symbolic
+    }
     /// Render the actual worked row with a fixed display precision.
     ///
     /// # Errors
@@ -649,7 +654,7 @@ impl DocumentRow {
     pub fn to_latex(&self, precision: u8) -> Result<String, Error> {
         let body = self
             .evaluation
-            .render_with_symbolic(self.evaluation.symbolic_latex(), precision)?;
+            .render_with_symbolic(&self.worked_symbolic, precision)?;
         let mut out = format!("{} = {body}", self.worked_symbol);
         if let Some(unit) = &self.unit {
             out.push_str(r" \,");
@@ -906,6 +911,22 @@ fn label(r: &Reference, spec: &Spec, unit_step: bool) -> String {
         indexed_symbol(&r.name, spec, &index)
     }
 }
+fn worked_latex(expr: &Compiled, operands: &[DocumentOperand], spec: &Spec) -> String {
+    // operands() collects exactly one origin per slot in the same first-use order.
+    expr.latex_with_slots(|i, reference| match operands[i].origin() {
+        DocumentOrigin::Parameter(_) => label(reference, spec, false),
+        DocumentOrigin::Field(field) if reference.name == spec.coordinate => {
+            field.coordinate().to_string()
+        }
+        DocumentOrigin::Field(field) => {
+            indexed_symbol(&reference.name, spec, &field.coordinate().to_string())
+        }
+        DocumentOrigin::Derived(row) => {
+            indexed_symbol(&reference.name, spec, &row.coordinate().to_string())
+        }
+    })
+}
+
 fn operands(
     expr: &Compiled,
     index: usize,
@@ -1118,6 +1139,7 @@ impl Document {
                         original: anchor.original_index(),
                         ordered: index,
                         evaluation,
+                        worked_symbolic: worked_latex(&d.expression, &ops, spec),
                         operands: ops,
                         definition: definition.clone(),
                         worked_symbol: indexed_symbol(

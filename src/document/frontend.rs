@@ -49,11 +49,14 @@ impl Compiled {
         })
     }
     pub fn latex(&self, mut label: impl FnMut(&Reference) -> String) -> String {
+        self.latex_with_slots(|_, reference| label(reference))
+    }
+    pub fn latex_with_slots(&self, mut label: impl FnMut(usize, &Reference) -> String) -> String {
         let labels: HashMap<&str, String> = self
             .slots
             .iter()
             .enumerate()
-            .map(|(i, r)| (alias(i), label(r)))
+            .map(|(i, r)| (alias(i), label(i, r)))
             .collect();
         self.expression.labeled_latex(&labels)
     }

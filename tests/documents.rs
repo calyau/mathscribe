@@ -656,3 +656,79 @@ description = "Change"
     );
     assert!(col.rows()[0].to_latex(0).unwrap().starts_with("I_{2,1} = "));
 }
+
+#[test]
+fn worked_symbols_follow_actual_operand_coordinates() {
+    let doc = Document::parse("chapter/calculations/harmonics.toml", SPEC).unwrap();
+    let mut resolver = memory();
+    let original = doc.evaluate(&mut resolver, &[]).unwrap();
+    let later = doc.evaluate(&mut resolver, &[("threshold", 90.0)]).unwrap();
+    let col = original.column("interval").unwrap();
+    assert_eq!(
+        col.definition_latex(),
+        later.column("interval").unwrap().definition_latex()
+    );
+    for (run, n, next, current, result) in [
+        (
+            &original,
+            17,
+            "1177.3150438526939",
+            "1111.908652527544",
+            "98.95",
+        ),
+        (
+            &later,
+            19,
+            "1308.1278265029932",
+            "1242.7214351778434",
+            "88.80",
+        ),
+    ] {
+        let row = run.column("interval").unwrap().row(n).unwrap();
+        let expected = format!(
+            r"I_{{{n}}} = 1200 \cdot \log_{{2}}\left(\frac{{f_{{{}}}}}{{f_{{{n}}}}}\right) = 1200 \cdot \log_{{2}}\left(\frac{{{next}}}{{{current}}}\right) \approx {result} \,\text{{cents}}",
+            n + 1
+        );
+        assert_eq!(row.to_latex(2).unwrap(), expected);
+    }
+    let spec = sensor_doc(
+        r#"
+[symbols]
+n = "n"
+v = "v_1"
+delta = "d"
+[derive.ratio]
+expression = "next(v) / v"
+description = "Ratio"
+[derive.delta]
+expression = "next(v) - v"
+description = "Difference"
+[derive.later]
+expression = "next(delta) + n"
+description = "Later difference plus coordinate"
+"#,
+    );
+    let run = Document::parse("x", &spec)
+        .unwrap()
+        .evaluate(
+            &mut Sensor(r#"[{"n":9,"v":8},{"n":2,"v":2},{"n":5,"v":4}]"#),
+            &[],
+        )
+        .unwrap();
+    let ratio = run.column("ratio").unwrap();
+    assert_eq!(
+        ratio.definition_latex(),
+        r"\text{ratio}_{n} = \frac{v_{1,\operatorname{succ}(n)}}{v_{1,n}}"
+    );
+    assert!(
+        ratio
+            .row(2)
+            .unwrap()
+            .to_latex(0)
+            .unwrap()
+            .contains(r"\frac{v_{1,5}}{v_{1,2}}")
+    );
+    let later = run.column("later").unwrap().row(2).unwrap();
+    assert_eq!(later.worked_symbolic_latex(), "d_{5} + 2");
+    assert!(later.to_latex(0).unwrap().contains("d_{5} + 2"));
+}
