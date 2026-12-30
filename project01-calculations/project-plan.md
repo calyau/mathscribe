@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.3** · Arc 01 accepted and pushed for review. Arc 02 active in Autonomous Mode. Arcs 03–05 remain outlines awaiting their own authorization.
+**Status · v1.4** · Arc 01 accepted and pushed for review. Arc 02 accepted and closed locally. Project 01 remains active, with Arcs 03–05 still outlines awaiting their own authorization.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The source baseline is `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. It contains a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -61,6 +61,14 @@ Use the Two-Contributor Workflow with direct Autonomous Mode handoffs. CDC owns 
 
 Arc 01’s recommendations apply to authoring and review. Every displayed data line derives from its actual value and metadata, exact boundary witnesses name byte counts, full affected modules are inspected after edits, return contracts name inventory and all three bubble-up questions, and real package consumers establish the distribution boundary. Parent CDC explicitly confirmed typed field bindings for Arc 02 and required the path to author-style next(frequency_hz) in Arc 04 to remain recorded. It also required original binary64 numeric fidelity across all nested fixture values, lineage before/after reordering and justified unit-step versus irregular successor notation.
 
+## Accepted local Arc 02 outcome
+
+Arc 02 is closed at source `cab904a18712722c625e549c5a0cb4f52385b996` on feature/ordered-data after all three planned slices, 24 child rows and seven arc criteria. CDC slice review, fresh independent composition, all three slice retrospectives and the arc retrospective are complete. The [arc closure](arc02-ordered-data/closing-report.md) and [fresh independent gate](arc02-ordered-data/cdc-verification.md) establish the local outcome. P02 is done alongside P01, while P03–P10 retain their original larger open guarantees.
+
+The crate ingests bounded immutable JSON with exact producer numeric values, validates unique ordered coordinates and steps, and binds current/successor fields to the preserved scalar evaluator. All 33 raw/current rows, 297 numeric bits and 32 independently checked intervals compose through explicit operand provenance and an actual extracted-package consumer, including the unrelated measurement. Full permutation, local content changes, label/whitespace identity and later failures preserve old snapshots. Source schema/version labels remain explicit host metadata.
+
+The roadmap needs no scope or sequencing change. Typed Rust next bindings remain the meaning for the planned Arc 04 author-style next(frequency_hz) frontend. Main integration, registry publication and project acceptance remain Duncan’s decisions. This Arc 02 authorization has reached its local endpoint. No Arc 03 work is opened and no contributor assignment remains active.
+
 ## Version History
 
 - v1.0 · 2026-12-29 · Founding roadmap and staged acceptance from the harmonic-series experiment.
@@ -70,3 +78,5 @@ Arc 01’s recommendations apply to authoring and review. Every displayed data l
 - v1.2 · 2026-12-29 · Arc 01 bubbled up after fresh independent composition acceptance at 4a9875d. P01 done, local package and external consumer verified, all closing retrospectives complete. Roadmap and future scope unchanged.
 
 - v1.3 · 2026-12-29 · Duncan authorized full local Arc 02 after both prior branches were pushed. Recorded unchanged selected models, dedicated ordered-data branch, ownership, independent gates and preservation recommendations.
+
+- v1.4 · 2026-12-29 · Arc 02 bubbled up after fresh independent composition at cab904a18712722c625e549c5a0cb4f52385b996. P02 done, all closing retrospectives complete and source/package/provenance evidence reconciled. Roadmap and later scope remain unchanged.
