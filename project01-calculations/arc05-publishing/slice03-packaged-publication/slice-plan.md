@@ -11,9 +11,8 @@ Author readiness: exact public APIs and paths are verified, output ownership is 
 | Prompt | Date | Predecessor/reason | Disposition |
 |---|---|---|---|
 | cc-prompt.md | 2026-12-30 | Initial complete publishing consumer and HTML delivery. | returned; native checks pass, reader/layout correction required |
+| cc-prompt-iteration01.md | 2026-12-30 | Initial CDC/native browser review F01/F02 and count-summary correction. | active |
 
 CC exclusively owns source/index and this slice closing-report.md until explicit release. CDC suspends planning writes. Required substantive intake/readback precedes source edits and is notified without an approval wait. Five-pass limit and adjacent parsed trailers remain. CDC independently checks all rows, actual package and browser use, completes retrospective, then assembles the separate fresh arc gate. Project P06–P10 remain open; no project close, push, merge, PR, registry or main edits.
-
-| cc-prompt-iteration01.md | 2026-12-30 | Initial CDC/native browser review F01/F02 and count-summary correction. | active |
 
 The initial source is 6c938a84e0ce7a0358409031cb7fc76d2817ea71. Numeric/native evidence is reproduced; S06–S08 remain open for the bounded repair, final native use and complete package checks. No scope/sequence change.
