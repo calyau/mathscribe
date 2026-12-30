@@ -98,6 +98,7 @@ fn metadata_boundaries_and_order() {
     }
     for description in [
         "".to_owned(),
+        format!("{description}x"),
         "é".repeat(513),
         "a\nb".into(),
         "a\rb".into(),
@@ -109,7 +110,13 @@ fn metadata_boundaries_and_order() {
             matches!(calc("id", "x", &description, None), Err(Error::InvalidMetadata(s)) if s == "description")
         );
     }
-    for unit in ["".to_owned(), "é".repeat(33), "a\nb".into(), "a\0b".into()] {
+    for unit in [
+        "".to_owned(),
+        format!("{unit}x"),
+        "é".repeat(33),
+        "a\nb".into(),
+        "a\0b".into(),
+    ] {
         assert!(
             matches!(calc("id", "x", "d", Some(&unit)), Err(Error::InvalidMetadata(s)) if s == "unit")
         );

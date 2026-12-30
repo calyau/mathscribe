@@ -24,7 +24,11 @@ fn main() -> Result<(), mathscribe::Error> {
     assert_eq!(first.definition_latex(), reverse.definition_latex());
     println!("{}", interval.definition_latex());
     println!("{original}");
-    println!("98.95 cents");
+    println!(
+        "{:.2} {}",
+        first.value(),
+        first.unit().expect("interval has a unit")
+    );
     println!("Reverse: {}", reverse.to_latex(2)?);
     let growth = ScalarCalculation::new(
         "growth_doublings",
