@@ -106,3 +106,16 @@ Binding-aware LaTeX uses n+1 only for a declared, validated unit step with
 at least two rows. Other inputs use successor notation. The original scalar
 trace retains its alias-based notation. Field failures precede arithmetic
 failures, and any failure aborts the complete series.
+
+## Complete chapter reproduction
+
+Run `cargo run --locked --example harmonics` to load the shipped chapter
+fixture, print all 33 current frequencies and 32 adjacent intervals, and
+inspect the worked result at coordinate 17. The example checks every interval
+against the ideal harmonic ratio. The ordered measurement example uses the
+same typed calculation API for a different domain.
+
+The [ordered consumer procedure](docs/ordered-consumer.md) builds the local
+package and runs both examples from a separate consumer using the extracted
+package. The [scalar consumer procedure](docs/packaged-consumer.md) remains
+available for the ratio example.
