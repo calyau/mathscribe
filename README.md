@@ -185,3 +185,17 @@ The four LaTeX methods state the original domain and selection. Count is
 dimensionless. Extrema show the value and first witness coordinate separately.
 The mean is displayed as an approximation to the mathematical mean. Each
 undefined empty reduction is described explicitly.
+
+## Both piano questions
+
+Run cargo run --locked --example selection to compare strict 100- and
+90-cent thresholds over all 32 adjacent physical-frequency intervals. The
+first matching row supplies the worked substitution and its original operands.
+A separate predicate compares the supplied adjacent MIDI numbers and reads
+the corresponding supplied note names from the source rows. The example
+also projects coordinates 20–24 after selection and demonstrates the same
+reductions on sensor readings.
+
+The [selection consumer procedure](docs/selection-consumer.md) builds the
+local package and runs the actual example from an independent extracted
+dependency. The host example uses serde_json to read supplied note names.
