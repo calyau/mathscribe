@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Independent reproduction complete · Awaiting Duncan’s decision · 30 December 2026.** Sofie (`/root`) assembled this report from the [project plan](project-plan.md), [design](design.md), [ledger](ledger.md) and the integrated Rust package. The original [proposal](../artifacts/mathscribe-proposal.md) supplies the motivating Chapter 65 example. The [independent reproduction](#independent-project-reproduction) addressed the assembly at `41ccd68`.
+**Accepted and closed by Duncan · 30 December 2026.** Sofie (`/root`) assembled this report from the [project plan](project-plan.md), [design](design.md), [ledger](ledger.md) and the integrated Rust package. The original [proposal](../artifacts/mathscribe-proposal.md) supplies the motivating Chapter 65 example. The [independent reproduction](#independent-project-reproduction) addressed the assembly at `41ccd68`.
 
 ## Integrated candidate
 
@@ -28,7 +28,7 @@ I ran formatting, locked offline all-target tests and doctests (78 + 6), Clippy 
 | P07 | Editing just 100 to 90 selects 19–20 at 88.80 cents. Replaying the override agrees. Raw series, rule and rounded key remain stable. A 20–24 view preserves the global selection and successor 25. |
 | P08 | All 32 intervals agree with the ideal series within 1e-9 cents. The non-musical use and the dependency check passed. |
 | P09 | Replay, changed content, provenance, validation errors, empty selections, missing references and escaping passed. |
-| P10 | Findings and limits reconciled. Duncan’s decision remains open. |
+| P10 | Done. Duncan formally accepted the independently verified result on 30 December 2026. |
 
 The example is a distribution check for a Rust library. The two mdBook plugins, registry publication and broader authoring language are outside Project 01. Cargo reports the absence of optional documentation, homepage and repository metadata. The package demonstration establishes local usability.
 
@@ -63,9 +63,12 @@ All original capabilities are accounted for. The five arc reports preserve their
 
 | Remaining decision or limit | Owner and point to revisit |
 |---|---|
-| Accept the integrated Project 01 result | Duncan at P10. The independent project reproduction is complete. Explicit acceptance remains open. |
 | Optional Cargo URL metadata | Crate maintainer during release preparation, before choosing registry publication. The warning did not prevent independent use of the archive. |
 | Compatibility beyond this host | Maintainer before claiming additional toolchain or platform support. Current runs used Rust and Cargo 1.95.0 on Apple Silicon macOS. No remote CI claim. |
 | Target publication formats | Publisher maintainers when integrating the readers. This review inspected emitted HTML, SVG, MathML and LaTeX. The [Arc 05 native checks](arc05-publishing/cdc-verification.md) cover WebKit on the same source. Other browsers, a TeX engine and accessibility conformance remain unverified. |
 
-**I recommend accepting** the integrated library for the original Project 01 objective. P01–P09 are done. P10 is open solely for Duncan’s decision. No further implementation, distribution or release decision is implied.
+### Operator decision
+
+On 30 December 2026 Duncan McGreggor confirmed in this conversation, “I formally accept Mathscribe Project 01!” This decision applies to main `b5e3a69291c853e399bf307c0e43ce043c6019a0` after independent reproduction and the findings review at planning `2f8c7ff`. It completes P10. All ten criteria are done and Project 01 is closed.
+
+Duncan authorised the planning push and preparation for the first release. Tagging and publication remain separate decisions.

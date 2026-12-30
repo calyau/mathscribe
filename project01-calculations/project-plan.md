@@ -1,6 +1,6 @@
 # Project 01 · Publish a calculation from a single source
 
-**Status · v1.12** · All five arcs are integrated and pushed on main at `b5e3a69`. P01–P09 are done. [Project review](closing-report.md) and [retrospective](cdc-retrospective.md) complete. P10 awaits Duncan’s explicit acceptance. Previously P06–P10 were open for review.
+**Closed · v1.13 · 30 December 2026** · Duncan [formally accepted](closing-report.md#operator-decision) all five arcs on main at `b5e3a69`. P01–P10 are done. The [independent review](closing-report.md#independent-project-reproduction) and [retrospective](cdc-retrospective.md) are complete. Previously only Duncan’s P10 decision remained open.
 
 Read the [founding proposal](../artifacts/mathscribe-proposal.md), [technical design](design.md) and [project ledger](ledger.md). The founding source baseline was `calyau/mathscribe` at `2808c716164de0a5dd51db67e255ce1789c9c561` on `main`. That founding revision contained a README, MIT licence and Rust ignore rules. All deliverables go into the Rust repository through reviewed local source changes. The orphan planning branch holds the decisions and evidence.
 
@@ -147,11 +147,11 @@ Native WebKit checks at desktop and narrow widths confirm actual rendering and r
 
 On 30 December 2026 Duncan requested integration of Arc 05, the main and planning pushes and project close-out. GitHub confirmed main `b5e3a69291c853e399bf307c0e43ce043c6019a0` and planning `21b68a09b7aad82c0e53c05e16a6781bac0c48ba` after the atomic push. Earlier arc endpoints and integration statements describe their respective dates.
 
-Use the existing two-contributor project gate. Sofie (`/root`) assembles the [project report](closing-report.md), maintains this planning worktree and checks the original contract. The source remains fixed on clean main. The implementing contributors are recorded in the five arc plans. A fresh context (`/root/project_reproduction`) independently checks the assembly against the commits, source and a new downstream execution, with temporary build outputs only. Attribute that reproduction in the report. No new implementation arc is started. Preserve the separate project retrospective and Duncan’s explicit P10 decision. This local review does not authorize another push, a release or plugin work.
+The following arrangements applied to the independent review before formal acceptance. Use the existing two-contributor project gate. Sofie (`/root`) assembles the [project report](closing-report.md), maintains this planning worktree and checks the original contract. The source remains fixed on clean main. The implementing contributors are recorded in the five arc plans. A fresh context (`/root/project_reproduction`) independently checks the assembly against the commits, source and a new downstream execution, with temporary build outputs only. Attribute that reproduction in the report. No new implementation arc is started. Preserve the separate project retrospective and Duncan’s explicit P10 decision. This local review does not authorize another push, a release or plugin work.
 
 ## Project review outcome
 
-The external package and a separate clean reproduction satisfied the original calculation, edit, reuse, replay and failure checks. The [independent observations](closing-report.md#independent-project-reproduction) cover the assembly at `41ccd68`. The [findings and acceptance record](closing-report.md#findings-and-acceptance) identifies remaining decisions and owners. No remediation arc or scope change is indicated. Await Duncan’s P10 decision before declaring the project closed.
+The external package and a separate clean reproduction satisfied the original calculation, edit, reuse, replay and failure checks. The [independent observations](closing-report.md#independent-project-reproduction) cover the assembly at `41ccd68`. The [findings and acceptance record](closing-report.md#findings-and-acceptance) identifies remaining decisions and owners. No remediation arc or scope change is indicated. Duncan’s subsequent acceptance closes Project 01. Release preparation follows separately.
 
 ## Version History
 
@@ -180,3 +180,5 @@ The external package and a separate clean reproduction satisfied the original ca
 - v1.11 · 2026-12-30 · Integrated Arc 05 and opened the original project gate after both remote revisions were verified. No change to the definition of done.
 
 - v1.12 · 2026-12-30 · Recorded independent reproduction of the integrated five-arc result, P06–P09 dispositions and the project retrospective. P10 retains Duncan’s decision.
+
+- v1.13 · 2026-12-30 · Duncan formally accepted the integrated result after independent review. Closed P10 and the project with the original ten criteria intact.
