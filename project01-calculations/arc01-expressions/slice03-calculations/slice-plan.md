@@ -1,6 +1,6 @@
 # Slice 03 · Named scalar calculations
 
-**Prepared · v1.0** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
+**Accepted locally · v1.1** · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md)
 
 ## Delivery and baseline
 
@@ -77,4 +77,8 @@ CDC read the actual accepted source and tests, independently reproduced all prio
 
 - Initial cc-prompt.md · 2026-12-29 · returned for review, based on bf4c242. CC owns source/index and this slice’s closing report during dispatch, and CDC suspends planning writes until explicit return. Initial assignment is cc-prompt.md.
 
-- cc-prompt-iteration01.md · 2026-12-29 · active. Predecessor cc-prompt.md. Restore derived standalone output and add exact immediately-past UTF-8 byte boundaries. Current assignment is cc-prompt-iteration01.md. No contract or scope change.
+- cc-prompt-iteration01.md · 2026-12-29 · accepted. Predecessor cc-prompt.md. Restore derived standalone output and add exact immediately-past UTF-8 byte boundaries. Current assignment cc-prompt-iteration01.md is accepted. No pending CC work remains. No contract or scope change.
+
+## Closure
+
+All eight rows are accepted at `4a9875d291c8bbaabd49bd5ba6cb7e7061c33235` after independent CDC reproduction, the derived-output correction and exact boundary witnesses. See cdc-verification.md and cdc-retrospective.md. Fresh independent arc composition remains pending. No capability, sequence or scope change was required.
